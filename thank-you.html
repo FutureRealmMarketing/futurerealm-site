@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | FutureRealm</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18649285291');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EEE3;color:#1E2322;font-family:'Inter Tight',system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+header{background:#FBF8F2;border-bottom:1px solid #E2D7C3}
+.wrap{max-width:760px;margin:0 auto;padding-left:24px;padding-right:24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.6px;text-decoration:none}
+.logo img{height:34px;width:auto}
+main{padding:64px 0 88px}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.02;letter-spacing:-1.8px;margin:0 0 14px}
+.lead{font-size:20px;color:#2E3432;margin:0 0 40px}
+.steps{display:flex;flex-direction:column;gap:22px;border-top:1px solid #E2D7C3;padding-top:28px;margin-bottom:40px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:#0A7B8C;color:#fff;font-weight:700}
+.step b{display:block;font-size:18px}.step div span{color:#55524B;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.primary{background:#0A7B8C;color:#fff}.ghost{border:1px solid #1E2322}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6b675e;margin-bottom:14px}
+@media (max-width:480px){.logo{font-size:19px}.logo img{height:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="/"><img src="assets/logo.png" alt="FutureRealm logo">FutureRealm</a></div></header>
+<main class="wrap">
+<h1 id="title">Thanks! Your request is in.</h1>
+<p class="lead" id="intro">We got your details and we are already on it.</p>
+<div class="eyebrow">What happens next</div>
+<div class="steps" id="steps">
+<div class="step"><span class="n">1</span><div><b>We review your business</b><span>We look at your site, your Google profile, and your competitors, within 1 business day.</span></div></div>
+<div class="step"><span class="n">2</span><div><b>We reach out</b><span>Expect a text or email from us with a few quick questions.</span></div></div>
+<div class="step"><span class="n">3</span><div><b>You see your concept</b><span>If it's a good fit, we design your free homepage concept so you can see the direction before you commit.</span></div></div>
+</div>
+<div class="btns">
+<a class="btn primary" href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%20just%20sent%20a%20request.">Can't wait? Text us</a>
+<a class="btn ghost" href="/">Back to the site</a>
+</div>
+</main>
+<script>
+(function(){
+  var f = new URLSearchParams(location.search).get('form');
+  if (f === 'website-grader') {
+    document.getElementById('title').textContent = 'Your website grade is on the way.';
+    document.getElementById('intro').textContent = 'We are grading your website now. Your report will land in your inbox within 1 business day.';
+    document.getElementById('steps').innerHTML = '<div class="step"><span class="n">1</span><div><b>We grade your site</b><span>Speed, mobile, Google basics, and trust signals.</span></div></div><div class="step"><span class="n">2</span><div><b>You get your report</b><span>Check your inbox within 1 business day, with clear fixes in order of impact.</span></div></div><div class="step"><span class="n">3</span><div><b>Want help with the fixes?</b><span>Reply to the report or text us, and we can show you a free homepage concept.</span></div></div>';
+    document.title = 'Your website grade is on the way | FutureRealm';
+  }
+})();
+</script>
+</body>
+</html>
