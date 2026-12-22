@@ -20,6 +20,8 @@
    ```
 
 4. Check `git diff`, then commit and push to `main`. Netlify publishes it in about a minute.
+   Every push to `main` is a production deploy and uses Netlify credits, so group changes into one push.
+   If credits run out, Netlify skips the deploy and doesn't retry it: push again once there are credits.
 
 `python3 tools/build.py --check` says whether the two pages match the design files without changing anything.
 
