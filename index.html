@@ -87,7 +87,53 @@ details[open] .faqPlus{transform:rotate(45deg)}
 .frTileD img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
 .frTileP img{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(74%,220px);height:auto;box-sizing:border-box;border:5px solid #1E2322;border-radius:22px;display:block}
 .frTile span{position:absolute;left:10px;bottom:10px;background:#FBF8F2;color:#1E2322;font-size:12.5px;font-weight:600;line-height:1;padding:7px 11px;border-radius:999px;white-space:nowrap}
-@media (max-width: 760px){.frHeroImg{display:none!important}.frPair{width:100%;gap:10px!important}.frPair a{flex:1 1 auto;padding-left:14px!important;padding-right:14px!important}}
+@media (max-width: 760px){.frPair{width:100%;gap:10px!important}.frPair a{flex:1 1 auto;padding-left:14px!important;padding-right:14px!important}}
+.frSwipeHint{display:none}
+@media (max-width: 760px){
+.frPad>div:first-child>div,.frPad section>div,.frPad footer>div,.frHead>div{padding-left:20px!important;padding-right:20px!important}
+#top h1{font-size:42px!important;line-height:1.02!important}
+#top p+h1{margin-top:-4px!important}
+#top>div{flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:20px!important}
+.frHeroL{display:contents!important}
+#top .frHeroL>p{font-size:18px!important}
+#top .frHeroImg{order:1;flex:none!important;margin:0 -20px!important}
+#top .frHeroImg~*,#top .frHeroL>div:nth-of-type(n+3),#top .frHeroL>a{order:2}
+#top figcaption{display:none}
+.frTiles{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 10px;scroll-padding:0 20px;scroll-snap-type:x proximity;scrollbar-width:none}
+.frTiles::-webkit-scrollbar,.frSwipe::-webkit-scrollbar{display:none}
+.frTile{flex:none;height:164px;border-radius:14px;box-shadow:none;scroll-snap-align:start}
+.frTileD{width:236px}.frTileP{width:124px}
+.frTileP img{top:12px;width:90px;border-width:3px;border-radius:14px}
+.frTile span{left:7px;bottom:7px;font-size:11px;padding:6px 8px}
+.frPad section h2:not(.frCHead){font-size:34px!important;line-height:1.06!important;letter-spacing:-1.4px!important}
+.frPad #difference h2{font-size:30px!important}
+.frSwipeHint{display:block;margin:-12px 0 -10px;font-size:14px;font-weight:600;opacity:.72}
+.frSwipe{display:flex!important;gap:14px!important;overflow-x:auto;margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.frSwipe>*{flex:0 0 84%!important;box-sizing:border-box;scroll-snap-align:start;animation:none!important}
+#work .frSwipe h3{font-size:24px!important}
+#svc-website{padding:28px!important;border-radius:20px!important}
+#svc-website>div:first-child{display:none}
+#svc-website .tl{font-size:15px!important;gap:6px}
+#svc-website>div{flex:1 1 100%!important}
+.frInd{grid-template-columns:1fr 1fr!important;gap:0 20px!important}
+.frInd>div{padding:16px 0!important}
+.frInd h3{font-size:18px!important;line-height:1.2}
+.frInd p{font-size:15px!important}
+#process .frStepRow{display:grid!important;grid-template-columns:40px 1fr;gap:2px 14px!important;padding-top:16px!important}
+#process .frStepRow>div{width:40px!important;height:40px!important;font-size:15px!important;grid-row:1 / 3}
+#process .frStepRow h3,#difference h3{font-size:21px!important}
+#process .frStepRow p,#difference .reveal p{font-size:16px!important}
+#process>div>div:last-child{gap:16px!important}
+#difference .reveal{gap:6px!important;padding-top:16px!important}
+.frPortrait{flex:none!important;max-width:none!important;aspect-ratio:1 / 1!important;max-height:300px}
+.frStats{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.frStats>div{padding:12px!important}
+.frStats>div>div:first-child{font-size:28px!important}
+.frStats>div>div+div{font-size:12.5px!important}
+#packages .lift{padding:24px!important;gap:16px!important}
+.frPad footer>div>div:first-child{gap:28px 20px!important}
+.frFoot{flex:1 1 40%!important;min-width:0}
+}
 .frSvc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .frSvc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(14,14,17,.4);border-color:#CBBDA4}
 </style>
@@ -148,7 +194,7 @@ dc-if{display:contents}
 
 <section id="top" style="background: #F4EEE3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(32px, 3.6vw, 48px) 32px clamp(32px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px); align-items: center">
-<div style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="frHeroL" style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 17px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin: 0; font-size: 17px; font-weight: 600; color: {{accent}}&quot;}">Building what's next for your business.</p>
 <h1 style="margin: 0; font-weight: 700; font-size: clamp(48px, 6vw, 84px); line-height: 0.97; letter-spacing: -0.034em">Websites that bring in more <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">local</span> business.</h1>
@@ -195,7 +241,8 @@ dc-if{display:contents}
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Recent <span class="serif" style="color: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}&quot;}">work.</span></h2>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 28px">
+<p class="frSwipeHint">Swipe to see more <span aria-hidden="true">→</span></p>
+<div class="frSwipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 28px">
 
 <article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
 <div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
@@ -257,7 +304,8 @@ dc-if{display:contents}
 <p style="margin: 0; font-size: 19px; color: #3a3832; max-width: 620px">One partner instead of four vendors.</p>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<p class="frSwipeHint">Swipe to see more <span aria-hidden="true">→</span></p>
+<div class="frSwipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
 <div id="svc-website" class="reveal frSvc" style="scroll-margin-top: 120px; grid-column: 1 / -1; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 300px; min-width: 0; max-width: 420px; aspect-ratio: 4 / 3; border-radius: 16px; position: relative; overflow: hidden; background: linear-gradient(160deg, #2F3836 0%, #1E2322 100%)"><div style="position: absolute; left: 8%; top: 13%; width: 70%; background: #FBF8F2; border-radius: 10px; box-shadow: 0 18px 40px -12px rgba(10,10,40,0.55); overflow: hidden"><div style="height: 14px; background: #f1eee6; display: flex; align-items: center; gap: 4px; padding: 0 8px"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span></div><div style="padding: 12px; display: flex; flex-direction: column; gap: 7px"><div style="width: 62%; height: 9px; border-radius: 999px; background: #1E2322"></div><div style="width: 44%; height: 6px; border-radius: 999px; background: #cfc9ba"></div><div style="display: flex; gap: 6px; margin-top: 3px"><div style="width: 30%; height: 14px; border-radius: 999px; background: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;width: 30%; height: 14px; border-radius: 999px; background: {{accent}}&quot;}"></div><div style="width: 24%; height: 14px; border-radius: 999px; background: #e8e4da"></div></div><div style="margin-top: 6px; height: 42px; border-radius: 6px; background: linear-gradient(120deg, #e9edff, #f2ffd0)"></div></div></div><div style="position: absolute; right: 8%; bottom: 9%; width: 25%; aspect-ratio: 9 / 17; background: #1E2322; border-radius: 14px; border: 3px solid #1E2322; box-shadow: 0 18px 36px -10px rgba(10,10,40,0.6); overflow: hidden"><div style="height: 100%; background: #FBF8F2; border-radius: 10px; padding: 8px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px"><div style="width: 70%; height: 6px; border-radius: 999px; background: #1E2322"></div><div style="width: 50%; height: 4px; border-radius: 999px; background: #cfc9ba"></div><div style="margin-top: 4px; height: 30%; border-radius: 5px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: 4px; height: 30%; border-radius: 5px; background: {{highlight}}&quot;}"></div><div style="margin-top: auto; height: 12px; border-radius: 999px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; height: 12px; border-radius: 999px; background: {{highlight}}&quot;}"></div></div></div></div>
 <div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -298,7 +346,7 @@ dc-if{display:contents}
 <section id="industries" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 4.5vw, 60px) 32px; display: flex; flex-direction: column; gap: 24px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 52px); line-height: 1.04; letter-spacing: -1.6px">Who we build for.</h2>
-<div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 32px">
+<div class="reveal frInd" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 32px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Home services</h3>
 <p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Quote requests, tap-to-call, and a page for each area you serve.</p>
@@ -375,22 +423,22 @@ dc-if{display:contents}
 <a class="tl" href="#contact" style="font-size: 17px">Start with step one <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px 24px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #0A7B8C; color: #ffffff; font-weight: 700; font-size: 17px" data-dc-tpl="{&quot;style&quot;:&quot;display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 17px&quot;}">01</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Let's talk</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">A quick call or form. We learn your business and what your site is missing.</p>
 </div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">02</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">See your concept</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">See a free homepage concept before you commit to anything.</p>
 </div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">03</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Build &amp; launch</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">A clear quote and timeline. We build, test, and launch.</p>
 </div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">04</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Maintain &amp; grow</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">Optional care plan for hosting and updates. Add SEO when you're ready to grow.</p>
@@ -401,13 +449,13 @@ dc-if{display:contents}
 
 <section id="about" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px); align-items: center">
-<img loading="lazy" decoding="async" class="reveal" src="assets/emily-portrait.webp" alt="Emily Hashagen, founder of FutureRealm" style="flex: 1 1 340px; min-width: 0; max-width: 440px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; display: block">
+<img loading="lazy" decoding="async" class="reveal frPortrait" src="assets/emily-portrait.webp" alt="Emily Hashagen, founder of FutureRealm" style="flex: 1 1 340px; min-width: 0; max-width: 440px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; display: block">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 4.8vw, 60px); line-height: 1; letter-spacing: -2.2px">Built by someone who understands business, not just websites.</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">FutureRealm was founded by Emily Hashagen on a simple belief: a website should do more than look good. It should bring in business.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">For over 15 years, Emily built and ran home services contact centers from the ground up. She now leads marketing for a national certification body, managing a $1.5M budget across four brands. She also works in UX design and testing.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">We bring both sides to every site: the marketing that gets people to you, and the experience that turns them into customers for life. Based in Missouri, working nationwide.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">15<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Years in marketing and customer experience</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">80K<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">More visitors from search in under a year</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">1M<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Customer calls a year through a contact center our founder ran</div></div></div>
+<div class="frStats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">15<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Years in marketing and customer experience</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">80K<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">More visitors from search in under a year</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">1M<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Customer calls a year through a contact center our founder ran</div></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <span style="border: 1px solid #1E2322; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">MBA, University of South Florida</span>
 <span style="border: 1px solid #1E2322; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">UX design &amp; testing</span>
@@ -579,21 +627,21 @@ dc-if{display:contents}
 <p style="margin: 0; color: #b9b4a7; max-width: 340px">A branding, web design, and digital marketing studio for service businesses. Built for tomorrow.</p>
 <div style="display: flex; gap: 10px; margin-top: 6px"><a href="https://www.facebook.com/profile.php?id=61597691499374" target="_blank" rel="noopener" aria-label="FutureRealm on Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg></a><a href="https://www.instagram.com/futurerealmmarketing/" target="_blank" rel="noopener" aria-label="FutureRealm on Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a><a href="https://www.linkedin.com/in/emilyhashagen/" target="_blank" rel="noopener" aria-label="Emily Hashagen on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 5 0V17"></path></svg></a></div>
 </div>
-<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div class="frFoot" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Quick Links</div>
 <a href="#top" style="text-decoration: none">Home</a><a href="#work" style="text-decoration: none">Work</a><a href="#process" style="text-decoration: none">Process</a><a href="#about" style="text-decoration: none">About</a><a href="#contact" style="text-decoration: none">Contact</a><a href="#grader" style="text-decoration: none">Free Site Grade</a>
 </div>
-<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div class="frFoot" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Services</div>
 <a href="#svc-website" style="text-decoration: none">Website Design</a><a href="#svc-branding" style="text-decoration: none">Branding</a><a href="#svc-seo" style="text-decoration: none">SEO &amp; AEO</a><a href="#svc-hosting" style="text-decoration: none">Hosting &amp; Care</a><a href="#svc-strategy" style="text-decoration: none">Digital Strategy</a>
 </div>
-<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div class="frFoot" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Company</div>
 <a href="#packages" style="text-decoration: none">Pricing</a><a href="#faq" style="text-decoration: none">FAQs</a><a href="https://www.facebook.com/profile.php?id=61597691499374" target="_blank" rel="noopener" style="text-decoration: none">Facebook</a><a href="https://www.instagram.com/futurerealmmarketing/" target="_blank" rel="noopener" style="text-decoration: none">Instagram</a><a href="https://www.linkedin.com/in/emilyhashagen/" target="_blank" rel="noopener" style="text-decoration: none">LinkedIn</a>
 </div>
-<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div class="frFoot" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Get in Touch</div>
-<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none">Text (417) 322-3743</a><a href="tel:+14173223743" style="text-decoration: none">Call (417) 322-3743</a><a href="mailto:emily@futurerealmdigital.com" style="text-decoration: none">emily@futurerealmdigital.com</a><span style="color: #b9b4a7">Missouri · Serving nationwide</span>
+<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none">Text (417) 322-3743</a><a href="tel:+14173223743" style="text-decoration: none">Call (417) 322-3743</a><a href="mailto:emily@futurerealmdigital.com" style="text-decoration: none">emily@<wbr>futurerealmdigital.com</a><span style="color: #b9b4a7">Missouri · Serving nationwide</span>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #353C3A; padding-top: 24px; font-size: 14px; color: #8a8577">
