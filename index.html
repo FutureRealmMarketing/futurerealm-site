@@ -76,6 +76,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 .frOpt:hover{border-color:#8a8577}
 .frHead{position:sticky;top:0;z-index:30;background:rgba(251,248,239,0.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .frBurger{display:none}
+.frHead .frMenu{position:absolute;top:100%;left:0;right:0;border-bottom:1px solid #E2D7C3;box-shadow:0 28px 40px -28px rgba(30,35,34,.45)}
 .frMenu{max-height:calc(100vh - 118px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 @media (max-width: 760px){.frMenu{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}
 .frNav a{white-space:nowrap}
@@ -903,6 +904,11 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { step: 1, need: [], showErr1: false, thanksOpen: false, thanksTitle: '', thanksIntro: '', menuOpen: false, svcOpen: false, plan: '' };
+    // Close the menu when the page scrolls or someone taps outside it.
+    this.menuY = 0;
+    const shut = () => { if (this.state.menuOpen) this.setState({ menuOpen: false, svcOpen: false }); };
+    window.addEventListener('scroll', () => { if (Math.abs(window.scrollY - this.menuY) > 24) shut(); }, { passive: true });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest || !e.target.closest('.frHead')) shut(); });
     // On phones, show the bottom bar only between the opening buttons and the contact form, so it never covers either.
     setTimeout(() => {
       const bar = document.querySelector('.frMBar');
@@ -965,7 +971,7 @@ class Component extends DCLogic {
       closeThanks: () => this.setState({ thanksOpen: false }),
       menuOpen: st.menuOpen,
       menuLabel: st.menuOpen ? 'Close menu' : 'Open menu',
-      toggleMenu: () => this.setState({ menuOpen: !st.menuOpen, svcOpen: false }),
+      toggleMenu: () => { this.menuY = window.scrollY; this.setState({ menuOpen: !st.menuOpen, svcOpen: false }); },
       svcOpen: st.svcOpen,
       svcLabel: st.svcOpen ? 'Hide services list' : 'Show services list',
       svcExpanded: st.svcOpen ? 'true' : 'false',
