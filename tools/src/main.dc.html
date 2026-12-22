@@ -65,7 +65,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 .frBurger{display:none}
 .frMenu{max-height:calc(100vh - 118px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 @media (max-width: 760px){.frMenu{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}
-@media (max-width: 860px){.frNav{display:none!important}.frBurger{display:inline-flex}.frHideM{display:none}}
+.frNav a{white-space:nowrap}
+@media (max-width: 960px){.frNav{display:none!important}.frBurger{display:inline-flex}.frHideM{display:none}}
 @media (max-width: 760px){.frHeroImg{display:none!important}}
 .frSvc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .frSvc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(14,14,17,.4);border-color:#CBBDA4}
@@ -83,11 +84,12 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <header class="frHead" style="border-bottom: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" aria-label="FutureRealm home" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 25px; letter-spacing: -0.8px"><img src="/_blob/cf3c44d302fc8560ad12e5a54b7209c4" alt="" style="height: 38px; width: auto; display: block">FutureRealm</a>
-<nav class="frNav" aria-label="Main" style="display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 500">
+<nav class="frNav" aria-label="Main" style="display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); font-size: 15px; font-weight: 500">
 <a href="#work" style="text-decoration: none">Work</a>
 <a href="#services" style="text-decoration: none">Services</a>
 <a href="#packages" style="text-decoration: none">Pricing</a>
 <a href="#about" style="text-decoration: none">About</a>
+<a href="#grader" style="text-decoration: none">Grade Your Website</a>
 <a href="#contact" style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px">Get a Free Concept<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
 </nav>
 <button type="button" class="frBurger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
@@ -197,49 +199,6 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </div>
 </section>
 
-<section id="difference" style="background: #F4EEE3">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.2px">Most agencies understand websites. We understand what happens <span class="serif" style="color: {{accent}}">after</span> someone clicks.</h2>
-</div>
-<p style="flex: 1 1 340px; min-width: 0; margin: 0; font-size: 19px; color: #3a3832">Getting seen is one thing. Getting chosen is another. We build the path from first click to new customer.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: {{accent}}">01</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The visit</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px"><strong style="color: #1E2322">73% of local searches start on a phone.</strong> So we design for thumbs first.</p>
-<span style="margin-top: auto; font-size: 13px; color: #8a8577">Source: BrightLocal, 2026</span>
-</div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: {{accent}}">02</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The inquiry</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">Call, text, book, buy, or ask a question. Whatever the next step is, it's one tap away.</p>
-</div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: {{accent}}">03</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The follow-up</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">Slow follow-up loses customers. Our founder spent over 15 years fixing that inside contact centers, so we build sites that make responding easy.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="grader" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) 32px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: {{accent}}">scores.</span></h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">Get a free website grade: speed, mobile, Google basics, and trust signals, scored in one easy report. It lands in your inbox within 1 business day.</p>
-</div>
-<form onSubmit="{{sendGrader}}" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 1px solid #E2D7C3; border-radius: 22px; padding: 28px; box-sizing: border-box">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Your website<input type="text" name="site" required placeholder="yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Email<input type="email" name="email" required placeholder="you@yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
-<button type="submit" style="align-self: flex-start; background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 16px; min-height: 48px; cursor: pointer">Grade My Website</button>
-</form>
-</div>
-</section>
-
 <section id="services" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
@@ -283,6 +242,49 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <span style="margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: {{accent}}">Talk Strategy →</span>
 </a>
 </div>
+</div>
+</section>
+
+<section id="difference" style="background: #F4EEE3">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.2px">Most agencies understand websites. We understand what happens <span class="serif" style="color: {{accent}}">after</span> someone clicks.</h2>
+</div>
+<p style="flex: 1 1 340px; min-width: 0; margin: 0; font-size: 19px; color: #3a3832">Getting seen is one thing. Getting chosen is another. We build the path from first click to new customer.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
+<div style="font-size: 14px; font-weight: 700; color: {{accent}}">01</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The visit</h3>
+<p style="margin: 0; color: #55524b; font-size: 17px"><strong style="color: #1E2322">73% of local searches start on a phone.</strong> So we design for thumbs first.</p>
+<span style="margin-top: auto; font-size: 13px; color: #8a8577">Source: BrightLocal, 2026</span>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
+<div style="font-size: 14px; font-weight: 700; color: {{accent}}">02</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The inquiry</h3>
+<p style="margin: 0; color: #55524b; font-size: 17px">Call, text, book, buy, or ask a question. Whatever the next step is, it's one tap away.</p>
+</div>
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
+<div style="font-size: 14px; font-weight: 700; color: {{accent}}">03</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The follow-up</h3>
+<p style="margin: 0; color: #55524b; font-size: 17px">Slow follow-up loses customers. Our founder spent over 15 years fixing that inside contact centers, so we build sites that make responding easy.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="grader" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) 32px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: {{accent}}">scores.</span></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">Get a free website grade: speed, mobile, Google basics, and trust signals, scored in one easy report. It lands in your inbox within 1 business day.</p>
+</div>
+<form onSubmit="{{sendGrader}}" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 1px solid #E2D7C3; border-radius: 22px; padding: 28px; box-sizing: border-box">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Your website<input type="text" name="site" required placeholder="yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Email<input type="email" name="email" required placeholder="you@yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
+<button type="submit" style="align-self: flex-start; background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 16px; min-height: 48px; cursor: pointer">Grade My Website</button>
+</form>
 </div>
 </section>
 
@@ -373,7 +375,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>Hosting, security, and backups</li>
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>2 content updates a month</li>
 </ul>
-<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Get Started</a>
+<a href="#contact" onClick="{{planLaunch}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Get Started</a>
 </div>
 
 <div class="reveal lift" style="background: #1E2322; color: #F4EEE3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
@@ -386,7 +388,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{highlight}}; font-weight: 700">→</span>Google profile posts and review requests</li>
 <li style="display: flex; gap: 10px"><span style="color: {{highlight}}; font-weight: 700">→</span>Detailed monthly marketing report that's easy to understand</li>
 </ul>
-<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px">Get Started</a>
+<a href="#contact" onClick="{{planGrow}}" style="margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px">Get Started</a>
 </div>
 
 <div class="reveal lift" style="border: 1.5px dashed #1E2322; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
@@ -398,7 +400,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">+</span>Social media and customer experience strategy</li>
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">+</span>Anything else your business needs</li>
 </ul>
-<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Build My Plan</a>
+<a href="#contact" onClick="{{planCustom}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Build My Plan</a>
 </div>
 
 </div>
@@ -436,6 +438,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="display: flex; gap: 6px" aria-hidden="true"><span style="flex: 1; height: 4px; border-radius: 999px; background: {{bar1}}"></span><span style="flex: 1; height: 4px; border-radius: 999px; background: {{bar2}}"></span><span style="flex: 1; height: 4px; border-radius: 999px; background: {{bar3}}"></span></div>
 </div>
 <input type="hidden" name="need" value="{{needLabel}}">
+<input type="hidden" name="plan" value="{{plan}}">
+<sc-if value="{{hasPlan}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #3F4745; border-radius: 14px; padding: 4px 6px 4px 16px; font-size: 15px; color: #d9d5ca"><span>Plan you picked: <strong style="color: #F4EEE3">{{plan}}</strong></span><button type="button" onClick="{{clearPlan}}" style="background: transparent; border: 0; color: {{highlight}}; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 10px; cursor: pointer">Remove</button></div></sc-if>
 <div class="frStep" style="display: {{s1Display}}; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 4px"><div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">What can we help with?</div><div style="font-size: 15px; color: #b9b4a7">Pick all that apply.</div></div>
 <div class="frOpts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><button type="button" class="frOpt" onClick="{{pick0}}" style="background: {{optBg0}}; border: 1.5px solid {{optBd0}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">A new website</span><span style="font-size: 14px; color: #b9b4a7">For a business with no site yet</span></button><button type="button" class="frOpt" onClick="{{pick1}}" style="background: {{optBg1}}; border: 1.5px solid {{optBd1}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Redo my current website</span><span style="font-size: 14px; color: #b9b4a7">Modernize what you have</span></button><button type="button" class="frOpt" onClick="{{pick2}}" style="background: {{optBg2}}; border: 1.5px solid {{optBd2}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Get found on Google &amp; AI</span><span style="font-size: 14px; color: #b9b4a7">SEO, AEO, and local search</span></button><button type="button" class="frOpt" onClick="{{pick3}}" style="background: {{optBg3}}; border: 1.5px solid {{optBd3}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Hosting &amp; ongoing care</span><span style="font-size: 14px; color: #b9b4a7">Keep it fast, safe, and updated</span></button><button type="button" class="frOpt" onClick="{{pick4}}" style="background: {{optBg4}}; border: 1.5px solid {{optBd4}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Branding</span><span style="font-size: 14px; color: #b9b4a7">Logo, strategy, or naming</span></button><button type="button" class="frOpt" onClick="{{pick5}}" style="background: {{optBg5}}; border: 1.5px solid {{optBd5}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Not sure yet</span><span style="font-size: 14px; color: #b9b4a7">Let's figure it out together</span></button></div>
@@ -444,8 +448,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </div>
 <div class="frStep" style="display: {{s2Display}}; flex-direction: column; gap: 18px">
 <div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">About the project</div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">When would you like to launch?<select name="timeline" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option>As soon as possible</option><option>In the next 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Website budget<select name="budget" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option>Under $2,500</option><option>$2,500 to $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">When would you like to launch?<select name="timeline" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Website budget<select name="budget" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>Around $2,500</option><option>$2,500 to $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Current website, if you have one<input type="text" name="site" inputmode="url" autocapitalize="none" placeholder="yourbusiness.com" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
 <div class="frBtns" style="display: flex; gap: 12px"><button type="button" onClick="{{back2}}" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer">Back</button><button type="button" onClick="{{next2}}" style="background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer">Next</button></div>
 </div>
@@ -493,7 +497,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </div>
 <div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Services</div>
-<a href="#services" style="text-decoration: none">Website Design</a><a href="#services" style="text-decoration: none">Branding</a><a href="#services" style="text-decoration: none">SEO &amp; AEO</a><a href="#services" style="text-decoration: none">Hosting &amp; Care</a><a href="#services" style="text-decoration: none">Digital Strategy</a>
+<a href="#svc-website" style="text-decoration: none">Website Design</a><a href="#svc-branding" style="text-decoration: none">Branding</a><a href="#svc-seo" style="text-decoration: none">SEO &amp; AEO</a><a href="#svc-hosting" style="text-decoration: none">Hosting &amp; Care</a><a href="#svc-strategy" style="text-decoration: none">Digital Strategy</a>
 </div>
 <div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Company</div>
@@ -541,7 +545,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: 1, need: [], showErr1: false, thanksOpen: false, thanksTitle: '', thanksIntro: '', menuOpen: false, svcOpen: false };
+    this.state = { step: 1, need: [], showErr1: false, thanksOpen: false, thanksTitle: '', thanksIntro: '', menuOpen: false, svcOpen: false, plan: '' };
     // On phones, slide the bottom bar away while the contact form is on screen, so it never covers Next.
     setTimeout(() => {
       const bar = document.querySelector('.frMBar');
@@ -571,6 +575,12 @@ class Component extends DCLogic {
       stepName: names[st.step],
       needLabel: st.need.map((i) => labels[i]).join(', '),
       showErr1: st.showErr1,
+      plan: st.plan,
+      hasPlan: !!st.plan,
+      planLaunch: () => this.setState({ plan: 'Launch' }),
+      planGrow: () => this.setState({ plan: 'Grow' }),
+      planCustom: () => this.setState({ plan: 'Custom' }),
+      clearPlan: () => this.setState({ plan: '' }),
       s1Display: st.step === 1 ? 'flex' : 'none',
       s2Display: st.step === 2 ? 'flex' : 'none',
       s3Display: st.step === 3 ? 'flex' : 'none',
@@ -584,7 +594,7 @@ class Component extends DCLogic {
       sendContact: (e) => {
         stop(e);
         const n = first(e && e.target, 'name');
-        this.setState({ thanksOpen: true, thanksTitle: n ? 'Thanks, ' + n + '! Your request is in.' : 'Thanks! Your request is in.', thanksIntro: 'We got your details and we are already on it.', step: 1, need: [] });
+        this.setState({ thanksOpen: true, thanksTitle: n ? 'Thanks, ' + n + '! Your request is in.' : 'Thanks! Your request is in.', thanksIntro: 'We got your details and we are already on it.', step: 1, need: [], plan: '' });
         if (e && e.target && e.target.reset) e.target.reset();
       },
       sendGrader: (e) => {
