@@ -107,9 +107,14 @@ MAIN_HEAD = """<title>FutureRealm | Web Design, Hosting &amp; SEO for Local Busi
 <meta property="og:url" content="https://futurerealmdigital.com/">
 <meta property="og:title" content="FutureRealm | Building what's next for your business">
 <meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See a free concept of your new site before you pay.">
-<meta property="og:image" content="https://futurerealmdigital.com/assets/highview.jpg">
+<meta property="og:site_name" content="FutureRealm">
+<meta property="og:image" content="https://futurerealmdigital.com/assets/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FutureRealm: Building what's next for your business.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"FutureRealm","url":"https://futurerealmdigital.com/","logo":"https://futurerealmdigital.com/assets/logo.png","image":"https://futurerealmdigital.com/assets/highview.jpg","telephone":"+1-417-322-3743","email":"emily@futurerealmdigital.com","founder":{"@type":"Person","name":"Emily Hashagen"},"address":{"@type":"PostalAddress","addressRegion":"MO","addressCountry":"US"},"areaServed":"US","sameAs":["https://www.facebook.com/profile.php?id=61597691499374","https://www.instagram.com/futurerealmmarketing/","https://www.linkedin.com/in/emilyhashagen/"]}</script>"""
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"FutureRealm","url":"https://futurerealmdigital.com/","logo":"https://futurerealmdigital.com/assets/logo.png","image":"https://futurerealmdigital.com/assets/share-card.png","telephone":"+1-417-322-3743","email":"emily@futurerealmdigital.com","founder":{"@type":"Person","name":"Emily Hashagen"},"address":{"@type":"PostalAddress","addressRegion":"MO","addressCountry":"US"},"areaServed":"US","sameAs":["https://www.facebook.com/profile.php?id=61597691499374","https://www.instagram.com/futurerealmmarketing/","https://www.linkedin.com/in/emilyhashagen/"]}</script>"""
 
 TREE_HEAD = """<title>Tree Service Website Concept | FutureRealm</title>
 <meta name="description" content="A sample home services website concept designed by FutureRealm.">
