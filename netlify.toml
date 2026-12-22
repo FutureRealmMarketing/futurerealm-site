@@ -1,3 +1,10 @@
+# Keep the build tools off the live site.
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/contact"
   to = "/#contact"

@@ -1,0 +1,160 @@
+"""Build index.html and tree-service-concept.html from the design files in tools/src.
+
+Usage: python3 tools/build.py            writes the two pages into the repo
+       python3 tools/build.py --check    only reports whether they are up to date
+
+See tools/README.md. Every other file in the repo is edited by hand.
+"""
+import html, json, os, re, shutil, sys, tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT.parent
+RUNTIME = (ROOT / 'dc-lite.js').read_text()
+CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
+
+BLOBS = {
+    'cf3c44d302fc8560ad12e5a54b7209c4': 'assets/logo.png',
+    'c02d4d265d463bf4f9519f17e17b1c4f': 'assets/grain.png',
+    'cdb5687d8c6b5e12c156150498b4bb74': 'assets/emily-headshot.jpg',
+    '5c50b7f6a0bf07e13e593dce660fa71a': 'assets/highview.jpg',
+    '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective.jpg',
+    '33a6516efdd94c149467e6be4757d61a': 'assets/cco.jpg',
+    '00184395f8a402d45ebce4f64bcd39b0': 'assets/tree-service-concept.jpg',
+    '7b6079755cb7744a3aadf1d6e577a6f6': 'assets/emily-portrait.jpg',
+}
+
+COMMON_CSS = """
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+dc-if{display:contents}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+"""
+
+
+GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18649285291');</script>"""
+
+HIDE_BADGE = '<style>#nl-badge-frame{display:none!important}</style>'
+
+
+def split(src):
+    helmet = re.search(r'<helmet>(.*?)</helmet>', src, re.S).group(1)
+    body = re.search(r'<x-dc>(.*?)</x-dc>', src, re.S).group(1)
+    body = re.sub(r'<helmet>.*?</helmet>', '', body, flags=re.S)
+    m = re.search(r"<script type=\"text/x-dc\" data-dc-script data-props='(.*?)'>(.*?)</script>", src, re.S)
+    props_decl = json.loads(html.unescape(m.group(1)))
+    props = {k: v['default'] for k, v in props_decl.items() if not k.startswith('$') and 'default' in v}
+    return helmet.strip(), body.strip(), props, m.group(2).strip()
+
+
+def page(src, head, body_extra_top='', transform=None):
+    helmet, body, props, logic = split(src)
+    for blob, path in BLOBS.items():
+        helmet = helmet.replace('/_blob/' + blob, path)
+        body = body.replace('/_blob/' + blob, path)
+    if transform:
+        body = transform(body)
+    assert '/_blob/' not in helmet + body, 'an upload was not bundled'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{GTAG}
+{head}
+{helmet}
+<style>{COMMON_CSS}</style>
+{HIDE_BADGE}</head>
+<body>
+{body_extra_top}<div id="page">
+{body}
+</div>
+<script>
+{RUNTIME}
+</script>
+<script>
+{logic}
+DCLite.mount(Component, {json.dumps(props)}, document.getElementById('page'));
+</script>
+</body>
+</html>
+"""
+
+
+HONEYPOT = '<p hidden><label>Leave this empty: <input name="bot-field"></label></p>'
+
+
+def main_transform(b):
+    b = b.replace('https://claude.ai/artifact/MnmggA8sKYLni7ZEWvgnPE', 'tree-service-concept.html')
+    b = b.replace('<form onSubmit="{{sendGrader}}"',
+                  '<form name="website-grader" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit="{{sendGrader}}"', 1)
+    b = re.sub(r'(<form name="website-grader"[^>]*>)', r'\1<input type="hidden" name="form-name" value="website-grader">' + HONEYPOT, b, count=1)
+    b = b.replace('<form onSubmit="{{sendContact}}"',
+                  '<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit="{{sendContact}}"', 1)
+    b = re.sub(r'(<form name="contact"[^>]*>)', r'\1<input type="hidden" name="form-name" value="contact">' + HONEYPOT, b, count=1)
+    assert b.count('data-netlify') == 2
+    return b
+
+
+MAIN_HEAD = """<title>FutureRealm | Web Design, Hosting &amp; SEO for Local Businesses</title>
+<meta name="description" content="FutureRealm is a branding, web design, and digital marketing studio. We design, host, and grow websites built for tomorrow. See a free concept of your new site before you pay.">
+<link rel="canonical" href="https://futurerealmdigital.com/">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://futurerealmdigital.com/">
+<meta property="og:title" content="FutureRealm | Building what's next for your business">
+<meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See a free concept of your new site before you pay.">
+<meta property="og:image" content="https://futurerealmdigital.com/assets/highview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"FutureRealm","url":"https://futurerealmdigital.com/","logo":"https://futurerealmdigital.com/assets/logo.png","image":"https://futurerealmdigital.com/assets/highview.jpg","telephone":"+1-417-322-3743","email":"emily@futurerealmdigital.com","founder":{"@type":"Person","name":"Emily Hashagen"},"address":{"@type":"PostalAddress","addressRegion":"MO","addressCountry":"US"},"areaServed":"US","sameAs":["https://www.facebook.com/profile.php?id=61597691499374","https://www.instagram.com/futurerealmmarketing/","https://www.linkedin.com/in/emilyhashagen/"]}</script>"""
+
+TREE_HEAD = """<title>Tree Service Website Concept | FutureRealm</title>
+<meta name="description" content="A sample home services website concept designed by FutureRealm.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/logo.png">"""
+
+TREE_BANNER = """<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">Get a free concept for your business</a></div>
+"""
+
+
+def build():
+    check = '--check' in sys.argv[1:]
+    raw = {
+        'index.html': page((ROOT / 'src/main.dc.html').read_text(), MAIN_HEAD, transform=main_transform),
+        'tree-service-concept.html': page((ROOT / 'src/tree.dc.html').read_text(), TREE_HEAD, TREE_BANNER),
+    }
+    stale = []
+    with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
+        tmp = Path(d)
+        shutil.copytree(OUT / 'assets', tmp / 'assets')
+        b = pw.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+        for name, text in raw.items():
+            (tmp / name).write_text(text)
+            pg = b.new_page()
+            # Nothing from the network (Google Ads, fonts) may run or end up in the saved page.
+            pg.route(re.compile(r'^https?://'), lambda route: route.abort())
+            errs = []
+            pg.on('pageerror', lambda e: errs.append(str(e)))
+            pg.goto((tmp / name).as_uri())
+            pg.wait_for_timeout(300)
+            if errs:
+                sys.exit(f'{name}: {errs}')
+            out = '<!doctype html>\n' + pg.evaluate('document.documentElement.outerHTML')
+            if check:
+                same = (OUT / name).read_text() == out
+                print(name, 'up to date' if same else 'DIFFERS')
+                if not same:
+                    stale.append(name)
+            else:
+                (OUT / name).write_text(out)
+                print(name, len(out), 'bytes')
+        b.close()
+    if stale:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    build()

@@ -7,3 +7,4 @@ The FutureRealm website. Netlify publishes this folder as-is whenever `main` cha
 - `privacy.html`: privacy policy
 - `tree-service-concept.html`: sample concept for prospects (not indexed)
 - `netlify.toml`: redirects and security headers
+- `tools/`: design files and the script that builds the homepage and tree concept page. See `tools/README.md` before editing either page.

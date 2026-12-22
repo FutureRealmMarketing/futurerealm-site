@@ -1,0 +1,26 @@
+# Rebuilding the site
+
+`index.html` and `tree-service-concept.html` are generated. Don't edit them by hand: change the design file, then rebuild. All other pages and settings in the repo are edited directly.
+
+| File | What it is |
+| --- | --- |
+| `src/main.dc.html` | Homepage design, a copy of `project/Main.dc.html` in the [FutureRealm Website design](https://claude.ai/artifact/JzWxNzCPX2u1ns1fGcRocC) |
+| `src/tree.dc.html` | Tree service concept, a copy of `project/Main.dc.html` in the [Tree Service design](https://claude.ai/artifact/MnmggA8sKYLni7ZEWvgnPE) |
+| `dc-lite.js` | Small script placed in both pages: menu, pop-ups and form sending |
+| `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Netlify forms, hidden Netlify badge |
+
+## Making a change
+
+1. Edit the design in Claude, then copy its `project/Main.dc.html` over the matching file in `src/`. If you edit `src/` first, make the same edit in the design so the two don't drift apart.
+2. If the design uses a new uploaded image, save it in `assets/` and add its `/_blob/...` id to `BLOBS` in `build.py`. The build stops if one is missing.
+3. Run the build. It needs Python, `pip install playwright`, and Chrome (set `CHROME` to its path if it isn't found):
+
+   ```
+   python3 tools/build.py
+   ```
+
+4. Check `git diff`, then commit and push to `main`. Netlify publishes it in about a minute.
+
+`python3 tools/build.py --check` says whether the two pages match the design files without changing anything.
+
+This repo is public, so keep passwords, API keys and client details out of it.
