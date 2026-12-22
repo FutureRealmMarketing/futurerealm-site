@@ -434,18 +434,56 @@ dc-if{display:contents}
     if (shown) { b.on = true; bind(w, b.inner, app); }
     return b;
   }
+  /* Send a form, and only say thanks once Netlify has accepted it. If it fails, keep the answers and say so. */
+  function sendForm(el, done) {
+    if (el.__dcSending) return;
+    el.__dcSending = true;
+    var name = el.querySelector('input[name="form-name"]').value;
+    var btn = el.querySelector('button[type="submit"]');
+    var note = el.querySelector('[data-send-error]');
+    if (note) note.parentNode.removeChild(note);
+    if (btn) { btn.style.opacity = '.6'; btn.setAttribute('aria-busy', 'true'); }
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    function finish() {
+      clearTimeout(timer);
+      el.__dcSending = false;
+      if (btn) { btn.style.opacity = ''; btn.removeAttribute('aria-busy'); }
+    }
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(el)).toString(), signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Form not accepted: ' + r.status);
+        finish();
+        done();
+        location.assign('/thank-you?form=' + encodeURIComponent(name));
+      })
+      .catch(function () {
+        finish();
+        var n = document.createElement('div');
+        n.setAttribute('data-send-error', '');
+        n.setAttribute('role', 'alert');
+        n.style.cssText = 'background:#FFF4E5;color:#5A2A00;border:1px solid #E8A95B;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45';
+        n.appendChild(document.createTextNode("That didn't go through. Your answers are still here, so please try again, or "));
+        var t = document.createElement('a');
+        t.href = 'sms:+14173223743?&body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website.';
+        t.style.cssText = 'color:inherit;font-weight:700';
+        t.textContent = 'text us at (417) 322-3743';
+        n.appendChild(t);
+        n.appendChild(document.createTextNode('.'));
+        var row = btn ? btn.parentNode : null;
+        if (row && row !== el) row.parentNode.insertBefore(n, row); else el.insertBefore(n, btn);
+        if (n.scrollIntoView) n.scrollIntoView({ block: 'center' });
+      });
+  }
   function wire(el, app) {
     if (el.__dcWired) return; el.__dcWired = true;
     el.getAttribute('data-dc-on').split(';').forEach(function (pair) {
       var ev = pair.split(':')[0], key = pair.split(':')[1];
       el.addEventListener(ev, function (e) {
         if (ev === 'submit' && el.querySelector('input[name="form-name"]')) {
-          try {
-            var fname = el.querySelector('input[name="form-name"]').value;
-            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(el)).toString() })
-              .then(function (r) { if (r.ok) location.assign('/thank-you?form=' + encodeURIComponent(fname)); })
-              .catch(function () {});
-          } catch (err) {}
+          e.preventDefault();
+          sendForm(el, function () { var ok = app.vals[key]; if (typeof ok === 'function') ok(e); });
+          return;
         }
         var fn = app.vals[key];
         if (typeof fn === 'function') fn(e);

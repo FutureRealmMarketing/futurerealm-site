@@ -33,7 +33,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 @keyframes frMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .frMarq{animation:frMarq 36s linear infinite}
 .grain{position:relative;isolation:isolate}
-.grain::after{content:"";position:absolute;inset:0;background-image:url(assets/grain.png);background-size:220px;opacity:.09;mix-blend-mode:overlay;pointer-events:none;z-index:0}
+.grain::after{content:"";position:absolute;inset:0;background-image:url(assets/grain.webp);background-size:220px;opacity:.09;mix-blend-mode:overlay;pointer-events:none;z-index:0}
 .grain>*{position:relative;z-index:1}
 .lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s cubic-bezier(.2,.7,.2,1)}
 .lift:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(14,14,17,.45)}
@@ -80,7 +80,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 @media (max-width: 760px){.frMenu{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}
 .frNav a{white-space:nowrap}
 @media (max-width: 960px){.frNav{display:none!important}.frBurger{display:inline-flex}.frHideM{display:none}}
-@media (max-width: 760px){.frHeroImg{display:none!important}}
+@media (min-width: 761px) and (max-width: 1420px){.frMain{font-size:16px!important;padding-left:22px!important;padding-right:22px!important;white-space:nowrap}.frPair{gap:10px!important}.frPair a{font-size:16px!important;padding-left:18px!important;padding-right:18px!important}}
+@media (max-width: 760px){.frHeroImg{display:none!important}.frPair{width:100%;gap:10px!important}.frPair a{flex:1 1 auto;padding-left:14px!important;padding-right:14px!important}}
 .frSvc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .frSvc:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(14,14,17,.4);border-color:#CBBDA4}
 </style>
@@ -143,18 +144,32 @@ dc-if{display:contents}
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) 32px clamp(48px, 5.5vw, 72px); display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px); align-items: center">
 <div style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <h1 style="margin: 0; font-weight: 700; font-size: clamp(52px, 7.4vw, 104px); line-height: 0.95; letter-spacing: -3.5px">Building what's <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">next</span> for your business.</h1>
-<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #3a3832; max-width: 560px">FutureRealm is a branding, web design, and digital marketing studio for businesses. We design, host, and grow websites built for tomorrow, so your phone rings today!</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #3a3832; max-width: 560px">See your new website before you pay for it. We design, host, and grow custom sites for local businesses, and most launch in 2 to 3 weeks.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px&quot;}">Get a Free Homepage Concept<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
-<a href="#work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 999px">View Our Work</a>
+<a class="frMain" href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px&quot;}">Get a Free Homepage Concept<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="frPair" style="display: flex; gap: 12px">
+<a href="#work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">View Our Work</a>
+<a href="#services" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">Services</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; font-weight: 600; color: #3a3832"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>See your site before you pay</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>Fast launch, no months-long wait</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>We handle it all, start to finish</span></div>
-<a href="#about" style="display: flex; align-items: center; gap: 14px; text-decoration: none; align-self: flex-start; margin-top: 4px"><img src="assets/emily-headshot.jpg" alt="Emily Hashagen" style="width: 60px; height: 60px; border-radius: 999px; object-fit: cover; display: block; border: 3px solid #ffffff; box-shadow: 0 0 0 1px #D3C5AD, 0 10px 24px -10px rgba(18,18,20,0.35)"><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700; font-size: 16px">Hi, I'm Emily.</span><span style="font-size: 14px; color: #55524b">Founder · 15+ years in marketing and customer experience</span></span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; font-weight: 600; color: #3a3832"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>No obligation</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>You own everything</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>We handle it all, start to finish</span></div>
+<a href="#about" style="display: flex; align-items: center; gap: 14px; text-decoration: none; align-self: flex-start; margin-top: 4px"><img src="assets/emily-headshot.webp" alt="Emily Hashagen" style="width: 60px; height: 60px; border-radius: 999px; object-fit: cover; display: block; border: 3px solid #ffffff; box-shadow: 0 0 0 1px #D3C5AD, 0 10px 24px -10px rgba(18,18,20,0.35)"><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700; font-size: 16px">Hi, I'm Emily.</span><span style="font-size: 14px; color: #55524b">Founder · 15+ years in marketing and customer experience</span></span></a>
 </div>
 <figure class="frHeroImg" style="flex: 1 1 520px; min-width: 0; margin: 0; align-self: flex-start; margin-top: 16px; display: flex; flex-direction: column; gap: 14px">
-<img src="assets/highview.jpg" alt="HighView Civic Strategies website, designed by FutureRealm" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #D3C5AD; box-shadow: 0 30px 60px -34px rgba(30,35,34,0.5)">
+<img loading="lazy" decoding="async" width="1400" height="875" src="assets/highview.webp" alt="HighView Civic Strategies website, designed by FutureRealm" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #D3C5AD; box-shadow: 0 30px 60px -34px rgba(30,35,34,0.5)">
 <figcaption style="font-size: 14px; color: #55524b">HighView Civic Strategies, a recent FutureRealm build</figcaption>
 </figure>
+</div>
+</section>
+
+<section id="proof" aria-label="Customer result" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(26px, 3vw, 36px) 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px">
+<figure style="margin: 0; flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div>
+<blockquote style="margin: 0; font-size: clamp(20px, 2vw, 25px); font-weight: 600; line-height: 1.35; letter-spacing: -0.4px">"We received over 55 bookings our first season for a brand new business thanks to Emily's expertise..."</blockquote>
+<figcaption style="font-size: 15px; color: #55524b">Paige King, Partner, The Seasonal Collective</figcaption>
+</figure>
+<a class="tl" href="#reviews" style="font-size: 16px">Read the reviews <span aria-hidden="true">→</span></a>
 </div>
 </section>
 
@@ -171,7 +186,7 @@ dc-if{display:contents}
 <article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
 <div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
 <div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">seasonalcollectivemo.com/packages</div><div style="width: 40px"></div></div>
-<img src="assets/seasonal-collective.jpg" alt="The Seasonal Collective homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<img loading="lazy" decoding="async" src="assets/seasonal-collective.webp" alt="The Seasonal Collective homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">The Seasonal Collective</h3>
@@ -183,11 +198,11 @@ dc-if{display:contents}
 <article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
 <div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
 <div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">ccocert.org</div><div style="width: 40px"></div></div>
-<img src="assets/cco.jpg" alt="National certification nonprofit website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<img loading="lazy" decoding="async" src="assets/cco.webp" alt="National certification nonprofit website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">National Certification Nonprofit</h3>
-<p style="margin: 0; color: #b9b4a7; font-size: 17px">100+ pages. 80,000+ more visitors from search in under a year.</p>
+<p style="margin: 0; color: #b9b4a7; font-size: 17px">150+ pages. 80,000+ more visitors from search in under a year.</p>
 </div>
 <a class="tl" href="https://ccocert.org/en/" style="align-self: flex-start; font-size: 16px">View live site <span aria-hidden="true">→</span></a>
 </article>
@@ -195,7 +210,7 @@ dc-if{display:contents}
 <article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
 <div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
 <div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">highviewcivic.com</div><div style="width: 40px"></div></div>
-<img src="assets/highview.jpg" alt="HighView Civic Strategies homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<img loading="lazy" decoding="async" src="assets/highview.webp" alt="HighView Civic Strategies homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">HighView Civic Strategies</h3>
@@ -207,7 +222,7 @@ dc-if{display:contents}
 <article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
 <div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
 <div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">sample · tree service</div><div style="width: 40px"></div></div>
-<img src="assets/tree-service-concept.jpg" alt="Tree service sample website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
+<img loading="lazy" decoding="async" src="assets/tree-service-concept.webp" alt="Tree service sample website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">Home Services Concept</h3><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #1E2322; background: #22D3EE; padding: 5px 10px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #1E2322; background: {{highlight}}; padding: 5px 10px; border-radius: 999px&quot;}">Concept</span></div>
@@ -344,7 +359,7 @@ dc-if{display:contents}
 
 <section id="about" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px); align-items: center">
-<img class="reveal" src="assets/emily-portrait.jpg" alt="Emily Hashagen, founder of FutureRealm" style="flex: 1 1 340px; min-width: 0; max-width: 440px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; display: block">
+<img loading="lazy" decoding="async" class="reveal" src="assets/emily-portrait.webp" alt="Emily Hashagen, founder of FutureRealm" style="flex: 1 1 340px; min-width: 0; max-width: 440px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; display: block">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 4.8vw, 60px); line-height: 1; letter-spacing: -2.2px">Built by someone who understands business, not just websites.</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">FutureRealm was founded by Emily Hashagen on a simple belief: a website should do more than look good. It should bring in business.</p>
@@ -455,8 +470,8 @@ dc-if{display:contents}
 <div class="frCRow" style="display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid #353C3A; padding-top: 48px">
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" class="frForm" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px" data-dc-on="submit:sendContact"><input type="hidden" name="form-name" value="contact"><p hidden=""><label>Leave this empty: <input name="bot-field"></label></p>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #b9b4a7"><span><dc-t data-tpl="{{stepLabel}}">Step 1 of 3</dc-t></span><span><dc-t data-tpl="{{stepName}}">What you need</dc-t></span></div>
-<div style="display: flex; gap: 6px" aria-hidden="true"><span style="flex: 1; height: 4px; border-radius: 999px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1; height: 4px; border-radius: 999px; background: {{bar1}}&quot;}"></span><span style="flex: 1; height: 4px; border-radius: 999px; background: #353C3A" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1; height: 4px; border-radius: 999px; background: {{bar2}}&quot;}"></span><span style="flex: 1; height: 4px; border-radius: 999px; background: #353C3A" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1; height: 4px; border-radius: 999px; background: {{bar3}}&quot;}"></span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #b9b4a7"><span><dc-t data-tpl="{{stepLabel}}">Step 1 of 2</dc-t></span><span><dc-t data-tpl="{{stepName}}">What you need</dc-t></span></div>
+<div style="display: flex; gap: 6px" aria-hidden="true"><span style="flex: 1; height: 4px; border-radius: 999px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1; height: 4px; border-radius: 999px; background: {{bar1}}&quot;}"></span><span style="flex: 1; height: 4px; border-radius: 999px; background: #353C3A" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1; height: 4px; border-radius: 999px; background: {{bar2}}&quot;}"></span></div>
 </div>
 <input type="hidden" name="need" value="" data-dc-tpl="{&quot;value&quot;:&quot;{{needLabel}}&quot;}">
 <input type="hidden" name="plan" value="" data-dc-tpl="{&quot;value&quot;:&quot;{{plan}}&quot;}">
@@ -468,13 +483,6 @@ dc-if{display:contents}
 <div class="frBtns frStick" style="display: flex; gap: 12px"><button type="button" style="background: #0A7B8C; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer" data-dc-tpl="{&quot;style&quot;:&quot;background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer&quot;}" data-dc-on="click:next1">Next</button></div>
 </div>
 <div class="frStep" style="display: none; flex-direction: column; gap: 18px" data-dc-tpl="{&quot;style&quot;:&quot;display: {{s2Display}}; flex-direction: column; gap: 18px&quot;}">
-<div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">About the project</div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">When would you like to launch?<select name="timeline" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Website budget<select name="budget" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>Around $2,500</option><option>$2,500 to $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Current website, if you have one<input type="text" name="site" inputmode="url" autocapitalize="none" placeholder="yourbusiness.com" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
-<div class="frBtns" style="display: flex; gap: 12px"><button type="button" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer" data-dc-on="click:back2">Back</button><button type="button" style="background: #0A7B8C; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer" data-dc-tpl="{&quot;style&quot;:&quot;background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer&quot;}" data-dc-on="click:next2">Next</button></div>
-</div>
-<div class="frStep" style="display: none; flex-direction: column; gap: 18px" data-dc-tpl="{&quot;style&quot;:&quot;display: {{s3Display}}; flex-direction: column; gap: 18px&quot;}">
 <div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Where should we reach you?</div>
 <div class="frFields" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Name<input type="text" name="name" autocomplete="name" required="" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
@@ -482,8 +490,16 @@ dc-if{display:contents}
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Mobile phone<input type="tel" name="phone" autocomplete="tel" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Email<input type="email" name="email" autocomplete="email" required="" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Anything else? (optional)<textarea name="notes" rows="2" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box; resize: vertical"></textarea></label>
-<div class="frBtns" style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer" data-dc-on="click:back3">Back</button><button type="submit" style="background: #0A7B8C; color: #ffffff; border: 0; border-radius: 999px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px&quot;}">Send My Request<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></button></div>
+<details class="frMore" style="border: 1px solid #3F4745; border-radius: 14px; padding: 0 16px">
+<summary style="cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; color: #F4EEE3">Add project details (optional)<span class="faqPlus" aria-hidden="true" style="font-size: 24px; font-weight: 400; color: #22D3EE; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 24px; font-weight: 400; color: {{highlight}}; transition: transform .2s&quot;}">+</span></summary>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 0 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">When would you like to launch?<select name="timeline" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Website budget<select name="budget" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: #1E2322; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"><option value="">Choose one</option><option>Around $2,500</option><option>$2,500 to $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Current website, if you have one<input type="text" name="site" inputmode="url" autocapitalize="none" placeholder="yourbusiness.com" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Anything else?<textarea name="notes" rows="2" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box; resize: vertical"></textarea></label>
+</div>
+</details>
+<div class="frBtns" style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer" data-dc-on="click:back2">Back</button><button type="submit" style="background: #0A7B8C; color: #ffffff; border: 0; border-radius: 999px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px&quot;}">Send My Request<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></button></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; font-weight: 500; color: #b9b4a7"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{highlight}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>No obligation</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{highlight}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>You own everything</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{highlight}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>Reply within 1 business day</span></div>
 <p style="margin: 0; font-size: 13px; color: #8a8577; max-width: 520px">By submitting, you agree to be contacted about your project by text or email. Your information is never sold or shared.</p>
 </div>
@@ -508,7 +524,7 @@ dc-if{display:contents}
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 56px) 32px 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; letter-spacing: -1px"><img src="assets/logo.png" alt="FutureRealm logo" style="height: 44px; width: auto; display: block">FutureRealm</div>
+<div style="display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; letter-spacing: -1px"><img loading="lazy" decoding="async" src="assets/logo.png" alt="FutureRealm logo" style="height: 44px; width: auto; display: block">FutureRealm</div>
 <p style="margin: 0; color: #b9b4a7; max-width: 340px">A branding, web design, and digital marketing studio for service businesses. Built for tomorrow.</p>
 <div style="display: flex; gap: 10px; margin-top: 6px"><a href="https://www.facebook.com/profile.php?id=61597691499374" target="_blank" rel="noopener" aria-label="FutureRealm on Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg></a><a href="https://www.instagram.com/futurerealmmarketing/" target="_blank" rel="noopener" aria-label="FutureRealm on Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a><a href="https://www.linkedin.com/in/emilyhashagen/" target="_blank" rel="noopener" aria-label="Emily Hashagen on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 5 0V17"></path></svg></a></div>
 </div>
@@ -556,7 +572,7 @@ dc-if{display:contents}
 </div>
 </div>
 </template></dc-if>
-<div class="frMBar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(18,18,20,0.94); border-top: 1px solid rgba(255,255,255,0.12)">
+<div class="frMBar frOff" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(18,18,20,0.94); border-top: 1px solid rgba(255,255,255,0.12)">
 <a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="flex: 1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; font-weight: 700; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"></path></svg>Text Us</a>
 <a href="#contact" style="flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #0A7B8C; color: #ffffff; font-weight: 700; font-size: 16px" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 16px&quot;}">Get a Free Concept</a>
 </div>
@@ -694,18 +710,56 @@ dc-if{display:contents}
     if (shown) { b.on = true; bind(w, b.inner, app); }
     return b;
   }
+  /* Send a form, and only say thanks once Netlify has accepted it. If it fails, keep the answers and say so. */
+  function sendForm(el, done) {
+    if (el.__dcSending) return;
+    el.__dcSending = true;
+    var name = el.querySelector('input[name="form-name"]').value;
+    var btn = el.querySelector('button[type="submit"]');
+    var note = el.querySelector('[data-send-error]');
+    if (note) note.parentNode.removeChild(note);
+    if (btn) { btn.style.opacity = '.6'; btn.setAttribute('aria-busy', 'true'); }
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    function finish() {
+      clearTimeout(timer);
+      el.__dcSending = false;
+      if (btn) { btn.style.opacity = ''; btn.removeAttribute('aria-busy'); }
+    }
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(el)).toString(), signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Form not accepted: ' + r.status);
+        finish();
+        done();
+        location.assign('/thank-you?form=' + encodeURIComponent(name));
+      })
+      .catch(function () {
+        finish();
+        var n = document.createElement('div');
+        n.setAttribute('data-send-error', '');
+        n.setAttribute('role', 'alert');
+        n.style.cssText = 'background:#FFF4E5;color:#5A2A00;border:1px solid #E8A95B;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45';
+        n.appendChild(document.createTextNode("That didn't go through. Your answers are still here, so please try again, or "));
+        var t = document.createElement('a');
+        t.href = 'sms:+14173223743?&body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website.';
+        t.style.cssText = 'color:inherit;font-weight:700';
+        t.textContent = 'text us at (417) 322-3743';
+        n.appendChild(t);
+        n.appendChild(document.createTextNode('.'));
+        var row = btn ? btn.parentNode : null;
+        if (row && row !== el) row.parentNode.insertBefore(n, row); else el.insertBefore(n, btn);
+        if (n.scrollIntoView) n.scrollIntoView({ block: 'center' });
+      });
+  }
   function wire(el, app) {
     if (el.__dcWired) return; el.__dcWired = true;
     el.getAttribute('data-dc-on').split(';').forEach(function (pair) {
       var ev = pair.split(':')[0], key = pair.split(':')[1];
       el.addEventListener(ev, function (e) {
         if (ev === 'submit' && el.querySelector('input[name="form-name"]')) {
-          try {
-            var fname = el.querySelector('input[name="form-name"]').value;
-            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(el)).toString() })
-              .then(function (r) { if (r.ok) location.assign('/thank-you?form=' + encodeURIComponent(fname)); })
-              .catch(function () {});
-          } catch (err) {}
+          e.preventDefault();
+          sendForm(el, function () { var ok = app.vals[key]; if (typeof ok === 'function') ok(e); });
+          return;
         }
         var fn = app.vals[key];
         if (typeof fn === 'function') fn(e);
@@ -757,12 +811,17 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { step: 1, need: [], showErr1: false, thanksOpen: false, thanksTitle: '', thanksIntro: '', menuOpen: false, svcOpen: false, plan: '' };
-    // On phones, slide the bottom bar away while the contact form is on screen, so it never covers Next.
+    // On phones, show the bottom bar only between the opening buttons and the contact form, so it never covers either.
     setTimeout(() => {
       const bar = document.querySelector('.frMBar');
+      const main = document.querySelector('.frMain');
       const contact = document.getElementById('contact');
-      if (!bar || !contact || !window.IntersectionObserver) return;
-      new IntersectionObserver((seen) => { bar.classList.toggle('frOff', seen[seen.length - 1].isIntersecting); }, { rootMargin: '-50% 0px -50% 0px' }).observe(contact);
+      if (!bar || !main || !contact || !window.IntersectionObserver) return;
+      const seen = { main: true, contact: false };
+      const update = () => bar.classList.toggle('frOff', seen.main || seen.contact);
+      const last = (list) => list[list.length - 1];
+      new IntersectionObserver((l) => { const e = last(l); seen.main = e.isIntersecting || e.boundingClientRect.top > 0; update(); }).observe(main);
+      new IntersectionObserver((l) => { seen.contact = last(l).isIntersecting; update(); }, { rootMargin: '-50% 0px -50% 0px' }).observe(contact);
     }, 0);
   }
   renderVals() {
@@ -771,7 +830,7 @@ class Component extends DCLogic {
     const highlight = this.props.highlight ?? '#22D3EE';
     const st = this.state;
     const labels = ['A new website', 'Redo my current website', 'Get found on Google and AI', 'Hosting and ongoing care', 'Branding', 'Not sure yet'];
-    const names = ['', 'What you need', 'Project details', 'Contact info'];
+    const names = ['', 'What you need', 'Contact info'];
     const first = (form, key) => { const el = form && form.elements ? form.elements[key] : null; return el && el.value ? String(el.value).trim().split(' ')[0] : ''; };
     // After a step change, bring the top of the form back into view if it is off screen.
     const showForm = () => setTimeout(() => {
@@ -782,7 +841,7 @@ class Component extends DCLogic {
     }, 50);
     const v = {
       accent, highlight,
-      stepLabel: 'Step ' + st.step + ' of 3',
+      stepLabel: 'Step ' + st.step + ' of 2',
       stepName: names[st.step],
       needLabel: st.need.map((i) => labels[i]).join(', '),
       showErr1: st.showErr1,
@@ -794,14 +853,10 @@ class Component extends DCLogic {
       clearPlan: () => this.setState({ plan: '' }),
       s1Display: st.step === 1 ? 'flex' : 'none',
       s2Display: st.step === 2 ? 'flex' : 'none',
-      s3Display: st.step === 3 ? 'flex' : 'none',
       bar1: highlight,
       bar2: st.step >= 2 ? highlight : '#353C3A',
-      bar3: st.step >= 3 ? highlight : '#353C3A',
       next1: () => { if (st.need.length === 0) { this.setState({ showErr1: true }); } else { this.setState({ step: 2, showErr1: false }); showForm(); } },
-      next2: () => { this.setState({ step: 3 }); showForm(); },
       back2: () => { this.setState({ step: 1 }); showForm(); },
-      back3: () => { this.setState({ step: 2 }); showForm(); },
       sendContact: (e) => {
         stop(e);
         const n = first(e && e.target, 'name');
