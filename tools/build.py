@@ -15,6 +15,8 @@ RUNTIME = (ROOT / 'dc-lite.js').read_text()
 CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
 
 BLOBS = {
+    'b62096c2b39e163c68c31d61acfad1d0': 'assets/tree-phone.webp',
+    '92c68c79a46d8f1ee381022bd2636129': 'assets/seasonal-phone.webp',
     'cf3c44d302fc8560ad12e5a54b7209c4': 'assets/logo.png',
     'c02d4d265d463bf4f9519f17e17b1c4f': 'assets/grain.webp',
     'cdb5687d8c6b5e12c156150498b4bb74': 'assets/emily-headshot.webp',
