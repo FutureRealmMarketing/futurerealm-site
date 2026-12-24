@@ -38,6 +38,28 @@ dc-if{display:contents}
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18649285291');</script>"""
 
+# Google Tag Manager. Added after the page is saved: run during the build, it would leave a second copy of itself behind.
+GTM_HEAD = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PTNDJ9VJ');</script>
+<!-- End Google Tag Manager -->
+"""
+GTM_BODY = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTNDJ9VJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+"""
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+
+
+def add_gtm(text):
+    assert text.count(VIEWPORT) == 1 and text.count('<body>\n') == 1, 'no place for Tag Manager'
+    return text.replace(VIEWPORT, VIEWPORT + GTM_HEAD).replace('<body>\n', '<body>\n' + GTM_BODY)
+
+
 HIDE_BADGE = '<style>#nl-badge-frame{display:none!important}</style>'
 
 
@@ -149,7 +171,7 @@ def build():
             pg.wait_for_timeout(300)
             if errs:
                 sys.exit(f'{name}: {errs}')
-            out = '<!doctype html>\n' + pg.evaluate('document.documentElement.outerHTML')
+            out = add_gtm('<!doctype html>\n' + pg.evaluate('document.documentElement.outerHTML'))
             if check:
                 same = (OUT / name).read_text() == out
                 print(name, 'up to date' if same else 'DIFFERS')
