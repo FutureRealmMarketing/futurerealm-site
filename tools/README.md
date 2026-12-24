@@ -10,7 +10,7 @@
 | `dc-lite.js` | Small script placed in both pages: menu, pop-ups and form sending |
 | `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Google Tag Manager, Netlify forms, hidden Netlify badge |
 
-Every page carries Google Tag Manager (`GTM-PTNDJ9VJ`) and the Google tag for Google Ads and Google Analytics (`G-JKT9PVZQ51`). Copy both from `privacy.html` into any new page. Don't also add Google Ads or Analytics inside Tag Manager, or visits count twice.
+Every page carries two Google Tag Manager containers and the Google Ads tag. Copy all of it from `privacy.html` into any new page. `GTM-MJ2597LV` is what loads Google Analytics (`G-JKT9PVZQ51`), so don't also add Analytics to the pages, or Analytics or Google Ads to `GTM-PTNDJ9VJ`: visits would count twice.
 
 ## Making a change
 
