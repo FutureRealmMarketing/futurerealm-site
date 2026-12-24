@@ -31,7 +31,7 @@ PAGES = {
     },
     'web-design-springfield-mo': {
         'title': 'Web Design in Springfield, MO | FutureRealm',
-        'description': 'Web design for Springfield, MO businesses. Custom, phone-friendly websites starting at $2,495, with a free homepage concept before you pay.',
+        'description': 'Web design from a studio based in Springfield, MO. Custom, phone-friendly websites starting at $2,495, with a free homepage concept before you pay.',
         'service': 'Web design in Springfield, Missouri',
         'area': {'@type': 'City', 'name': 'Springfield', 'containedInPlace': {'@type': 'State', 'name': 'Missouri'}},
         'cta': ('See your new website <span class="hl">first.</span>', "Tell us about your Springfield business and we'll design a free homepage concept.", 'Get a Free Homepage Concept'),
@@ -61,7 +61,7 @@ def page(slug, p):
         'description': p['description'], 'url': url, 'areaServed': p['area'],
         'provider': {'@type': 'ProfessionalService', 'name': 'FutureRealm', 'url': SITE + '/', 'telephone': '+1-417-322-3743',
                      'image': SITE + '/assets/share-card.png',
-                     'address': {'@type': 'PostalAddress', 'addressRegion': 'MO', 'addressCountry': 'US'}},
+                     'address': {'@type': 'PostalAddress', 'addressLocality': 'Springfield', 'addressRegion': 'MO', 'addressCountry': 'US'}},
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     head, lead, button = p['cta']
