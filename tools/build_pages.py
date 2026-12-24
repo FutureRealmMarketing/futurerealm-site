@@ -65,15 +65,18 @@ def page(slug, p):
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     head, lead, button = p['cta']
-    # Same Google Ads tag and hidden Netlify badge as the homepage.
+    # Same Tag Manager, Google Ads tag and hidden Netlify badge as the homepage.
     build = (ROOT / 'build.py').read_text()
     gtag = re.search(r'GTAG = """(.*?)"""', build, re.S).group(1)
+    gtm_head = re.search(r'GTM_HEAD = """(.*?)"""', build, re.S).group(1).strip()
+    gtm_body = re.search(r'GTM_BODY = """(.*?)"""', build, re.S).group(1).strip()
     badge = re.search(r"HIDE_BADGE = '(.*?)'", build).group(1)
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{gtm_head}
 {gtag}
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -99,6 +102,7 @@ def page(slug, p):
 {badge}
 </head>
 <body>
+{gtm_body}
 <div class="top"><div class="wrap"><span>Branding · Website Design · Hosting · SEO &amp; AEO · Digital Strategy</span><span><a href="{SMS}">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a></span></div></div>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
