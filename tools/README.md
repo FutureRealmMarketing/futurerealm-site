@@ -1,6 +1,6 @@
 # Rebuilding the site
 
-`index.html` and `tree-service-concept.html` are generated. Don't edit them by hand: change the design file, then rebuild. All other pages and settings in the repo are edited directly.
+`index.html`, `tree-service-concept.html` and the service pages are generated. Don't edit them by hand: change the design file, then rebuild. All other pages and settings in the repo are edited directly.
 
 | File | What it is |
 | --- | --- |
@@ -9,6 +9,10 @@
 | `src/share-card.html` | Image shown when the link is shared. Screenshot it at 1200 x 630 and save as `assets/share-card.png` |
 | `dc-lite.js` | Small script placed in both pages: menu, pop-ups and form sending |
 | `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Netlify forms, hidden Netlify badge |
+
+## Service pages
+
+`website-design.html`, `local-seo.html` and `web-design-springfield-mo.html` are generated too. Edit the page text in `src/pages/`, the shared look in `src/pages/page.css`, and titles and search descriptions in `build_pages.py`, then run `python3 tools/build_pages.py` (plain Python, nothing to install). Their footer comes from `src/main.dc.html`, so run it after a homepage footer change as well. List new pages in `sitemap.xml`.
 
 ## Making a change
 
