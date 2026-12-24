@@ -8,9 +8,9 @@
 | `src/tree.dc.html` | Tree service concept, a copy of `project/Main.dc.html` in the [Tree Service design](https://claude.ai/artifact/MnmggA8sKYLni7ZEWvgnPE) |
 | `src/share-card.html` | Image shown when the link is shared. Screenshot it at 1200 x 630 and save as `assets/share-card.png` |
 | `dc-lite.js` | Small script placed in both pages: menu, pop-ups and form sending |
-| `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Google Tag Manager, Netlify forms, hidden Netlify badge |
+| `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Google Tag Manager, Meta Pixel, Netlify forms, hidden Netlify badge |
 
-Every page carries two Google Tag Manager containers and the Google Ads tag. Copy all of it from `privacy.html` into any new page. `GTM-MJ2597LV` is what loads Google Analytics (`G-JKT9PVZQ51`), so don't also add Analytics to the pages, or Analytics or Google Ads to `GTM-PTNDJ9VJ`: visits would count twice.
+Every page carries two Google Tag Manager containers, the Meta Pixel (`1505960495058481`) and the Google Ads tag. Copy all of it from `privacy.html` into any new page. `GTM-MJ2597LV` is what loads Google Analytics (`G-JKT9PVZQ51`), so don't also add Analytics to the pages, or Analytics or Google Ads to `GTM-PTNDJ9VJ`: visits would count twice.
 
 ## Service pages
 
