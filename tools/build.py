@@ -36,7 +36,7 @@ dc-if{display:contents}
 
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18649285291');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18649285291');gtag('config','G-JKT9PVZQ51');</script>"""
 
 # Google Tag Manager. Added after the page is saved: run during the build, it would leave a second copy of itself behind.
 GTM_HEAD = """<!-- Google Tag Manager -->
