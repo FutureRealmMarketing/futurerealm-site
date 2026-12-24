@@ -8,7 +8,9 @@
 | `src/tree.dc.html` | Tree service concept, a copy of `project/Main.dc.html` in the [Tree Service design](https://claude.ai/artifact/MnmggA8sKYLni7ZEWvgnPE) |
 | `src/share-card.html` | Image shown when the link is shared. Screenshot it at 1200 x 630 and save as `assets/share-card.png` |
 | `dc-lite.js` | Small script placed in both pages: menu, pop-ups and form sending |
-| `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Netlify forms, hidden Netlify badge |
+| `build.py` | Puts the pages together: page titles and search tags, Google Ads tag, Google Tag Manager, Netlify forms, hidden Netlify badge |
+
+Every page carries Google Tag Manager (`GTM-PTNDJ9VJ`) and the Google Ads tag. Copy both from `thank-you.html` into any new page. Don't also add the Google Ads tag inside Tag Manager, or visits count twice.
 
 ## Service pages
 
