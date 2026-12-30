@@ -21,10 +21,10 @@ PAGES = {
     },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
-        'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage free, before you pay. Most sites launch in 2 to 3 weeks.',
+        'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 to 3 weeks.',
         'service': 'Website design',
         'area': AREA_US,
-        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage Free'),
+        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
     },
     'local-seo': {
         'title': 'Local SEO Services for Small Businesses | FutureRealm',
@@ -38,19 +38,19 @@ PAGES = {
         'description': 'Web design from a studio based in Springfield, MO. Custom, phone-friendly websites starting at $2,495, and you see your new homepage free before you pay.',
         'service': 'Web design in Springfield, Missouri',
         'area': {'@type': 'City', 'name': 'Springfield', 'containedInPlace': {'@type': 'State', 'name': 'Missouri'}},
-        'cta': ('See your new website <span class="hl">first.</span>', "Tell us about your Springfield business and we'll design your new homepage, free.", 'See Your New Homepage Free'),
+        'cta': ('See your new website <span class="hl">first.</span>', "Tell us about your Springfield business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
     },
 }
 
 NAV = [('Work', '/work'), ('Services', '/#services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
 
-BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage Free</a></div>'
+BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
 
 
 def footer():
     """The homepage footer, with its links pointing back at the homepage."""
     src = (ROOT / 'src/main.dc.html').read_text()
-    f = re.search(r'<footer.*?</footer>', src, re.S).group(0)
+    f = re.findall(r'<footer class="grain".*?</footer>', src, re.S)[-1]  # not the quote's footer
     f = f.replace('/_blob/cf3c44d302fc8560ad12e5a54b7209c4', 'assets/logo.png').replace('{{accent}}', '#0A7B8C')
     f = f.replace('href="#', 'href="/#')
     assert '{{' not in f and '/_blob/' not in f, 'the homepage footer uses something this script does not know'
@@ -121,8 +121,8 @@ def page(slug, p):
 <div class="top"><div class="wrap"><span>Websites · Logos · Google · Calls and texts · Hosting</span><span><a href="{SMS}">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a></span></div></div>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
-<nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">See Your New Homepage Free</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">See Your New Homepage Free</a></div></details>
+<nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
 <main>
 {body}{end}

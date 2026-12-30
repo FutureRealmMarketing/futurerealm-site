@@ -223,3 +223,5 @@
 .svCare .also{align-self:center;background:none;box-shadow:none;padding:0;margin-top:22px;font-size:16px;font-weight:600;color:#086270;text-align:center}
 .svCare.on.go .also{animation:svIn .45s 3.2s both}
 @media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
+@media(max-width:380px){.frMBar a{font-size:13.5px!important}.frMBar{gap:8px!important}}
+@media(max-width:350px){.frMBar a{font-size:12px!important}}

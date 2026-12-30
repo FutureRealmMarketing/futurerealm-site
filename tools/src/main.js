@@ -82,7 +82,7 @@
   // 6. Services: take turns until someone picks one
   {
     const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
-    const links = scenes.map(() => ['See Your New Homepage Free', '#contact']);
+    const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
     let now = 0, timer = 0, picked = still, over = false, live = false;
     const wait = () => {
       clearTimeout(timer); rows.forEach(r => r.classList.remove('timed'));
