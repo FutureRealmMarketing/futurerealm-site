@@ -15,12 +15,16 @@ SMS = 'sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%
 AREA_US = {'@type': 'Country', 'name': 'United States'}
 
 PAGES = {
+    'work': {
+        'title': 'Our Work: Client Websites and Results | FutureRealm',
+        'description': 'See websites FutureRealm has built, what they do, and the results: 55+ first-season bookings and 80,000+ more visitors from search.',
+    },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
-        'description': 'Custom website design for local businesses, starting at $2,495. See a free homepage concept before you pay. Most sites launch in 2 to 3 weeks.',
+        'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage free, before you pay. Most sites launch in 2 to 3 weeks.',
         'service': 'Website design',
         'area': AREA_US,
-        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design a free homepage concept.", 'Get a Free Homepage Concept'),
+        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage Free'),
     },
     'local-seo': {
         'title': 'Local SEO Services for Small Businesses | FutureRealm',
@@ -31,14 +35,16 @@ PAGES = {
     },
     'web-design-springfield-mo': {
         'title': 'Web Design in Springfield, MO | FutureRealm',
-        'description': 'Web design from a studio based in Springfield, MO. Custom, phone-friendly websites starting at $2,495, with a free homepage concept before you pay.',
+        'description': 'Web design from a studio based in Springfield, MO. Custom, phone-friendly websites starting at $2,495, and you see your new homepage free before you pay.',
         'service': 'Web design in Springfield, Missouri',
         'area': {'@type': 'City', 'name': 'Springfield', 'containedInPlace': {'@type': 'State', 'name': 'Missouri'}},
-        'cta': ('See your new website <span class="hl">first.</span>', "Tell us about your Springfield business and we'll design a free homepage concept.", 'Get a Free Homepage Concept'),
+        'cta': ('See your new website <span class="hl">first.</span>', "Tell us about your Springfield business and we'll design your new homepage, free.", 'See Your New Homepage Free'),
     },
 }
 
-NAV = [('Work', '/#work'), ('Services', '/#services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
+NAV = [('Work', '/work'), ('Services', '/#services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
+
+BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage Free</a></div>'
 
 
 def footer():
@@ -56,7 +62,7 @@ def page(slug, p):
     assert '{{' not in body, f'{slug}: unfilled placeholder'
     url = f'{SITE}/{slug}'
     title, desc = html.escape(p['title']), html.escape(p['description'])
-    schema = {
+    schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': p['title'], 'description': p['description'], 'url': url} if 'service' not in p else {
         '@context': 'https://schema.org', '@type': 'Service', 'name': p['service'], 'serviceType': p['service'],
         'description': p['description'], 'url': url, 'areaServed': p['area'],
         'provider': {'@type': 'ProfessionalService', 'name': 'FutureRealm', 'url': SITE + '/', 'telephone': '+1-417-322-3743',
@@ -64,7 +70,16 @@ def page(slug, p):
                      'address': {'@type': 'PostalAddress', 'addressLocality': 'Springfield', 'addressRegion': 'MO', 'addressCountry': 'US'}},
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
-    head, lead, button = p['cta']
+    extra = ROOT / f'src/pages/{slug}.css'
+    css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
+    end = ''
+    if 'cta' in p:
+        head, lead, button = p['cta']
+        end = f'''
+<section class="dark grain end"><div class="wrap">
+<div><h2>{head}</h2><p class="lead">{lead}</p></div>
+<div class="btns"><a class="btn" href="/#contact">{button}</a><a class="btn line" href="{SMS}">Text (417) 322-3743</a></div>
+</div></section>'''
     # Same Tag Manager, Google Ads tag and hidden Netlify badge as the homepage.
     build = (ROOT / 'build.py').read_text()
     gtag = re.search(r'GTAG = """(.*?)"""', build, re.S).group(1)
@@ -97,26 +112,23 @@ def page(slug, p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-{(ROOT / 'src/pages/page.css').read_text().strip()}
+{css}
 </style>
 {badge}
 </head>
 <body>
 {gtm_body}
-<div class="top"><div class="wrap"><span>Branding · Website Design · Hosting · SEO &amp; AEO · Digital Strategy</span><span><a href="{SMS}">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a></span></div></div>
+<div class="top"><div class="wrap"><span>Websites · Logos · Google · Calls and texts · Hosting</span><span><a href="{SMS}">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a></span></div></div>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
-<nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">Get a Free Concept</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">Get a Free Concept</a></div></details>
+<nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">See Your New Homepage Free</a></nav>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">See Your New Homepage Free</a></div></details>
 </div></header>
 <main>
-{body}
-<section class="dark grain end"><div class="wrap">
-<div><h2>{head}</h2><p class="lead">{lead}</p></div>
-<div class="btns"><a class="btn" href="/#contact">{button}</a><a class="btn line" href="{SMS}">Text (417) 322-3743</a></div>
-</div></section>
+{body}{end}
 </main>
 {footer()}
+{BAR}
 </body>
 </html>
 """

@@ -155,7 +155,7 @@ summary{font-size:18px}
 .end .btn{width:100%}
 .stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,242,.96);border-top:1px solid #E2D7C3;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .stick.on{transform:none;visibility:visible}
-.stick .btn{width:100%;min-height:52px}
+.stick.on{display:flex;gap:10px}.stick .btn{flex:2.2;min-height:52px;box-sizing:border-box;padding:0 10px;font-size:15px;white-space:nowrap;display:flex;align-items:center;justify-content:center}.stick .text{flex:1;background:none;color:#1E2322;border:1.5px solid #1E2322}
 footer .wrap{padding-bottom:92px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
@@ -232,7 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 class="t">Three steps to your new homepage.</h2>
 <ol class="steps">
 <li><h3>Tell us about your business</h3><p>Fill out the short form. We'll look at your business and text or email you a few quick questions.</p></li>
-<li><h3>See your free concept</h3><p>If we're a good fit, you get a homepage you can click through, within 2 business days. You see it before you pay anything.</p></li>
+<li><h3>See your new homepage</h3><p>If we're a good fit, you get a homepage you can click through, within 2 business days. You see it before you pay anything.</p></li>
 <li><h3>Love it? We'll build it.</h3><p>You get a clear quote and timeline first. Most sites launch in 2 to 3 weeks. Not for you? You owe nothing.</p></li>
 </ol>
 </div>
@@ -241,7 +241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="b get">
 <div class="wrap two">
 <div>
-<h2 class="t">What's in your free concept.</h2>
+<h2 class="t">What's in your free homepage.</h2>
 <ul class="ticks">
 <li>A custom homepage design made for your business, not a template</li>
 <li>A page you can open and click through, not just a picture</li>
@@ -294,7 +294,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span><a href="tel:+14173223743">(417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a> · <a href="/privacy.html">Privacy Policy</a></span>
 </div></footer>
 
-<div class="stick" id="stick"><a class="btn" href="#form">Get My Free Homepage Design</a></div>
+<div class="stick" id="stick"><a class="btn text" href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27d%20like%20a%20free%20homepage%20design.">Text Us</a><a class="btn" href="#form">See Your New Homepage Free</a></div>
 
 <script>
 (function () {

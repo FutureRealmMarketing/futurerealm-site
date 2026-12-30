@@ -78,6 +78,13 @@ def add_gtm(text):
 HIDE_BADGE = '<style>#nl-badge-frame{display:none!important}</style>'
 
 
+def add_motion(text):
+    """Homepage only: its extra styles and script, added after the page is saved so the script doesn't run during the build."""
+    i = text.rindex('</body>')
+    text = text[:i] + '<script>\n' + (ROOT / 'src/main.js').read_text() + '</script>\n' + text[i:]
+    return text.replace('</head>', '<style>\n' + (ROOT / 'src/main.css').read_text() + '</style></head>', 1)
+
+
 def split(src):
     helmet = re.search(r'<helmet>(.*?)</helmet>', src, re.S).group(1)
     body = re.search(r'<x-dc>(.*?)</x-dc>', src, re.S).group(1)
@@ -138,14 +145,14 @@ def main_transform(b):
 
 
 MAIN_HEAD = """<title>FutureRealm | Web Design, Hosting &amp; SEO for Local Businesses</title>
-<meta name="description" content="FutureRealm is a branding, web design, and digital marketing studio. We design, host, and grow websites built for tomorrow. See a free concept of your new site before you pay.">
+<meta name="description" content="FutureRealm is a branding, web design, and digital marketing studio. We design, host, and grow websites built for tomorrow. See your new homepage free, before you pay.">
 <link rel="canonical" href="https://futurerealmdigital.com/">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://futurerealmdigital.com/">
 <meta property="og:title" content="FutureRealm | Building what's next for your business">
-<meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See a free concept of your new site before you pay.">
+<meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See your new homepage free, before you pay.">
 <meta property="og:site_name" content="FutureRealm">
 <meta property="og:image" content="https://futurerealmdigital.com/assets/share-card.png">
 <meta property="og:image:type" content="image/png">
@@ -160,7 +167,7 @@ TREE_HEAD = """<title>Tree Service Website Concept | FutureRealm</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/logo.png">"""
 
-TREE_BANNER = """<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">Get a free concept for your business</a></div>
+TREE_BANNER = """<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">See your new homepage free</a></div>
 """
 
 
@@ -187,6 +194,8 @@ def build():
             if errs:
                 sys.exit(f'{name}: {errs}')
             out = add_gtm('<!doctype html>\n' + pg.evaluate('document.documentElement.outerHTML'))
+            if name == 'index.html':
+                out = add_motion(out)
             if check:
                 same = (OUT / name).read_text() == out
                 print(name, 'up to date' if same else 'DIFFERS')

@@ -24,14 +24,14 @@ fbq('init','1505960495058481');fbq('track','PageView');</script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('config','AW-18649285291');</script>
 <title>FutureRealm | Web Design, Hosting &amp; SEO for Local Businesses</title>
-<meta name="description" content="FutureRealm is a branding, web design, and digital marketing studio. We design, host, and grow websites built for tomorrow. See a free concept of your new site before you pay.">
+<meta name="description" content="FutureRealm is a branding, web design, and digital marketing studio. We design, host, and grow websites built for tomorrow. See your new homepage free, before you pay.">
 <link rel="canonical" href="https://futurerealmdigital.com/">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://futurerealmdigital.com/">
 <meta property="og:title" content="FutureRealm | Building what's next for your business">
-<meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See a free concept of your new site before you pay.">
+<meta property="og:description" content="Web design, hosting, SEO and branding for local businesses. See your new homepage free, before you pay.">
 <meta property="og:site_name" content="FutureRealm">
 <meta property="og:image" content="https://futurerealmdigital.com/assets/share-card.png">
 <meta property="og:image:type" content="image/png">
@@ -164,7 +164,233 @@ html{scroll-behavior:smooth}
 dc-if{display:contents}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
-<style>#nl-badge-frame{display:none!important}</style></head>
+<style>#nl-badge-frame{display:none!important}</style><style>
+/* 1. Headline word that changes */
+.frSwap{display:inline-block;white-space:nowrap;clip-path:inset(-.05em -.1em -.16em)}
+.frSwap>span{display:inline-block}
+@media(max-width:760px){.frSwap{display:block}}
+@media(min-width:761px){h1 .serif::before{content:"\A";white-space:pre}}
+.frSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 2. Marker swipe, and the sentence that lights up */
+.frMark{background:linear-gradient(#8FE3EE,#8FE3EE) no-repeat 0 62%/100% .74em;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.frMark.wait{background-size:0 .74em}
+.frMark.wait.on{background-size:100% .74em;transition:background-size .9s cubic-bezier(.3,.7,.2,1) .15s}
+.frLit .w{transition:color .35s}
+.frLit .w:not(.on){color:#B5AB99!important}
+/* 3. Steps that light up */
+#process .frStepRow{position:relative;border-top:0!important}
+#process .frStepRow::before,#process .frStepRow::after{content:"";position:absolute;top:0;left:0;right:-24px;height:3px;background:#D9CDB8}
+#process .frStepRow:last-child::before,#process .frStepRow:last-child::after{right:0}
+#process .frStepRow::after{background:#0A7B8C;transform:scaleX(var(--f,1));transform-origin:left}
+#process .frStepRow>div{position:relative;z-index:1;background:#0A7B8C!important;transition:background .3s,color .3s,box-shadow .3s}
+#process .live .frStepRow>div{box-shadow:0 0 0 6px #0A7B8C2b}
+#process .live .frStepRow:not(.on)>div{background:#E6DCCB!important;color:#55524B!important;box-shadow:none}
+@media(max-width:760px){
+#process .frStepRow{padding:0 0 22px!important}
+#process>div>div:last-child{gap:0!important}
+#process .frStepRow::before,#process .frStepRow::after{top:0;bottom:0;left:19px;right:auto!important;width:3px;height:auto}
+#process .frStepRow:last-child::before,#process .frStepRow:last-child::after{display:none}
+#process .frStepRow::after{transform:scaleY(var(--f,1));transform-origin:top}
+}
+/* 4. Booking calendar on the page */
+.frBookLink{align-self:center;font-size:17px}
+#book{background:#fff;color:#1E2322;border-radius:22px;padding:22px;max-width:460px;width:100%;box-sizing:border-box}
+#book h3{margin:0;font-size:22px;letter-spacing:-.5px;line-height:1.2}
+#book p{margin:4px 0 0;font-size:15px;color:#55524B}
+#book button{border:0;background:none;color:inherit;cursor:pointer;font-weight:600}
+#book button:focus-visible{outline:3px solid #0A7B8C;outline-offset:2px}
+#book .bkNote{font-size:13.5px;margin-top:14px}
+@media(max-width:760px){#book{padding:18px 16px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.frMark,.frLit .w,#process .frStepRow>div{transition:none!important}}
+/* 5. Full homepage designs, edge to edge, that scroll by themselves (and still swipe) */
+#top{overflow:clip}
+#top .frHeroImg{flex:none!important;width:100vw;max-width:none;margin:0 calc(50% - 50vw)!important;gap:4px!important}
+.frLane{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.frLane::-webkit-scrollbar{display:none}
+.frLane img{flex:none;width:440px;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;display:block}
+@media(max-width:760px){
+#top .frHeroImg{width:auto;margin:0 -20px!important}
+.frLane{gap:14px;-webkit-mask:none;mask:none}
+.frLane img{width:300px;border-radius:12px}
+}
+@media(min-width:761px){
+#top>div{flex-direction:column;align-items:center!important;text-align:center}
+#top .frHeroL{flex:none!important;width:100%;max-width:1040px;align-items:center;gap:22px!important}
+#top .frHeroL>div{justify-content:center}
+#top .frHeroL>a{align-self:center!important;text-align:left}
+}
+@media(max-width:760px){#top .frBookLink{align-self:flex-start}}
+/* 6. Services: tap a name and its picture changes */
+.svWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.svSide{grid-row:1}
+.svList{list-style:none;margin:0 0 26px;padding:0}
+.svList li{position:relative;padding:14px 0 16px;border-bottom:1px solid #D9CDB8}
+.svList li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#0A7B8C;transform:scaleX(0);transform-origin:left}
+.svList li.timed::after{transform:none;transition:transform 5s linear}
+.svList button{display:grid;width:100%;padding:0;border:0;background:none;color:inherit;text-align:inherit;cursor:pointer;font-weight:700;font-size:clamp(36px,4vw,54px);line-height:1.12;letter-spacing:-.035em}
+.svList button>*{grid-area:1/1;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s}
+.svList em{font:italic 400 1.1em/1 "Instrument Serif",serif;letter-spacing:-.01em;color:#0A7B8C;opacity:0;transform:translateY(45%)}
+.svList .on span{opacity:0;transform:translateY(-45%)}
+.svList .on em{opacity:1;transform:none}
+.svList button:focus-visible{outline:3px solid #0A7B8C;outline-offset:4px;border-radius:8px}
+.svList p{margin:2px 0 0;font-size:17px;color:#55524B}
+.svStage{position:relative;height:440px}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .35s,transform .6s cubic-bezier(.16,1,.3,1);font-size:17px;line-height:1.35}
+.sv.on{opacity:1;transform:none}
+.sv *{box-sizing:border-box}.sv p{margin:0}.sv small{font-size:14px;color:#55524B}
+.svLap{width:88%;border:9px solid #1E2322;border-radius:16px;overflow:hidden;box-shadow:0 14px 0 -5px #C9BCA5,0 34px 50px -20px #1e232266}
+.svLap img{display:block;width:100%;height:auto}
+.svPh{position:absolute;right:1%;bottom:3%;width:23%;height:auto;border:5px solid #1E2322;border-radius:18px;box-shadow:0 20px 34px -14px #1e232299}
+.svCare{align-items:stretch!important;max-width:420px;margin:auto}
+.svCare p{align-self:flex-start;background:#fff;border-radius:20px 20px 20px 5px;padding:12px 18px;box-shadow:0 14px 30px -20px #1e232280}
+.svCare .out{align-self:flex-end;background:#0A7B8C;color:#fff;border-radius:20px 20px 5px 20px;font-weight:600;display:grid}
+.svCare .out>*{grid-area:1/1}.svCare small{text-align:center}
+.dots{opacity:0;display:flex;gap:5px;align-items:center}.dots i{width:8px;height:8px;border-radius:9px;background:#fff}
+.svCare.on.go>*{animation:svIn .45s both cubic-bezier(.16,1,.3,1)}
+.svCare.on.go>:nth-child(2){animation-delay:.8s}.svCare.on.go>:nth-child(3){animation-delay:2.7s}.svCare.on.go>:nth-child(4){animation-delay:3.4s}
+.svCare.on.go .dots{animation:svDots 1.1s .8s}.svCare.on.go .tx{animation:svIn .2s 1.9s both}
+@keyframes svIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes svDots{0%,90%{opacity:1}100%{opacity:0}}
+.svBrand svg{width:100%;height:100%;overflow:visible;font-family:inherit}
+.svBrand.on.go .bVan{animation:bVan .9s cubic-bezier(.16,1,.3,1) both}.svBrand.on.go .bSign{animation:svIn .5s .6s both}.svBrand.on.go .bCard{animation:svIn .5s .9s both}
+@keyframes bVan{from{transform:translateX(-160px);opacity:0}}
+.svPlan{align-items:stretch!important;background:#1E2322;color:#F4EEE3;border-radius:22px;padding:26px 28px;max-width:400px;height:fit-content;margin:auto}
+.svPlan>b{font-size:22px}.svPlan ul{list-style:none;margin:0;padding:0}
+.svPlan li{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:600}
+.svPlan li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:99px;display:grid;place-items:center;background:#22D3EE;color:#1E2322;font-weight:800}
+.svPlan.on.go li{animation:svIn .45s both}.svPlan.on.go li:nth-child(2){animation-delay:.5s}.svPlan.on.go li:nth-child(3){animation-delay:1s}.svPlan.on.go li:nth-child(4){animation-delay:1.5s}
+@media(max-width:760px){
+.svWrap{grid-template-columns:minmax(0,1fr);gap:18px;text-align:center}
+.svSide{grid-row:auto}
+.svStage{height:258px}.sv{gap:9px;font-size:16px;text-align:left}
+.svPlan{padding:16px 22px;gap:4px}.svPlan li{padding:5px 0}
+.svList li{padding:11px 0 13px}.svList button{font-size:37px;min-height:44px}.svList p{font-size:16px}
+}
+/* 7. The sentence, with icons that appear and then group into the logo */
+#difference{padding-top:0;border-top:0!important}
+.puz{background:#1E2322;color:#F4EEE3}
+.puz::after{content:"";display:block;height:45vh}
+.puzIn{position:sticky;top:max(70px,calc(50vh - 290px));height:600px;max-width:1180px;margin:0 auto;display:grid;place-items:center;overflow:clip}
+#difference .puz h2{max-width:880px;padding:0 24px;text-align:center;animation:none}
+.puz .serif{color:#22D3EE!important}
+.frLit .w:not(.on){color:#626C69!important}
+.puz .tag{position:absolute;box-sizing:border-box;left:var(--x);top:var(--y);display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:99px;background:#2C3432;border:1px solid #46504D;font-weight:600;font-size:16px;white-space:nowrap;transform:translate(-50%,-50%)}
+.puz .tag svg{flex:none;width:20px;height:20px;fill:none;stroke:#22D3EE;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.puzLogo{position:absolute;left:50%;top:86%;width:84px;height:84px;margin:-42px;padding:16px;box-sizing:border-box;object-fit:contain;border-radius:26px;background:#FBF8F2;opacity:0}
+.puz.still::after{display:none}
+@media(max-width:760px){
+.puz::after{height:38vh}
+.puzIn{height:540px;top:max(76px,calc(50vh - 260px))}
+.puz .tag{left:var(--mx);top:var(--my);height:42px;font-size:15px;padding:0 14px 0 11px}
+}
+@media(prefers-reduced-motion:reduce){.sv,.sv *,.svList *,.svBrand *{transition:none!important;animation:none!important}}
+/* 8. Reviews that scroll by */
+#reviews{overflow:clip}
+.rvBox{width:100vw;margin:0 calc(50% - 50vw);display:flex;flex-direction:column;gap:4px}
+.rv{flex:none;width:420px;margin:0;box-sizing:border-box;padding:30px;border-radius:24px;display:flex;flex-direction:column;gap:18px;background:#F4EEE3;color:#1E2322}
+.rv blockquote{margin:0;font-size:19px;line-height:1.42;font-weight:500;letter-spacing:-.01em}
+.rv figcaption{margin-top:auto;font-size:15px;line-height:1.4}.rv figcaption b{display:block;font-size:17px}
+.rv.dark{background:radial-gradient(95% 130% at 100% 100%,#0A7B8C,#0c3a41 45%,#0000 78%),#1E2322;color:#F4EEE3}.rv.dark>div{color:#22D3EE}
+.rv.teal{background:#8FE3EE}
+@media(max-width:760px){.rv{width:290px;padding:22px 20px;border-radius:20px;gap:14px}.rv blockquote{font-size:16.5px}.svList li{padding:9px 0 11px}.svList button{font-size:35px}}
+@media(max-width:380px){.svList button{font-size:31px}}
+#svc-website{border-radius:0!important}
+@media(max-width:760px){
+#svc-website{padding:9px 0 11px!important}
+}
+.frTrack{display:flex;gap:inherit;width:max-content;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.frLane.moves{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.frLane img{-webkit-user-drag:none;pointer-events:none}
+/* Phones: picture and all six names fit on one screen, so nothing has to be pinned */
+@media(max-width:760px){
+.svWrap{gap:10px}.svStage{height:266px}
+.svList{margin-bottom:18px}
+.svList li,#svc-website{padding:4px 0!important}
+.svList button{font-size:29px;min-height:44px;align-items:center}
+.svList p{display:none;margin:-4px 0 6px;font-size:15.5px;white-space:nowrap}
+.svList .on p{display:block}
+}
+@media(max-width:350px){.svList p{font-size:14px}}
+/* Google result and ChatGPT answer */
+.svSeo{gap:16px}
+.svSeo>div{width:min(100%,460px);background:#fff;color:#202124;border-radius:18px;box-shadow:0 1px 3px #1e232233,0 18px 34px -22px #1e232299}
+.goo{padding:16px 18px;font-family:Roboto,Arial,sans-serif}
+.gTop{display:flex;align-items:center;gap:14px}.gLogo{flex:none;width:92px}
+.gBar{flex:1;display:flex;align-items:center;gap:9px;height:40px;padding:0 13px;border:1px solid #DFE1E5;border-radius:99px;box-shadow:0 1px 5px #20212421;font-size:15px;white-space:nowrap}
+.gBar span{flex:1;overflow:hidden}.gBar svg{flex:none}
+.gHit{display:flex;align-items:center;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #EBEDEF}
+.gHit>div{flex:1}.gHit b{font-size:18px;font-weight:500;color:#1A0DAB}.gHit p{font-size:14px;line-height:1.45;color:#4D5156}.gHit i{font-style:normal}.gHit .st{color:#FBBC04;letter-spacing:-1px}.gHit .op{color:#188038}
+.gCall{display:flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:99px;background:#E8F0FE;color:#1A73E8;font-size:14px;font-weight:500}
+.gpt{padding:15px 18px 17px;font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI",sans-serif;color:#0D0D0D!important;display:flex;flex-direction:column;gap:10px}
+.cTop{display:flex;align-items:center;gap:8px;font-size:17px}.cTop b{font-weight:600}.cLogo{width:22px;height:22px}
+.ask{align-self:flex-end;background:#F4F4F4;border-radius:20px;padding:8px 15px}.svSeo .gpt p{font-size:15.5px;line-height:1.4}
+.svSeo.on.go .goo{animation:svIn .5s both}.svSeo.on.go .gHit{animation:svIn .5s .45s both}.svSeo.on.go .gpt{animation:svIn .5s .9s both}.svSeo.on.go .ans{animation:svIn .5s 1.7s both}
+@media(max-width:760px){
+.svSeo{gap:9px}.svSeo>div{border-radius:15px}
+.goo{padding:10px 12px}.gTop{gap:10px}.gLogo{width:70px}.gBar{height:32px;font-size:14px;padding:0 10px;gap:7px}
+.gHit{margin-top:8px;padding-top:7px}.gHit b{font-size:16px;line-height:1.2}.gHit p{font-size:12.5px;line-height:1.4}.gCall{height:34px;padding:0 12px}
+.gpt{padding:9px 12px 11px;gap:5px}.cTop{font-size:15px}.cLogo{width:18px;height:18px}.ask{padding:5px 12px;margin-top:-22px!important}.svSeo .gpt p{font-size:14px;line-height:1.35}
+}
+/* Hosting: a text comes in, and the site changes */
+.svHost .site{position:absolute;top:6px;left:0;width:88%;height:76%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px #1e232233,0 30px 48px -26px #1e2322aa}
+.svHost .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;background:#ECE6DA}
+.svHost .bar i{width:9px;height:9px;border-radius:9px;background:#CBBDA4}
+.svHost .bar span{display:flex;align-items:center;gap:6px;margin:0 auto;padding:3px 16px 3px 12px;border-radius:99px;background:#fff;font-size:13px;color:#3a3832}
+.svHost .ban{height:36px;display:grid;place-items:center;background:#22D3EE;color:#1E2322;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.svHost img{display:block;width:100%;height:auto}
+.svHost .msg{position:absolute;right:0;bottom:23%;background:#E9E9EB;color:#111;border-radius:20px 20px 20px 5px;padding:10px 17px;font-size:16px;box-shadow:0 0 0 3px #FBF8F2,0 16px 28px -16px #1e2322aa;transform:translateX(-12%)}
+.svHost .msg.me{bottom:10.5%;background:#0A7B8C;color:#fff;font-weight:600;border-radius:20px 20px 5px 20px;transform:none}
+.svHost .chips{position:absolute;left:0;bottom:0;display:flex;gap:16px;font-size:15px;font-weight:600;color:#3a3832}
+.svHost .chips span::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:6px}
+.svHost.on.go .msg{animation:hostIn .5s .5s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .6s 1.5s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .me{animation-delay:2.3s}.svHost.on.go .chips span{animation:svIn .4s 2.9s both}
+@keyframes hostIn{from{opacity:0;translate:0 14px}}
+@keyframes hostBan{from{height:0}}
+@media(max-width:760px){
+.svHost .site{height:74%;border-radius:13px;width:92%}.svHost .bar{height:26px}.svHost .bar span{font-size:11.5px;padding:1px 12px 1px 9px}
+.svHost .ban{height:27px;font-size:12px}
+.svHost .msg{font-size:14px;padding:6px 13px;bottom:25.500%}.svHost .msg.me{bottom:11.500%}
+.svHost .chips{font-size:13.5px;gap:12px;left:0;right:0;justify-content:center}
+}
+
+/* Automation: phone menu, text reply, then what gets sent */
+.svCare .ivr{background:#1E2322;color:#F4EEE3;border-radius:20px;padding:16px 18px}
+.ivr b{display:flex;align-items:center;gap:9px;font-size:18px}.ivr>div{display:flex;gap:8px;margin-top:12px}
+.ivr span{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 6px;border-radius:12px;background:#2C3432;font-size:15px;font-weight:600;white-space:nowrap}
+.ivr i{font-style:normal;color:#22D3EE;font-weight:800}
+.svCare .done{display:flex;justify-content:center;gap:18px;font-size:15px;font-weight:600;color:#3a3832}
+.svCare .done span::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:6px}
+@media(max-width:760px){.svCare .ivr{padding:11px 13px}.ivr b{font-size:16px}.ivr>div{margin-top:9px;gap:6px}.ivr span{font-size:14px;padding:7px 5px}.svCare p{padding:9px 15px}.svCare .done{font-size:13.5px;gap:14px}}
+
+/* Emily's call center line, near the top */
+.calls{background:#1E2322;color:#F4EEE3}.calls>div{max-width:1100px;margin:0 auto;padding:44px 32px;display:flex;align-items:center;gap:32px}
+.calls img{flex:none;width:120px;height:120px;border-radius:99px;object-fit:cover}.calls blockquote,.calls p{margin:0}
+.calls p{font-size:clamp(23px,2.7vw,34px);font-weight:700;line-height:1.25;letter-spacing:-.025em}.calls footer{margin-top:12px;color:#b9b4a7;font-size:16px}.calls .frMark{color:#22D3EE;background:none}
+.svList button{font-size:clamp(28px,3vw,40px)}
+.frOpts>:last-child{grid-column:1/-1}
+.frMBar a{white-space:nowrap}.frMBar a:last-child{flex:2.2!important}
+@media(max-width:760px){.calls>div{padding:30px 20px;gap:18px;align-items:flex-start}.calls img{width:68px;height:68px}.svList button{font-size:23px;letter-spacing:-.03em}.frMBar a{font-size:15px!important}}
+@media(max-width:350px){.svList button{font-size:20px}.frMBar a{font-size:13px!important}}
+@media(max-width:760px){.svList p{white-space:normal;text-wrap:balance}}
+
+/* Calls and texts: the story, one step at a time */
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;width:100%}
+.flow li{position:relative;display:flex;align-items:center;gap:18px}
+.flow i{flex:none;width:58px;height:58px;border-radius:99px;display:grid;place-items:center;background:#0A7B8C;color:#fff}
+.flow li:first-child i{background:#E8DFCE;color:#1E2322}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:28px;top:100%;width:2px;height:20px;background:#0A7B8C}
+.flow span{font-size:17px;line-height:1.35;color:#55524B}.flow b{display:block;font-size:21px;letter-spacing:-.02em;color:#1E2322}
+.svCare.on.go .flow{animation:none}.svCare.on.go .flow li{animation:svIn .45s both cubic-bezier(.16,1,.3,1)}
+.svCare.on.go .flow li:nth-child(2){animation-delay:.8s}.svCare.on.go .flow li:nth-child(3){animation-delay:1.6s}.svCare.on.go .flow li:nth-child(4){animation-delay:2.4s}
+.svList button>*{text-wrap:balance}
+@media(max-width:760px){.flow{gap:12px;width:max-content;max-width:100%;margin:auto}.flow i{width:50px;height:50px}.flow li{gap:14px}.flow li:not(:last-child)::after{left:24px;height:12px}.flow b{font-size:17.5px}.flow span{font-size:14.5px;line-height:1.3}}
+@media(min-width:761px){.svList button{font-size:clamp(20px,2.6vw,37px)}}
+/* Calendar and reviews on the live site */
+.bkCal{margin-top:14px;border-radius:14px;overflow:hidden}.bkCal iframe{display:block;width:100%;height:720px;border:0}
+.rvLane.rest{justify-content:center;-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box}.rvLane.rest .rv{flex:0 1 560px;width:auto}
+.svCare .also{align-self:center;background:none;box-shadow:none;padding:0;margin-top:22px;font-size:16px;font-weight:600;color:#086270;text-align:center}
+.svCare.on.go .also{animation:svIn .45s 3.2s both}
+@media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
+</style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTNDJ9VJ"
@@ -178,7 +404,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div style="background: #1E2322; color: #d9d5ca; font-size: 13px">
 <div style="max-width: 1320px; margin: 0 auto; padding: 9px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-<span class="frHideM">Branding · Website Design · Hosting · SEO &amp; AEO · Digital Strategy</span>
+<span class="frHideM">Websites · Logos · Google · Calls and texts · Hosting</span>
 <span><a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com" style="text-decoration: none">emily@futurerealmdigital.com</a></span>
 </div>
 </div>
@@ -187,18 +413,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" aria-label="FutureRealm home" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 25px; letter-spacing: -0.8px"><img src="assets/logo.png" alt="" style="height: 38px; width: auto; display: block">FutureRealm</a>
 <nav class="frNav" aria-label="Main" style="display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); font-size: 15px; font-weight: 500">
-<a href="#work" style="text-decoration: none">Work</a>
+<a href="/work" style="text-decoration: none">Work</a>
 <a href="#services" style="text-decoration: none">Services</a>
 <a href="#packages" style="text-decoration: none">Pricing</a>
 <a href="#about" style="text-decoration: none">About</a>
 <a href="#grader" style="text-decoration: none">Grade Your Website</a>
-<a href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px&quot;}">Get a Free Concept<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px&quot;}">See Your New Homepage Free<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
 </nav>
 <button type="button" class="frBurger" aria-label="Open menu" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer" data-dc-tpl="{&quot;aria-label&quot;:&quot;{{menuLabel}}&quot;}" data-dc-on="click:toggleMenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </div>
 <dc-if data-key="menuOpen"><template>
 <div class="frMenu" style="border-top: 1px solid #E2D7C3; background: #F4EEE3; padding: 8px 32px 28px; display: flex; flex-direction: column">
-<a href="#work" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3" data-dc-on="click:closeMenu">Work</a>
+<a href="/work" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3" data-dc-on="click:closeMenu">Work</a>
 <div style="flex: none; border-bottom: 1px solid #E2D7C3">
 <div style="display: flex; align-items: center; gap: 12px">
 <a href="#services" style="flex: 1; text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0" data-dc-on="click:closeMenu">Services</a>
@@ -207,7 +433,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <dc-if data-key="svcOpen"><template>
 <div style="display: flex; flex-direction: column; padding: 0 0 12px 16px">
 <a href="#svc-website" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">Website Design &amp; Development</a>
-<a href="#svc-seo" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">SEO, AEO &amp; AI Search</a>
+<a href="#svc-seo" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">Get Found on Google &amp; ChatGPT</a>
 <a href="#svc-hosting" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">Hosting &amp; Ongoing Care</a>
 <a href="#svc-branding" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">Branding &amp; Identity</a>
 <a href="#svc-strategy" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3a3832; padding: 11px 0" data-dc-on="click:closeMenu">Digital Strategy &amp; Marketing</a>
@@ -215,7 +441,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </template></dc-if>
 </div>
 <a href="#packages" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3" data-dc-on="click:closeMenu">Pricing</a><a href="#about" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3" data-dc-on="click:closeMenu">About</a><a href="#grader" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3" data-dc-on="click:closeMenu">Grade Your Website</a>
-<a href="#contact" style="margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px&quot;}" data-dc-on="click:closeMenu">Get a Free Concept</a>
+<a href="#contact" style="margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px&quot;}" data-dc-on="click:closeMenu">See Your New Homepage Free</a>
 </div>
 </template></dc-if>
 </header>
@@ -224,28 +450,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(32px, 3.6vw, 48px) 32px clamp(32px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px); align-items: center">
 <div class="frHeroL" style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 17px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin: 0; font-size: 17px; font-weight: 600; color: {{accent}}&quot;}">Building what's next for your business.</p>
-<h1 style="margin: 0; font-weight: 700; font-size: clamp(48px, 6vw, 84px); line-height: 0.97; letter-spacing: -0.034em">Websites that bring in more <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">local</span> business.</h1>
+<h1 style="margin: 0; font-weight: 700; font-size: clamp(48px, 6vw, 84px); line-height: 0.97; letter-spacing: -0.034em">Websites that bring in more <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}"><span class="frSr">local</span><span class="frSwap" aria-hidden="true"><span>local</span></span></span> business.</h1>
 </div>
-<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #3a3832; max-width: 560px">See your new website before you pay for it. We design, host, and grow custom sites for local businesses, and most launch in 2 to 3 weeks.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.45; color: #3a3832; max-width: 560px">See your new website before you pay for it. Most sites launch in 2 to 3 weeks.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="frMain" href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px&quot;}">Get a Free Homepage Concept<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="frMain" href="#contact" style="text-decoration: none; background: #0A7B8C; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px&quot;}">See Your New Homepage Free<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
 <div class="frPair" style="display: flex; gap: 12px">
-<a href="#work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">View Our Work</a>
-<a href="#services" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">Services</a>
+<a href="/work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">View Our Work</a>
+
+</div><a class="tl frBookLink" href="#book">Or book a free 30-minute call <span aria-hidden="true">→</span></a>
 </div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; font-weight: 600; color: #3a3832"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>No obligation</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>You own everything</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>We handle it all, start to finish</span></div>
-<a href="#about" style="display: flex; align-items: center; gap: 14px; text-decoration: none; align-self: flex-start; margin-top: 4px"><img src="assets/emily-headshot.webp" alt="Emily Hashagen" style="width: 60px; height: 60px; border-radius: 999px; object-fit: cover; display: block; border: 3px solid #ffffff; box-shadow: 0 0 0 1px #D3C5AD, 0 10px 24px -10px rgba(18,18,20,0.35)"><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700; font-size: 16px">Hi, I'm Emily.</span><span style="font-size: 14px; color: #55524b">Founder · 15+ years in marketing and customer experience</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; font-weight: 600; color: #3a3832"><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>No obligation</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>You own everything</span><span style="display: inline-flex; align-items: center; gap: 7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M20 6L9 17l-5-5"></path></svg>Monthly plan is optional</span></div>
+
 </div>
 <figure class="frHeroImg" style="flex: 1 1 520px; min-width: 0; margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px">
-<div class="frTiles">
-<div class="frTile frTileD"><img loading="lazy" decoding="async" width="800" height="488" src="assets/cco.webp" alt="National certification nonprofit website on a computer"><span>National nonprofit</span></div>
-<div class="frTile frTileP" style="background: #D9E0CF"><img loading="lazy" decoding="async" width="480" height="897" src="assets/tree-phone.webp" alt="Tree service website concept on a phone"><span>Tree service concept</span></div>
-<div class="frTile frTileP" style="background: #E3B996"><img loading="lazy" decoding="async" width="480" height="897" src="assets/seasonal-phone.webp" alt="The Seasonal Collective website on a phone"><span>Seasonal decor</span></div>
-<div class="frTile frTileD"><img loading="lazy" decoding="async" width="1400" height="875" src="assets/highview.webp" alt="HighView Civic Strategies website on a computer"><span>Public sector consulting</span></div>
-</div>
-<figcaption style="font-size: 14px; color: #55524b">Selected work and experience, plus a sample concept. <a href="#work" style="color: #1E2322; font-weight: 600">See the work</a></figcaption>
+<div class="frLane" id="designs"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"><img decoding="async" width="1200" height="733" src="assets/samples/med-spa.webp" alt="Med spa homepage"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective.webp" alt="Seasonal decor homepage"><img decoding="async" width="1200" height="750" src="assets/tree-service-concept.webp" alt="Tree service homepage"></div>
 </figure>
 </div>
 </section>
@@ -260,113 +479,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="tl" href="#reviews" style="font-size: 16px">Read the reviews <span aria-hidden="true">→</span></a>
 </div>
 </section>
+<section class="calls"><div><img src="assets/emily-headshot.webp" alt="Emily Hashagen" width="120" height="120"><blockquote><p>"I spent 15+ years running call centers for home service companies. <span class="frMark">I know what a missed call costs you.</span>"</p><footer>Emily Hashagen, founder</footer></blockquote></div></section>
 
-<section id="work" class="grain" style="background: #1E2322; color: #F4EEE3">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: {{highlight}}&quot;}">Selected Work &amp; Experience</div>
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Recent <span class="serif" style="color: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}&quot;}">work.</span></h2>
-</div>
-</div>
-<p class="frSwipeHint">Swipe to see more <span aria-hidden="true">→</span></p>
-<div class="frSwipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 28px">
 
-<article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
-<div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
-<div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">seasonalcollectivemo.com/packages</div><div style="width: 40px"></div></div>
-<img loading="lazy" decoding="async" src="assets/seasonal-collective.webp" alt="The Seasonal Collective homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">The Seasonal Collective</h3>
-<p style="margin: 0; color: #b9b4a7; font-size: 17px">Booking, payments, and an order dashboard for a seasonal decor company.</p>
-</div>
-<a class="tl" href="https://www.seasonalcollectivemo.com/" style="align-self: flex-start; font-size: 16px">View live site <span aria-hidden="true">→</span></a>
-</article>
-
-<article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
-<div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
-<div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">ccocert.org</div><div style="width: 40px"></div></div>
-<img loading="lazy" decoding="async" src="assets/cco.webp" alt="National certification nonprofit website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">National Certification Nonprofit</h3>
-<p style="margin: 0; color: #b9b4a7; font-size: 17px">150+ pages. 80,000+ more visitors from search in under a year.</p>
-</div>
-<a class="tl" href="https://ccocert.org/en/" style="align-self: flex-start; font-size: 16px">View live site <span aria-hidden="true">→</span></a>
-</article>
-
-<article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
-<div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
-<div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">highviewcivic.com</div><div style="width: 40px"></div></div>
-<img loading="lazy" decoding="async" src="assets/highview.webp" alt="HighView Civic Strategies homepage" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">HighView Civic Strategies</h3>
-<p style="margin: 0; color: #b9b4a7; font-size: 17px">Credibility and consultation requests for a public sector consulting firm.</p>
-</div>
-<span style="align-self: flex-start; font-size: 14px; font-weight: 600; color: #22D3EE; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 12px" data-dc-tpl="{&quot;style&quot;:&quot;align-self: flex-start; font-size: 14px; font-weight: 600; color: {{highlight}}; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 12px&quot;}">Launching soon</span>
-</article>
-
-<article class="reveal" style="display: flex; flex-direction: column; gap: 18px">
-<div class="lift" style="border-radius: 18px; overflow: hidden; background: #FBF8F2; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7)">
-<div style="height: 34px; background: #2A302F; display: flex; align-items: center; gap: 12px; padding: 0 14px"><div style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span><span style="width: 9px; height: 9px; border-radius: 999px; background: #4B5351"></span></div><div style="flex: 1; max-width: 300px; margin: 0 auto; background: #232928; border-radius: 999px; padding: 3px 12px; font-size: 12px; color: #a6a29a; text-align: center">sample · tree service</div><div style="width: 40px"></div></div>
-<img loading="lazy" decoding="async" src="assets/tree-service-concept.webp" alt="Tree service sample website" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -1px">Home Services Concept</h3><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #1E2322; background: #22D3EE; padding: 5px 10px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #1E2322; background: {{highlight}}; padding: 5px 10px; border-radius: 999px&quot;}">Concept</span></div>
-<p style="margin: 0; color: #b9b4a7; font-size: 17px">Built for the trades: tap-to-call, photo quotes, and reviews up front.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 14px 28px"><a class="tl" href="tree-service-concept.html" style="align-self: flex-start; font-size: 16px">See what a free concept looks like <span aria-hidden="true">→</span></a><a class="tl" href="#contact" style="align-self: flex-start; font-size: 16px; color: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;align-self: flex-start; font-size: 16px; color: {{highlight}}&quot;}">Get one for your business <span aria-hidden="true">→</span></a></div>
-</article>
-
-</div>
-</div>
-</section>
 
 <section id="services" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Your Website, and Everything It Needs</h2>
+<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Your Website, and <span class="frMark">Everything It Needs</span></h2>
 <p style="margin: 0; font-size: 19px; color: #3a3832; max-width: 620px">One partner instead of four vendors.</p>
 </div>
 </div>
-<p class="frSwipeHint">Swipe to see more <span aria-hidden="true">→</span></p>
-<div class="frSwipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
-<div id="svc-website" class="reveal frSvc" style="scroll-margin-top: 120px; grid-column: 1 / -1; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 24px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 300px; min-width: 0; max-width: 420px; aspect-ratio: 4 / 3; border-radius: 16px; position: relative; overflow: hidden; background: linear-gradient(160deg, #2F3836 0%, #1E2322 100%)"><div style="position: absolute; left: 8%; top: 13%; width: 70%; background: #FBF8F2; border-radius: 10px; box-shadow: 0 18px 40px -12px rgba(10,10,40,0.55); overflow: hidden"><div style="height: 14px; background: #f1eee6; display: flex; align-items: center; gap: 4px; padding: 0 8px"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span><span style="width: 6px; height: 6px; border-radius: 999px; background: #D3C5AD"></span></div><div style="padding: 12px; display: flex; flex-direction: column; gap: 7px"><div style="width: 62%; height: 9px; border-radius: 999px; background: #1E2322"></div><div style="width: 44%; height: 6px; border-radius: 999px; background: #cfc9ba"></div><div style="display: flex; gap: 6px; margin-top: 3px"><div style="width: 30%; height: 14px; border-radius: 999px; background: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;width: 30%; height: 14px; border-radius: 999px; background: {{accent}}&quot;}"></div><div style="width: 24%; height: 14px; border-radius: 999px; background: #e8e4da"></div></div><div style="margin-top: 6px; height: 42px; border-radius: 6px; background: linear-gradient(120deg, #e9edff, #f2ffd0)"></div></div></div><div style="position: absolute; right: 8%; bottom: 9%; width: 25%; aspect-ratio: 9 / 17; background: #1E2322; border-radius: 14px; border: 3px solid #1E2322; box-shadow: 0 18px 36px -10px rgba(10,10,40,0.6); overflow: hidden"><div style="height: 100%; background: #FBF8F2; border-radius: 10px; padding: 8px 6px; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px"><div style="width: 70%; height: 6px; border-radius: 999px; background: #1E2322"></div><div style="width: 50%; height: 4px; border-radius: 999px; background: #cfc9ba"></div><div style="margin-top: 4px; height: 30%; border-radius: 5px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: 4px; height: 30%; border-radius: 5px; background: {{highlight}}&quot;}"></div><div style="margin-top: auto; height: 12px; border-radius: 999px; background: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; height: 12px; border-radius: 999px; background: {{highlight}}&quot;}"></div></div></div></div>
-<div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #0A7B8C; background: #0A7B8C14; padding: 6px 12px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: {{accent}}; background: {{accent}}14; padding: 6px 12px; border-radius: 999px&quot;}">Where most clients start</span>
-<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; letter-spacing: -1.4px; line-height: 1.05">Website Design &amp; Development</h3>
-<p style="margin: 0; font-size: 18px; color: #3a3832; max-width: 560px">Custom sites built to turn visitors into customers. Designed with real UX testing, so people find what they need fast.</p>
-<a class="tl" href="#contact" style="align-self: flex-start; margin-top: 6px; font-size: 16px">Get a Free Homepage Concept <span aria-hidden="true">→</span></a>
+<div class="svWrap">
+<div class="svStage" aria-hidden="true">
+<div class="sv svWeb"><div class="svLap"><img src="assets/seasonal-collective.webp" alt="" width="1200" height="750"></div><img class="svPh" src="assets/seasonal-phone.webp" alt="" width="480" height="897"></div>
+<div class="sv svSeo"><div class="goo"><div class="gTop"><svg class="gLogo" viewBox="0 0 77 24" fill="currentColor"><path d="M19.947 8.482H11.43v2.536h6.041c-.298 3.557-3.247 5.074-6.03 5.074-3.562 0-6.67-2.812-6.67-6.753 0-3.839 2.963-6.795 6.677-6.795 2.866 0 4.555 1.833 4.555 1.833l1.77-1.84S15.5 0 11.357 0C6.081 0 2 4.468 2 9.294c0 4.729 3.84 9.34 9.491 9.34 4.972 0 8.61-3.417 8.61-8.47 0-1.067-.154-1.683-.154-1.683" fill="#4285F4"></path><path d="M26.96 8.997c1.719 0 3.347 1.395 3.347 3.642 0 2.199-1.621 3.633-3.355 3.633-1.905 0-3.408-1.53-3.408-3.65 0-2.075 1.485-3.625 3.416-3.625zm-.035-2.352c-3.495 0-6 2.742-6 5.94 0 3.245 2.43 6.038 6.041 6.038 3.27 0 5.948-2.508 5.948-5.968 0-3.967-3.116-6.01-5.989-6.01z" fill="#EB4335"></path><path d="M40.01 8.997c1.718 0 3.347 1.395 3.347 3.642 0 2.199-1.622 3.633-3.356 3.633-1.904 0-3.407-1.53-3.407-3.65 0-2.075 1.484-3.625 3.415-3.625zm-.035-2.352c-3.496 0-6 2.742-6 5.94 0 3.245 2.43 6.038 6.04 6.038 3.27 0 5.949-2.508 5.949-5.968 0-3.967-3.116-6.01-5.99-6.01z" fill="#FBBC05"></path><path d="M53.006 9c1.573 0 3.188 1.347 3.188 3.648 0 2.34-1.611 3.629-3.222 3.629-1.71 0-3.302-1.394-3.302-3.607 0-2.299 1.652-3.67 3.336-3.67zm-.232-2.349c-3.208 0-5.73 2.82-5.73 5.984 0 3.605 2.924 5.996 5.675 5.996 1.7 0 2.605-.678 3.273-1.455v1.18c0 2.067-1.25 3.304-3.137 3.304-1.824 0-2.738-1.36-3.056-2.132l-2.293.962c.813 1.726 2.451 3.527 5.368 3.527 3.19 0 5.62-2.016 5.62-6.244V7.012h-2.502v1.014c-.77-.832-1.821-1.375-3.218-1.375z" fill="#4285F4"></path><path d="M69.725 8.94c1.09 0 1.875.582 2.209 1.28l-5.345 2.241c-.23-1.735 1.408-3.52 3.136-3.52zm-.104-2.303c-3.026 0-5.567 2.416-5.567 5.981 0 3.772 2.832 6.01 5.858 6.01 2.525 0 4.075-1.387 5-2.629l-2.063-1.377c-.536.833-1.43 1.648-2.925 1.648-1.678 0-2.45-.922-2.927-1.815L75 11.123l-.415-.976c-.774-1.913-2.577-3.51-4.964-3.51z" fill="#EB4335"></path><path d="M60.239 18.272h2.628V.62H60.24z" fill="#34A853"></path></svg><div class="gBar"><span>AC repair near me</span><svg viewBox="0 0 24 24" width="17" height="17"><rect x="9" y="3" width="6" height="11" rx="3" fill="#4285F4"></rect><path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="#EA4335" stroke-width="2"></path><path d="M12 17v4" stroke="#34A853" stroke-width="2"></path></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#4285F4" stroke-width="2.4" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"></circle><path d="m20 20-4.800-4.800"></path></svg></div></div>
+<div class="gHit"><div><b>Smith's HVAC</b><p><i>5.0</i> <i class="st">★★★★★</i> · HVAC contractor</p><p><i class="op">Open</i> · Closes 6 PM · 2 miles away</p></div><span class="gCall"><svg viewBox="0 0 24 24" width="17" height="17" fill="#1A73E8"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.600 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.200 2.450.570 3.570a1 1 0 0 1-.250 1z"></path></svg>Call</span></div></div>
+<div class="gpt"><div class="cTop"><svg class="cLogo" viewBox="0 0 24 24" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><b>ChatGPT</b></div><p class="ask">Who should I call to fix my AC?</p><p class="ans"><b>Smith's HVAC</b> is a good place to start. They repair AC units near you and take same-day calls.</p></div></div>
+<div class="sv svBrand"><svg viewBox="0 0 480 330"><defs><g id="hm"><path d="M4 23 24 6l20 17M11 22v20h26V22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M26 18l-8 12h6l-2 9 9-13h-6z" fill="#22D3EE"></path></g></defs>
+<ellipse cx="250" cy="252" rx="215" ry="13" fill="#1E2322" opacity=".14"></ellipse>
+<g class="bVan"><path d="M62 78a14 14 0 0 1 14-14h238c44 0 62 22 78 60l34 12c12 5 18 13 18 26v58a14 14 0 0 1-14 14H76a14 14 0 0 1-14-14z" fill="#fff" stroke="#D9CDB8" stroke-width="2"></path><path d="M63 188c110-6 240 6 381-30v62a14 14 0 0 1-14 14H76a14 14 0 0 1-14-14z" fill="#0A7B8C"></path><path d="M63 180c110-6 240 6 381-30v9c-141 36-271 24-381 30z" fill="#22D3EE"></path><path d="M322 82c30 1 42 17 53 43h-53z" fill="#2F3836"></path><path d="M308 68v164" stroke="#D9CDB8" stroke-width="2"></path><rect x="318" y="140" width="20" height="5" rx="2" fill="#1E2322"></rect><path d="M432 168h12v18h-14z" fill="#FFE9A8"></path>
+<g fill="#1E2322"><circle cx="128" cy="234" r="29"></circle><circle cx="372" cy="234" r="29"></circle></g><g fill="#D9CDB8"><circle cx="128" cy="234" r="13"></circle><circle cx="372" cy="234" r="13"></circle></g>
+<use href="#hm" x="84" y="92" width="48" height="48" color="#0A7B8C"></use><text x="146" y="118" font-size="23" font-weight="800" fill="#1E2322" letter-spacing="-.8">Your Business</text><text x="147" y="140" font-size="15" font-weight="600" fill="#0A7B8C">Heating &amp; Cooling</text></g>
+<g transform="translate(-6 10)"><g class="bSign"><rect x="8" y="150" width="148" height="152" rx="6" fill="#EBCFA6" stroke="#FBF8F2" stroke-width="4"></rect><rect x="8" y="150" width="148" height="38" rx="6" fill="#A63D2F"></rect><text x="82" y="175" font-size="15.500" font-weight="800" fill="#fff" text-anchor="middle">Your Restaurant</text>
+<path d="M4 188h156v16a13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0z" fill="#F3C98B"></path><path d="M30 188h26v16a13 13 0 0 1-26 0zM82 188h26v16a13 13 0 0 1-26 0zM134 188h26v16a13 13 0 0 1-26 0z" fill="#A63D2F"></path>
+<rect x="18" y="226" width="76" height="60" rx="4" fill="#3B2A24"></rect><g fill="none" stroke="#F3C98B" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M44 240v10a5 5 0 0 0 10 0v-10M49 240v32M68 272v-32c-8 4-9 14-7 20h7"></path></g><rect x="106" y="226" width="38" height="74" rx="4" fill="#A63D2F"></rect><circle cx="137" cy="264" r="2.500" fill="#F3C98B"></circle></g></g>
+<g transform="translate(-126 26)"><g class="bCard"><rect stroke="#FBF8F2" stroke-width="4" x="296" y="210" width="172" height="102" rx="10" fill="#F6DDD6"></rect><g transform="translate(382 238)" fill="#8A3F55"><path d="M0 14C-9 6-9-6 0-16 9-6 9 6 0 14z"></path><path d="M-3 14C-15 13-22 5-23-5-13-5-5 2-3 14zM3 14C15 13 22 5 23-5 13-5 5 2 3 14z" opacity=".7"></path></g><text x="382" y="279" font-size="17" font-weight="800" fill="#5E2438" text-anchor="middle">Your Salon</text><text x="382" y="297" font-size="12" font-weight="600" fill="#8A3F55" text-anchor="middle">Hair, skin and nails</text></g></g></svg></div>
+<div class="sv svCare"><ol class="flow"><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></i><span><b>A customer calls</b>Even while you're on a job.</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z"></path></svg></i><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-5.100A8 8 0 1 1 21 12z"></path></svg></i><span><b>It texts them a time</b>"Does Tuesday at 10 work?"</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"></path></svg></i><span><b>The visit is booked</b>The reminder and invoice go out too.</span></li></ol><p class="also">Emails get the same quick reply, written by AI.</p></div>
+<div class="sv svHost"><div class="site"><div class="bar"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" width="13" height="13"><rect x="4" y="10" width="16" height="11" rx="2.500" fill="#0A7B8C"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#0A7B8C" stroke-width="2.500"></path></svg>yourbusiness.com</span></div><div class="ban">Closed New Year's Day. Emergency calls: open 24/7</div><img src="assets/samples/hvac.webp" alt="" width="1200" height="733"></div>
+<p class="msg">Can you add our holiday hours?</p><p class="msg me">Done! They're live now.</p>
+<div class="chips"><span>Online</span><span>Secure</span><span>Backed up</span></div></div>
+<div class="sv svPlan"><b>Your growth plan</b><ul><li>Reviews</li><li>Social media</li><li>Email</li></ul></div>
 </div>
-</div>
-<a id="svc-seo" href="#contact" class="reveal frSvc" style="scroll-margin-top: 120px; text-decoration: none; color: inherit; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: #0A7B8C14" data-dc-tpl="{&quot;style&quot;:&quot;display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: {{accent}}14&quot;}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15">SEO, AEO <span style="font-weight: 500">&amp;</span> AI Search</h3>
-<p style="margin: 0; font-size: 16px; color: #55524b">Show up on Google, Maps, and AI tools like ChatGPT. We handle the technical setup, local rankings, and content.</p>
-<span style="margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: {{accent}}&quot;}">Get Found Everywhere →</span>
-</a>
-<a id="svc-hosting" href="#packages" class="reveal frSvc" style="scroll-margin-top: 120px; text-decoration: none; color: inherit; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: #0A7B8C14" data-dc-tpl="{&quot;style&quot;:&quot;display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: {{accent}}14&quot;}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><rect x="4" y="5" width="16" height="6" rx="1.5"></rect><rect x="4" y="13" width="16" height="6" rx="1.5"></rect><path d="M8 8h.01M8 16h.01"></path></svg></span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15">Hosting &amp; Ongoing Care</h3>
-<p style="margin: 0; font-size: 16px; color: #55524b">Hosting, backups, and updates handled. Need a change? Text us and it's done.</p>
-<span style="margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: {{accent}}&quot;}">See Plans →</span>
-</a>
-<a id="svc-branding" href="#contact" class="reveal frSvc" style="scroll-margin-top: 120px; text-decoration: none; color: inherit; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: #0A7B8C14" data-dc-tpl="{&quot;style&quot;:&quot;display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: {{accent}}14&quot;}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.5-5-2.8-5 2.8 1-5.5-4-4 5.5-1z"></path></svg></span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15">Branding &amp; Identity</h3>
-<p style="margin: 0; font-size: 16px; color: #55524b">Look established from day one: a name, strategy, and logo people remember.</p>
-<span style="margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: {{accent}}&quot;}">Build Your Brand →</span>
-</a>
-<a id="svc-strategy" href="#contact" class="reveal frSvc" style="scroll-margin-top: 120px; text-decoration: none; color: inherit; background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: #0A7B8C14" data-dc-tpl="{&quot;style&quot;:&quot;display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: {{accent}}14&quot;}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A7B8C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-dc-tpl="{&quot;stroke&quot;:&quot;{{accent}}&quot;}"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"></path></svg></span>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15">Digital Strategy &amp; Marketing</h3>
-<p style="margin: 0; font-size: 16px; color: #55524b">Reviews, social, email, and customer experience, turned into a plan that grows your business.</p>
-<span style="margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: {{accent}}&quot;}">Talk Strategy →</span>
-</a>
+<div class="svSide"><ul class="svList">
+<li id="svc-website"><button type="button"><span>Website Design</span><em aria-hidden="true">Website Design</em></button><p>Sites that turn visitors into customers.</p></li>
+<li id="svc-seo"><button type="button"><span>Get Found on Google &amp; ChatGPT</span><em aria-hidden="true">Get Found on Google &amp; ChatGPT</em></button><p>So nearby customers can find you.</p></li>
+<li id="svc-branding"><button type="button"><span>Logo &amp; Branding</span><em aria-hidden="true">Logo &amp; Branding</em></button><p>A look people remember, for any business.</p></li>
+<li id="svc-automation"><button type="button"><span>Calls, Texts &amp; Emails Answered for You</span><em aria-hidden="true">Calls, Texts &amp; Emails Answered for You</em></button><p>Our system answers calls and texts for you and books the visit. Emails get a quick reply, written by AI. All automatically.</p></li>
+<li id="svc-hosting"><button type="button"><span>We Keep Your Site Running</span><em aria-hidden="true">We Keep Your Site Running</em></button><p>We host it. Text us when you need a change.</p></li>
+<li id="svc-strategy"><button type="button"><span>Reviews, Social Media &amp; Email Growth Plan</span><em aria-hidden="true">Reviews, Social Media &amp; Email Growth Plan</em></button><p>More good reviews, and customers who come back.</p></li>
+</ul><a class="tl svGo" href="#contact"><span>See Your New Homepage Free</span> <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
 </section>
@@ -377,73 +530,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="reveal frInd" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 32px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Home services</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Quote requests, tap-to-call, and a page for each area you serve.</p>
-<a href="tree-service-concept.html" target="_blank" rel="noopener" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See the concept <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Quotes and tap-to-call.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Restaurants and cafes</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Menu, hours, and directions up front, with easy links to order or reserve.</p>
-<a href="#contact" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">Get a free concept <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Menu, hours, and reservations.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Spas, salons, and wellness</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Your services and prices up front, with online booking.</p>
-<a href="/free-homepage-concept?for=med-spa" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See a sample <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Services, prices, and booking.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Shops and seasonal</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Online booking, payments, and orders in one place.</p>
-<a href="https://www.seasonalcollectivemo.com" target="_blank" rel="noopener" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See a live site <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Orders and payments online.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Professional services</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Credibility up front and an easy way to book a consultation.</p>
-<a href="#work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Trust first, then a consultation.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
 <h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Nonprofits and associations</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Large, organized sites that help people find what they need.</p>
-<a href="#work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
+<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Big sites, easy to use.</p>
+<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<p style="margin: 0; font-size: 18px; color: #3a3832">Don't see yours? If your customers find you online, we can build for you. <a class="tl" href="#contact" style="font-size: 18px">Get a Free Homepage Concept <span aria-hidden="true">→</span></a></p>
+<p style="margin: 0; font-size: 18px; color: #3a3832">Don't see yours? We can still help. <a class="tl" href="#contact" style="font-size: 18px">See Your New Homepage Free <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 
 <section id="difference" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
-<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.2px">Most agencies understand websites. We understand what happens <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">after</span> someone clicks.</h2>
-</div>
-<p style="flex: 1 1 340px; min-width: 0; margin: 0; font-size: 19px; color: #3a3832">Getting seen is one thing. Getting chosen is another. We build the path from first click to new customer.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 14px; font-weight: 700; color: {{accent}}&quot;}">01</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The visit</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px"><strong style="color: #1E2322">73% of local searches start on a phone.</strong> So we design for thumbs first.</p>
-<span style="margin-top: auto; font-size: 13px; color: #8a8577">Source: BrightLocal, 2026</span>
-</div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 14px; font-weight: 700; color: {{accent}}&quot;}">02</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The inquiry</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">Call, text, book, buy, or ask a question. Whatever the next step is, it's one tap away.</p>
-</div>
-<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="font-size: 14px; font-weight: 700; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 14px; font-weight: 700; color: {{accent}}&quot;}">03</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">The follow-up</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">Slow follow-up loses customers. Our founder spent over 15 years fixing that inside contact centers, so we build sites that make responding easy.</p>
-</div>
-</div>
-</div>
+<div class="puz"><div class="puzIn"><h2 class="frLit" style="margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.2px">Most agencies understand websites. We understand what happens <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">after</span> someone clicks.</h2><div class="tag" style="--x:24%;--y:16%;--mx:27%;--my:8%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg><span>Website</span></div><div class="tag" style="--x:52%;--y:10%;--mx:73%;--my:8%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Google</span></div><div class="tag" style="--x:79%;--y:18%;--mx:25%;--my:20%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"></path><path d="M8 10h.01M12 7.500h.01M16 10h.01"></path></svg><span>Branding</span></div><div class="tag" style="--x:7%;--y:44%;--mx:75%;--my:20%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>ChatGPT</span></div><div class="tag" style="--x:94%;--y:52%;--mx:27%;--my:78%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg><span>Calls</span></div><div class="tag" style="--x:22%;--y:80%;--mx:73%;--my:78%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Bookings</span></div><div class="tag" style="--x:50%;--y:88%;--mx:28%;--my:90%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path></svg><span>Auto replies</span></div><div class="tag" style="--x:77%;--y:82%;--mx:73%;--my:90%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z"></path></svg><span>Reviews</span></div><img class="puzLogo" src="assets/logo.png" alt=""></div></div>
 </section>
 
 <section id="grader" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) 32px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">scores.</span></h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">Get a free website grade: speed, mobile, Google basics, and trust signals, scored in one easy report. It lands in your inbox within 1 business day.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">We'll check your speed, how it works on phones, and if Google can find you. You get a free report by email within 1 business day.</p>
 </div>
 <form name="website-grader" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 1px solid #E2D7C3; border-radius: 22px; padding: 28px; box-sizing: border-box" data-dc-on="submit:sendGrader"><input type="hidden" name="form-name" value="website-grader"><p hidden=""><label>Leave this empty: <input name="bot-field"></label></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Your website<input type="text" name="site" required="" placeholder="yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
@@ -457,30 +585,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">A better website, without the headache.</h2>
+<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">A better website, <span class="frMark">without the headache.</span></h2>
 </div>
-<a class="tl" href="#contact" style="font-size: 17px">Start with step one <span aria-hidden="true">→</span></a>
+
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px 24px">
 <div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #0A7B8C; color: #ffffff; font-weight: 700; font-size: 17px" data-dc-tpl="{&quot;style&quot;:&quot;display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 17px&quot;}">01</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Let's talk</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">A quick call or form. We learn your business and what your site is missing.</p>
+<p style="margin: 0; color: #55524b; font-size: 17px">A quick call or form.</p>
 </div>
 <div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">02</div>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">See your concept</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">See a free homepage concept before you commit to anything.</p>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">See your new homepage</h3>
+<p style="margin: 0; color: #55524b; font-size: 17px">Free, before you commit.</p>
 </div>
 <div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">03</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Build &amp; launch</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">A clear quote and timeline. We build, test, and launch.</p>
+<p style="margin: 0; color: #55524b; font-size: 17px">A clear quote and timeline.</p>
 </div>
 <div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">04</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Maintain &amp; grow</h3>
-<p style="margin: 0; color: #55524b; font-size: 17px">Optional care plan for hosting and updates. Add SEO when you're ready to grow.</p>
+<p style="margin: 0; color: #55524b; font-size: 17px">We can host it, update it, and help you move up on Google.</p>
 </div>
 </div>
 </div>
@@ -492,8 +620,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(40px, 4.8vw, 60px); line-height: 1; letter-spacing: -2.2px">Built by someone who understands business, not just websites.</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">FutureRealm was founded by Emily Hashagen on a simple belief: a website should do more than look good. It should bring in business.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">For over 15 years, Emily built and ran home services contact centers from the ground up, and led marketing for growing brands. She also works in UX design and testing, so every site is built around how real customers search, click, and decide.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">We bring both sides to every site: the marketing that gets people to you, and the experience that turns them into customers for life. Based in Missouri, working nationwide.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">For over 15 years, Emily built and ran home services contact centers from the ground up, and led marketing for growing brands. </p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2b2925">Based in Missouri, working nationwide.</p>
 <div class="frStats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">15<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Years in marketing and customer experience</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">80K<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">More visitors from search in under a year</div></div><div style="display: flex; flex-direction: column; gap: 6px; background: #F4EEE3; border: 1px solid #E2D7C3; border-radius: 16px; padding: 20px"><div style="font-size: 40px; font-weight: 700; letter-spacing: -1.6px; line-height: 1">1M<span style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">+</span></div><div style="font-size: 14px; color: #55524b; line-height: 1.35">Customer calls a year through a contact center our founder ran</div></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <span style="border: 1px solid #1E2322; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">MBA, University of South Florida</span>
@@ -506,18 +634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="reviews" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px; max-width: 820px">What clients <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">say.</span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 40px">
-<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div>
-<blockquote style="margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.45; letter-spacing: -0.3px; color: #1E2322">"Emily got what HighView needed right away. She understood that our site has to build trust with city leaders and nonprofits before they'll reach out, and she built it around that. She was fast, organized, and easy to work with, and the new site finally looks like the firm we are."</blockquote>
-<figcaption style="display: flex; align-items: center; gap: 14px; margin-top: auto"><span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: #1E2322; color: #22D3EE; font-weight: 700; font-size: 16px">JK</span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700; font-size: 17px">James Kaatz</span><span style="font-size: 14px; color: #55524b">President, HighView Civic Strategies</span></span></figcaption>
-</figure>
-<figure class="reveal" style="margin: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 24px; border-top: 2px solid #1E2322">
-<div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#0A7B8C" aria-hidden="true" data-dc-tpl="{&quot;fill&quot;:&quot;{{accent}}&quot;}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div>
-<blockquote style="margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.45; letter-spacing: -0.3px; color: #1E2322">"Emily built our website quickly and knew exactly what a seasonal business needs: customers can see the packages, book, and pay without a phone call. She thought about how people actually shop, not just how the site looks. We received over 55 bookings our first season for a brand new business thanks to Emily's expertise in Google Ads, social media marketing, and creating a site that is user-friendly."</blockquote>
-<figcaption style="display: flex; align-items: center; gap: 14px; margin-top: auto"><span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: #1E2322; color: #22D3EE; font-weight: 700; font-size: 16px">PK</span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="font-weight: 700; font-size: 17px">Paige King</span><span style="font-size: 14px; color: #55524b">Partner, The Seasonal Collective</span></span></figcaption>
-</figure>
-</div>
+<div class="rvBox"><div class="frLane rvLane"><figure class="rv dark"><div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div><blockquote>"Emily got what HighView needed right away. She understood that our site has to build trust with city leaders and nonprofits before they'll reach out, and she built it around that. She was fast, organized, and easy to work with, and the new site finally looks like the firm we are."</blockquote><figcaption><b>James Kaatz</b>President, HighView Civic Strategies</figcaption></figure><figure class="rv teal"><div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div><blockquote>"Emily built our website quickly and knew exactly what a seasonal business needs: customers can see the packages, book, and pay without a phone call. She thought about how people actually shop, not just how the site looks. We received over 55 bookings our first season for a brand new business thanks to Emily's expertise in Google Ads, social media marketing, and creating a site that is user-friendly."</blockquote><figcaption><b>Paige King</b>Partner, The Seasonal Collective</figcaption></figure></div></div>
 </div>
 </section>
 
@@ -525,7 +642,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Start Here. Make It Yours.</h2>
+<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Start Here. <span class="frMark">Make It Yours.</span></h2>
 </div>
 <p style="margin: 0; max-width: 420px; font-size: 18px; color: #3a3832">Pay once for your website. Add a monthly plan only if you want one.</p>
 </div>
@@ -533,17 +650,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Your Website</h3><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Starting at</span><span style="font-size: 56px; font-weight: 700; letter-spacing: -2px; line-height: 1">$2,495</span><span style="font-size: 17px; font-weight: 600">One-time cost</span></div>
 <ul style="flex: 1.3 1 300px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>Custom mobile-friendly website</li>
-<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>SEO foundations and Google setup</li>
-<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>A free homepage concept before you pay</li>
+<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>Set up so Google can find you</li>
+<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>See your new homepage before you pay</li><li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>Hosting is separate: use your own, or add our Care or Get Found plan</li>
 <li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>You own everything</li>
 </ul>
-<a href="#contact" style="flex: 1 1 220px; text-decoration: none; text-align: center; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1 1 220px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 999px&quot;}" data-dc-on="click:planLaunch">Get Started</a>
+<a href="#contact" style="flex: 1 1 220px; text-decoration: none; text-align: center; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1 1 220px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 999px&quot;}" data-dc-on="click:planLaunch">See Your New Homepage Free</a>
 </div>
 <h3 class="reveal" style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Optional monthly plans and extras</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: stretch">
 
 <div class="reveal lift" style="background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Care</h3><p style="margin: 0; color: #55524b">We keep your site running and up to date.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Care</h3><p style="margin: 0; color: #55524b">We host your site, keep it running, and make your updates.</p></div>
 <div style="border-top: 1px solid #E2D7C3; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Optional add-on</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">$149<span style="font-size: 20px; letter-spacing: 0; font-weight: 600">/mo</span></span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">→</span>Hosting, security, and backups</li>
@@ -553,32 +670,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <div class="reveal lift" style="background: #1E2322; color: #F4EEE3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Grow</h3><span style="background: #22D3EE; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;background: {{highlight}}; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px&quot;}">Best for growth</span></div><p style="margin: 0; color: #b9b4a7">Ongoing work to bring in more customers.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; flex-wrap: wrap-reverse; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -1px">Get Found on Google &amp; AI</h3><span style="background: #22D3EE; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap" data-dc-tpl="{&quot;style&quot;:&quot;background: {{highlight}}; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap&quot;}">Best for growth</span></div><p style="margin: 0; color: #b9b4a7">Including AI platforms like ChatGPT and Claude.</p></div>
 <div style="border-top: 1px solid #353C3A; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #b9b4a7">Optional add-on</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">$695<span style="font-size: 20px; letter-spacing: 0; font-weight: 600">/mo</span></span><span style="color: #b9b4a7; font-size: 14px">4-month minimum</span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>Everything in Care</li>
-<li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>Ongoing local SEO and AEO</li>
+<li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>Monthly work to help you show up higher</li>
 <li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>1 new service area page or article each month</li>
 <li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>Google profile posts and review requests</li>
 <li style="display: flex; gap: 10px"><span style="color: #22D3EE; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-weight: 700&quot;}">→</span>Detailed monthly marketing report that's easy to understand</li>
 </ul>
-<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px&quot;}" data-dc-on="click:planGrow">Add Grow</a>
+<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; background: #0A7B8C; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px&quot;}" data-dc-on="click:planGrow">Add Get Found</a>
 </div>
 
 <div class="reveal lift" style="border: 1.5px dashed #1E2322; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Custom</h3><p style="margin: 0; color: #55524b">Build your own plan around what you need.</p></div>
-<div style="border-top: 1px solid #D3C5AD; padding-top: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Priced to scope</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">Custom quote</span><span style="color: #55524b; font-size: 15px">Advanced websites, branding, e-commerce, and integrations</span></div>
+<div style="border-top: 1px solid #D3C5AD; padding-top: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Price depends on what you need</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">Custom quote</span><span style="color: #55524b; font-size: 15px">Bigger websites, logos, online stores, and automatic replies</span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Online booking and payments</li>
-<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Logo creation, brand strategy, and naming</li>
-<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Social media and customer experience strategy</li>
+<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Calls, texts, and emails answered for you, with booking, reminders, and invoices</li>
+<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Logo, colors, and business name</li>
+<li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Online booking and payments</li><li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Reviews, Social Media &amp; Email Growth Plan</li>
 <li style="display: flex; gap: 10px"><span style="color: #0A7B8C; font-weight: 700" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}; font-weight: 700&quot;}">+</span>Anything else your business needs</li>
 </ul>
-<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px" data-dc-on="click:planCustom">Build My Plan</a>
+<a href="#contact" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px" data-dc-on="click:planCustom">Ask for a Price</a>
 </div>
 
 </div>
-<p style="margin: 0; max-width: 760px; font-size: 15px; color: #55524b">Monthly plans are optional. SEO takes months to build, so Grow has a 4-month minimum. You'll know the full cost before any work starts.</p>
+<p style="margin: 0; max-width: 760px; font-size: 15px; color: #55524b">Monthly plans are optional. Moving up on Google takes months, so Get Found has a 4-month minimum. You'll know the full cost before any work starts.</p>
 </div>
 </section>
 
@@ -587,14 +704,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Questions, answered.</h2>
 <p style="margin: 0; font-size: 18px; color: #3a3832">Ask us anything.</p>
-<a href="#contact" style="align-self: flex-start; text-decoration: none; background: #1E2322; color: #F4EEE3; font-weight: 600; padding: 15px 24px; border-radius: 999px">Get in Touch</a>
+<a href="sms:+14173223743" style="align-self: flex-start; text-decoration: none; background: #1E2322; color: #F4EEE3; font-weight: 600; padding: 15px 24px; border-radius: 999px">Text Us</a>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #1E2322">
-<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">Is the homepage concept really free?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Yes. If we're a good fit, we design a homepage with your name, services, and reviews. Not for you? You owe nothing.</p></details>
-<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">What does a website cost?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Websites start at $2,495. Care plans start at $149/mo, and Grow (with SEO) at $695/mo with a 4-month minimum. Monthly plans are optional.</p></details>
+<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">Is the new homepage design really free?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Yes. If we're a good fit, we design a homepage with your name, services, and reviews. Not for you? You owe nothing.</p></details>
+<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">What does a website cost?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Websites start at $2,495, one time. Hosting is separate. Care is $149 a month and includes hosting. Get Found on Google &amp; AI is $695 a month with a 4-month minimum. It includes hosting and work to move you up on Google. Monthly plans are optional.</p></details>
 <details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">Will I own my website and domain?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Yes. Your domain, content, photos, and logo are yours. Already have a domain? We'll keep it.</p></details>
 <details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">How long does it take to launch?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Most sites launch in 2 to 3 weeks. Your quote includes the timeline and revision rounds, so there are no surprises.</p></details>
-<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">What is AEO, and do I need it?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Answer engine optimization. It helps AI tools like ChatGPT understand and trust your business, so you have a better shot at showing up in their answers.</p></details>
+<details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">Who hosts my website?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: #0A7B8C; transition: transform .2s" data-dc-tpl="{&quot;style&quot;:&quot;font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s&quot;}">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Hosting is what keeps your website online. With the $2,495 website, you find and pay for your own. Or add our Care or Get Found plan. Both include hosting.</p></details>
 </div>
 </div>
 </section>
@@ -603,7 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="frCWrap" style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 class="reveal frCHead" style="margin: 0; font-weight: 700; font-size: clamp(52px, 8vw, 112px); line-height: 0.95; letter-spacing: -4px">Let's build <span class="serif" style="color: #22D3EE" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}&quot;}">what's next.</span></h2>
-<p class="frCLead" style="margin: 0; max-width: 640px; font-size: 21px; line-height: 1.45; color: #d9d5ca">Tell us about your business and we'll design a free homepage concept.<span class="frCMore"> Prefer to talk first? Book a call or text us.</span></p>
+<p class="frCLead" style="margin: 0; max-width: 640px; font-size: 21px; line-height: 1.45; color: #d9d5ca">Tell us about your business and we'll design your new homepage, free.<span class="frCMore"> Prefer to talk first? Book a call or text us.</span></p>
 </div>
 <div class="frCRow" style="display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid #353C3A; padding-top: 48px">
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form" class="frForm" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px" data-dc-on="submit:sendContact"><input type="hidden" name="form-name" value="contact"><p hidden=""><label>Leave this empty: <input name="bot-field"></label></p>
@@ -616,7 +733,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <dc-if data-key="hasPlan"><template><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #3F4745; border-radius: 14px; padding: 4px 6px 4px 16px; font-size: 15px; color: #d9d5ca"><span>Plan you picked: <strong style="color: #F4EEE3"><dc-t data-tpl="{{plan}}"></dc-t></strong></span><button type="button" style="background: transparent; border: 0; color: {{highlight}}; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 10px; cursor: pointer" data-dc-tpl="{&quot;style&quot;:&quot;background: transparent; border: 0; color: {{highlight}}; font-weight: 600; font-size: 14px; min-height: 44px; padding: 0 10px; cursor: pointer&quot;}" data-dc-on="click:clearPlan">Remove</button></div></template></dc-if>
 <div class="frStep" style="display: flex; flex-direction: column; gap: 18px" data-dc-tpl="{&quot;style&quot;:&quot;display: {{s1Display}}; flex-direction: column; gap: 18px&quot;}">
 <div style="display: flex; flex-direction: column; gap: 4px"><div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">What can we help with?</div><div style="font-size: 15px; color: #b9b4a7">Pick all that apply.</div></div>
-<div class="frOpts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg0}}; border: 1.5px solid {{optBd0}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick0"><span style="font-weight: 700; font-size: 17px">A new website</span><span style="font-size: 14px; color: #b9b4a7">For a business with no site yet</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg1}}; border: 1.5px solid {{optBd1}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick1"><span style="font-weight: 700; font-size: 17px">Redo my current website</span><span style="font-size: 14px; color: #b9b4a7">Modernize what you have</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg2}}; border: 1.5px solid {{optBd2}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick2"><span style="font-weight: 700; font-size: 17px">Get found on Google &amp; AI</span><span style="font-size: 14px; color: #b9b4a7">SEO, AEO, and local search</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg3}}; border: 1.5px solid {{optBd3}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick3"><span style="font-weight: 700; font-size: 17px">Hosting &amp; ongoing care</span><span style="font-size: 14px; color: #b9b4a7">Keep it fast, safe, and updated</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg4}}; border: 1.5px solid {{optBd4}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick4"><span style="font-weight: 700; font-size: 17px">Branding</span><span style="font-size: 14px; color: #b9b4a7">Logo, strategy, or naming</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg5}}; border: 1.5px solid {{optBd5}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick5"><span style="font-weight: 700; font-size: 17px">Not sure yet</span><span style="font-size: 14px; color: #b9b4a7">Let's figure it out together</span></button></div>
+<div class="frOpts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg0}}; border: 1.5px solid {{optBd0}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick0"><span style="font-weight: 700; font-size: 17px">A new website</span><span style="font-size: 14px; color: #b9b4a7">For a business with no site yet</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg1}}; border: 1.5px solid {{optBd1}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick1"><span style="font-weight: 700; font-size: 17px">Redo my current website</span><span style="font-size: 14px; color: #b9b4a7">Modernize what you have</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg2}}; border: 1.5px solid {{optBd2}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick2"><span style="font-weight: 700; font-size: 17px">Get found on Google &amp; AI</span><span style="font-size: 14px; color: #b9b4a7">Show up when people search</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg3}}; border: 1.5px solid {{optBd3}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick3"><span style="font-weight: 700; font-size: 17px">Hosting &amp; ongoing care</span><span style="font-size: 14px; color: #b9b4a7">Keep it fast, safe, and updated</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg4}}; border: 1.5px solid {{optBd4}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick4"><span style="font-weight: 700; font-size: 17px">Logo and branding</span><span style="font-size: 14px; color: #b9b4a7">Logo, colors, or business name</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg6}}; border: 1.5px solid {{optBd6}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick6"><span style="font-weight: 700; font-size: 17px">Answer my calls, texts, and emails</span><span style="font-size: 14px; color: #b9b4a7">Automatic replies and booking</span></button><button type="button" class="frOpt" style="background: rgba(255,255,255,0.03); border: 1.5px solid #3F4745; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3" data-dc-tpl="{&quot;style&quot;:&quot;background: {{optBg5}}; border: 1.5px solid {{optBd5}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3&quot;}" data-dc-on="click:pick5"><span style="font-weight: 700; font-size: 17px">Not sure yet</span><span style="font-size: 14px; color: #b9b4a7">Let's figure it out together</span></button></div>
 <dc-if data-key="showErr1"><template><div style="color: {{highlight}}; font-size: 15px; font-weight: 600" data-dc-tpl="{&quot;style&quot;:&quot;color: {{highlight}}; font-size: 15px; font-weight: 600&quot;}">Pick at least one to continue.</div></template></dc-if>
 <div class="frBtns frStick" style="display: flex; gap: 12px"><button type="button" style="background: #0A7B8C; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer" data-dc-tpl="{&quot;style&quot;:&quot;background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer&quot;}" data-dc-on="click:next1">Next</button></div>
 </div>
@@ -644,7 +761,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </form>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px">Prefer to talk first?</div>
-<a href="https://calendly.com/emily-futurerealmdigital/30min" target="_blank" rel="noopener" style="align-self: flex-start; text-decoration: none; border: 1px solid #F4EEE3; color: #F4EEE3; font-weight: 600; font-size: 17px; padding: 16px 26px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">Book a Free 30-Minute Call<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></a>
+<div id="book">
+<h3>Book a free 30-minute call</h3><p>Pick a day, then a time.</p>
+<div class="bkCal" data-url="https://calendly.com/emily-futurerealmdigital/30min"></div>
+<p class="bkNote"><a href="https://calendly.com/emily-futurerealmdigital/30min" target="_blank" rel="noopener">Open the calendar in a new tab</a></p>
+</div>
 <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px">
 <a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none; display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700"><span style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: #22D3EE; color: #1E2322" data-dc-tpl="{&quot;style&quot;:&quot;display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: {{highlight}}; color: #1E2322&quot;}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"></path></svg></span>Text us: (417) 322-3743</a>
 <span style="color: #b9b4a7; font-size: 16px; margin-left: 56px; margin-top: -10px">Fastest way to reach us.</span>
@@ -668,7 +789,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="frFoot" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Explore</div>
-<a href="#work" style="text-decoration: none">Work</a><a href="#services" style="text-decoration: none">Services</a><a href="#packages" style="text-decoration: none">Pricing</a><a href="#about" style="text-decoration: none">About</a><a href="#faq" style="text-decoration: none">FAQs</a><a href="#grader" style="text-decoration: none">Grade Your Website</a>
+<a href="/work" style="text-decoration: none">Work</a><a href="#services" style="text-decoration: none">Services</a><a href="#packages" style="text-decoration: none">Pricing</a><a href="#about" style="text-decoration: none">About</a><a href="#faq" style="text-decoration: none">FAQs</a><a href="#grader" style="text-decoration: none">Grade Your Website</a>
 </div>
 <div class="frFoot" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Get in Touch</div>
@@ -693,7 +814,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #E2D7C3; padding-top: 22px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #6b675e">What happens next</div>
-<div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We review your business</span><span style="color: #55524b; font-size: 15px">We look at your site, your Google profile, and your competitors, within 1 business day.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We reach out</span><span style="color: #55524b; font-size: 15px">Expect a text or email from us with a few quick questions.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">3</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">You see your concept</span><span style="color: #55524b; font-size: 15px">If it's a good fit, we design your free homepage concept so you can see the direction before you commit.</span></span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We review your business</span><span style="color: #55524b; font-size: 15px">We look at your site, your Google profile, and your competitors, within 1 business day.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We reach out</span><span style="color: #55524b; font-size: 15px">Expect a text or email from us with a few quick questions.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px" data-dc-tpl="{&quot;style&quot;:&quot;flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px&quot;}">3</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">You see your new homepage</span><span style="color: #55524b; font-size: 15px">If it's a good fit, we design your new homepage free so you can see the direction before you commit.</span></span></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
 <a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 15px 22px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center" data-dc-tpl="{&quot;style&quot;:&quot;text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 15px 22px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center&quot;}">Can't wait? Text us</a>
@@ -704,7 +825,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </template></dc-if>
 <div class="frMBar frOff" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(18,18,20,0.94); border-top: 1px solid rgba(255,255,255,0.12)">
 <a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="flex: 1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; font-weight: 700; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"></path></svg>Text Us</a>
-<a href="#contact" style="flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #0A7B8C; color: #ffffff; font-weight: 700; font-size: 16px" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 16px&quot;}">Get a Free Concept</a>
+<a href="#contact" style="flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #0A7B8C; color: #ffffff; font-weight: 700; font-size: 16px" data-dc-tpl="{&quot;style&quot;:&quot;flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 16px&quot;}">See Your New Homepage Free</a>
 </div>
 </div>
 </div>
@@ -964,7 +1085,7 @@ class Component extends DCLogic {
     const accent = this.props.accent ?? '#0A7B8C';
     const highlight = this.props.highlight ?? '#22D3EE';
     const st = this.state;
-    const labels = ['A new website', 'Redo my current website', 'Get found on Google and AI', 'Hosting and ongoing care', 'Branding', 'Not sure yet'];
+    const labels = ['A new website', 'Redo my current website', 'Get found on Google and AI', 'Hosting and ongoing care', 'Logo and branding', 'Not sure yet', 'Calls, texts, and emails answered automatically'];
     const names = ['', 'What you need', 'Contact info'];
     const first = (form, key) => { const el = form && form.elements ? form.elements[key] : null; return el && el.value ? String(el.value).trim().split(' ')[0] : ''; };
     // After a step change, bring the top of the form back into view if it is off screen.
@@ -984,7 +1105,7 @@ class Component extends DCLogic {
       hasPlan: !!st.plan,
       planLaunch: () => this.setState({ plan: 'Website' }),
       planCare: () => this.setState({ plan: 'Website + Care' }),
-      planGrow: () => this.setState({ plan: 'Website + Grow' }),
+      planGrow: () => this.setState({ plan: 'Website + Get Found on Google & AI' }),
       planCustom: () => this.setState({ plan: 'Custom' }),
       clearPlan: () => this.setState({ plan: '' }),
       s1Display: st.step === 1 ? 'flex' : 'none',
@@ -1043,4 +1164,179 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
 </script>
 
 
+<script>
+// Homepage motion and calendar. Added by build.py after the page is saved.
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const all = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // 1. Headline word: goes through the list once, then rests on "local"
+  const word = document.querySelector('.frSwap>span');
+  if (!still) {
+    const words = ['roofing', 'restaurant', 'landscaping', 'salon', 'plumbing', 'local'];
+    const next = async () => {
+      if (document.hidden) return setTimeout(next, 1000);
+      const out = word.animate({ transform: ['none', 'translateY(-115%)'] }, { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      await out.finished;
+      const box = word.parentElement, wide = box.offsetWidth;
+      word.textContent = words.shift();
+      box.animate({ width: [`${wide}px`, `${box.offsetWidth}px`] }, { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+      out.cancel();
+      word.animate({ transform: ['translateY(115%)', 'none'] }, { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+      if (words.length) setTimeout(next, 1900);
+    };
+    setTimeout(next, 1900);
+
+    // 2a. Marker swipe
+    const seen = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -22% 0px' });
+    all('.frMark').forEach(m => { m.classList.add('wait'); seen.observe(m); });
+
+    // 2b. Sentence split into words; 3. steps
+    const title = document.querySelector('.frLit');
+    const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT), texts = [];
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    texts.forEach(n => n.replaceWith(...n.textContent.split(/(\s+)/).filter(Boolean).map(t => {
+      if (!t.trim()) return ' ';
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s;
+    })));
+    const lit = all('.w', title);
+    const rows = all('#process .frStepRow'), box = rows[0].parentElement;
+    box.classList.add('live');
+    const puz = document.querySelector('.puz'), stage = puz.firstElementChild, tags = all('.tag', puz), logo = puz.querySelector('.puzLogo');
+    let wide = [], pad = 14;
+    const size = () => {
+      tags.forEach(t => { t.style.width = t.style.paddingLeft = t.style.paddingRight = ''; t.style.overflow = 'hidden'; });
+      wide = tags.map(t => t.offsetWidth); pad = parseFloat(getComputedStyle(tags[0]).paddingLeft);
+    };
+    size(); document.fonts.ready.then(() => { size(); draw(); });
+    const clamp = n => Math.max(0, Math.min(1, n));
+    const draw = () => {
+      const h = innerHeight;
+      // The stage holds still while the words light up, the icons appear, and then they group into the logo
+      const w = puz.getBoundingClientRect(), hold = parseFloat(getComputedStyle(stage).top), extra = w.height - stage.offsetHeight;
+      const from = h * .62, go = (from - w.top) / (from - hold + extra);
+      lit.forEach((s, i) => s.classList.toggle('on', i < go / .58 * lit.length));
+      const g = clamp((go - .66) / .28), W = stage.offsetWidth, H = stage.offsetHeight;
+      tags.forEach((tag, i) => {
+        const show = clamp((go - .08 - i * .055) / .06);
+        const t = clamp((g - i * .025) / .62), e = t * t * (3 - 2 * t), shut = clamp(t / .45);
+        tag.style.transform = `translate(-50%,-50%) translate(${(W * .5 - tag.offsetLeft) * e}px,${(H * .86 - tag.offsetTop) * e}px) scale(${(.6 + .4 * show) * (1 - .25 * e)})`;
+        tag.style.opacity = show * (1 - clamp((g - .68) / .14));
+        tag.style.width = `${wide[i] - (wide[i] - tag.offsetHeight) * shut}px`;
+        tag.style.paddingLeft = `${pad + ((tag.offsetHeight - 22) / 2 - pad) * shut}px`;
+        tag.style.paddingRight = `${pad * (1 - shut)}px`;
+        tag.lastElementChild.style.opacity = 1 - clamp(shut * 2);
+      });
+      const l = clamp((g - .64) / .3);
+      logo.style.opacity = l; logo.style.transform = `scale(${.5 + .5 * l * (2 - l)})`;
+      const b = box.getBoundingClientRect(), phone = innerWidth <= 760;
+      const p = (h * .8 - b.top) / (h * .4) * rows.length;
+      rows.forEach((r, i) => {
+        const at = phone ? (h * .66 - b.top - r.offsetTop + rows[0].offsetTop) / r.offsetHeight : p - i;
+        r.style.setProperty('--f', clamp(at));
+        r.classList.toggle('on', at > 0);
+      });
+    };
+    addEventListener('scroll', draw, { passive: true });
+    addEventListener('resize', () => { size(); draw(); });
+    draw();
+  }
+
+  else document.querySelector('.puz').classList.add('still');
+
+  // 6. Services: take turns until someone picks one
+  {
+    const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
+    const links = scenes.map(() => ['See Your New Homepage Free', '#contact']);
+    let now = 0, timer = 0, picked = still, over = false, live = false;
+    const wait = () => {
+      clearTimeout(timer); rows.forEach(r => r.classList.remove('timed'));
+      if (picked || over || !live) return;
+      rows[now].offsetWidth; rows[now].classList.add('timed');
+      timer = setTimeout(() => show((now + 1) % rows.length), 5000);
+    };
+    const show = to => {
+      now = to;
+      rows.forEach((r, i) => {
+        r.classList.toggle('on', i === to); r.querySelector('button').setAttribute('aria-pressed', i === to);
+        scenes[i].classList.toggle('on', i === to); scenes[i].classList.toggle('go', i === to && !still);
+      });
+      more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
+      wait();
+    };
+    rows.forEach((r, i) => r.addEventListener('click', () => { picked = true; show(i); }));
+    side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
+    side.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; wait(); } });
+    // The menu's service links open the matching one
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#svc-"]'), i = a ? rows.findIndex(r => '#' + r.id === a.getAttribute('href')) : -1;
+      if (i >= 0) { picked = true; show(i); }
+    }, true);
+    new IntersectionObserver(l => { live = l[l.length - 1].isIntersecting; wait(); }, { threshold: .2 }).observe(side);
+    show(0);
+  }
+
+  // 5. Rows that drift by. The browser's own animation moves them, so they stay smooth on phones; a finger can drag them.
+  if (!still) all('.frLane').forEach(lane => {
+    // Two reviews fit side by side on a big screen; more of them, or a phone, sets the row moving
+    if (lane.classList.contains('rvLane') && lane.scrollWidth <= lane.clientWidth) return lane.classList.add('rest');
+    const track = document.createElement('div'); track.className = 'frTrack';
+    const items = [...lane.children];
+    track.append(...items); lane.append(track); lane.classList.add('moves');
+    for (let i = 0; i < 2; i++) items.forEach(t => { const c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+    const SPEED = 34; // pixels a second
+    let run, size = 0, drag = null, seen = true, over = false;
+    const set = () => { if (seen && !drag && !over) run.play(); else run.pause(); };
+    const start = () => {
+      const next = track.children[items.length].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+      if (!next || next === size) return;
+      const part = run ? (run.currentTime / (size / SPEED * 1000)) % 1 : 0;
+      size = next; run?.cancel();
+      run = track.animate({ transform: ['translate3d(0,0,0)', `translate3d(${-size}px,0,0)`] }, { duration: size / SPEED * 1000, iterations: Infinity });
+      run.currentTime = part * size / SPEED * 1000;
+      set();
+    };
+    start(); addEventListener('resize', start);
+    new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; set(); }).observe(lane);
+    lane.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; set(); } });
+    lane.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; set(); } });
+    lane.addEventListener('pointerdown', e => { drag = { x: e.clientX, at: run.currentTime }; lane.setPointerCapture(e.pointerId); set(); });
+    lane.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const all = size / SPEED * 1000;
+      run.currentTime = ((drag.at - (e.clientX - drag.x) / SPEED * 1000) % all + all) % all;
+    });
+    for (const type of ['pointerup', 'pointercancel']) lane.addEventListener(type, () => { drag = null; set(); });
+  });
+
+  // 4. Booking calendar: loads as visitors get close to it, so it doesn't slow the page down
+  const cal = document.querySelector('.bkCal'), CAL = 'https://calendly.com';
+  new IntersectionObserver((l, io) => {
+    if (!l.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    const f = document.createElement('iframe');
+    f.title = 'Pick a time for a free 30-minute call';
+    f.src = `${cal.dataset.url}?embed_domain=${location.hostname}&embed_type=Inline&hide_event_type_details=1`;
+    addEventListener('message', e => {
+      if (e.origin !== CAL || e.source !== f.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;
+      const h = parseInt(e.data.payload && e.data.payload.height, 10);
+      if (h > 300 && h < 3000) f.style.height = h + 'px';
+    });
+    cal.append(f);
+  }, { rootMargin: '900px 0px' }).observe(cal);
+}
+// Arriving from another page: land on the right section once everything has its final height
+(() => {
+  let touched = false;
+  ['touchstart', 'wheel', 'keydown'].forEach((e) => addEventListener(e, () => { touched = true; }, { once: true, passive: true }));
+  const land = () => {
+    const el = !touched && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  addEventListener('load', () => { land(); setTimeout(land, 400); setTimeout(land, 1200); });
+})();
+if (location.hash === '#work') location.replace('/work'); // old links to the work section
+</script>
 </body></html>
