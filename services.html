@@ -84,6 +84,10 @@ section>.wrap{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;top:100%;left:0;right:0;background:#F4EEE3;border-bottom:1px solid #E2D7C3;box-shadow:0 28px 40px -28px rgba(30,35,34,.45);padding:8px 20px 24px;display:flex;flex-direction:column}
 .menu div a{text-decoration:none;font-size:20px;font-weight:600;padding:13px 0;border-bottom:1px solid #E2D7C3}
+.ms{position:relative;display:block;border-bottom:1px solid #E2D7C3}.menu .ms>a{display:block;border:0;margin-right:60px}
+.ms summary{position:absolute;right:0;top:2px}.ms [open] svg{transform:rotate(180deg)}
+.menu .ms details a{display:block;padding:10px 0 10px 16px;border:0;font-size:17px;font-weight:500;color:#3a3832}.ms details a:last-child{margin-bottom:10px}
+.menu>div{padding-bottom:104px!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 .menu div .btn{margin-top:20px;border:0;font-size:17px;padding:16px;justify-content:center}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
@@ -482,6 +486,11 @@ footer>div>div:first-child{gap:28px 20px!important}
 .svHost.on.go .msg{animation:hostIn .28s .28s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .33s .83s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .us{animation-delay:1.26s}.svHost.on.go .ty{animation-delay:2s}.svHost.on.go .chips span{animation:svIn .22s 1.59s both}
 @media(max-width:860px){.svHost .site{top:6%;border-radius:13px;width:80%}.svHost .ban{padding:5px 0 5px 4%;font-size:11.5px;line-height:15px}.svHost .tx{height:100%;padding:3.500px}.svHost .chips{font-size:12.5px;gap:9px;bottom:4%}.svHost .chips span::before{margin-right:3px}}
 @media(max-width:760px){.svHost .ty,.svStage .chips{display:none}.svStage .svHost .site{top:8%}}
+/* Pictures never grow past their space, so they can't cover the sentence below on wider phones */
+@media(max-width:760px){.svStage{height:228px}.svStage .sv{max-width:400px;margin-inline:auto}.svStage .svHost{max-width:350px}.svStage .svHost .site{top:5%}.svStage .svHost .tx{height:97%;bottom:auto;top:0}}
+@media(min-width:761px){.svHost .tx{height:auto;width:36%}}
+@media(min-width:761px) and (max-width:1080px){.svHost .ty,.svHost .chips{display:none}}
+@media(max-width:760px){.svStage{height:222px}.svList{gap:6px;padding-top:calc(var(--line,64px) + 8px)}.svList p{font-size:14.5px;line-height:1.32;text-wrap:pretty}.svList button{min-height:48px;padding:5px 8px}}
 .svHero h1{max-width:15ch}.svHero .txt{max-width:none}
 .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:16px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
@@ -508,6 +517,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 }
 .pic .also{display:none}
 @media(max-width:760px){.one .say{gap:14px}.one .ticks{gap:8px}#website .pic{height:232px}.jump a{font-size:16px}section.one{padding:36px 0}}
+@media(max-width:860px){.pic .svWeb,.pic .svHost{max-width:400px;margin-inline:auto}}
 /* Bottom bar on phones, same as the homepage. Also copied into privacy, thank-you and 404. */
 .stickBar{display:none}
 @media(max-width:760px){.stickBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);border-top:1px solid #ffffff1f}
@@ -530,7 +540,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
 <nav class="nav" aria-label="Main"><a href="/work">Our Work</a><a href="/services">Services</a><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Our Work</a><a href="/services">Services</a><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Our Work</a><span class="ms"><a href="/services">Services</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary><a href="/services#website">Website Design</a><a href="/services#google">Get Found on Google &amp; ChatGPT</a><a href="/services#branding">Logo &amp; Branding</a><a href="/services#calls">Calls, Texts &amp; Emails Answered for You</a><a href="/services#hosting">We Keep Your Site Running</a><a href="/services#growth">Reviews, Social Media &amp; Email Growth Plan</a></details></span><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
 <nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">Services</li></ol></nav>
 <main>
@@ -572,16 +582,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="one" id="calls"><div class="wrap row">
 <div class="say"><h2>Calls, Texts &amp; Emails Answered for You</h2>
 <p class="lead">You're on a job. Our system replies and books the visit for you.</p>
-<ul class="ticks"><li><span><b>Calls:</b> a phone menu, like "Press 1 to book"</span></li><li><span><b>Texts:</b> an instant reply</span></li><li><span><b>Emails:</b> a quick reply, written by AI</span></li><li><span><b>Booking:</b> customers pick a time online</span></li><li><span><b>After that:</b> reminders, follow-ups, and invoices go out on their own</span></li></ul>
+<ul class="ticks"><li><span><b>Calls:</b> a phone menu, like "Press 1 to book"</span></li><li><span><b>Texts:</b> an instant reply</span></li><li><span><b>Emails:</b> a quick reply customized for your business</span></li><li><span><b>Booking:</b> customers pick a time online</span></li><li><span><b>After that:</b> reminders, follow-ups, and invoices go out on their own</span></li></ul>
 <p class="fit"><b>Good for:</b> anyone who misses calls while they work.</p>
 <div class="cost"><strong>Custom quote</strong><span>Pick only the parts you need.</span></div>
 <div class="act"><a class="btn" href="/#contact">Ask for a Price</a></div></div>
-<div class="pic auto" aria-hidden="true"><div class="sv svCare"><ol class="flow"><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><b>A customer calls</b>Even while you're on a job.</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z"/></svg></i><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-5.100A8 8 0 1 1 21 12z"/></svg></i><span><b>It texts them a time</b>"Does Tuesday at 10 work?"</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></i><span><b>The visit is booked</b>The reminder and invoice go out too.</span></li></ol><p class="also">Emails get the same quick reply, written by AI.</p></div></div>
+<div class="pic auto" aria-hidden="true"><div class="sv svCare"><ol class="flow"><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><b>A customer calls</b>Even while you're on a job.</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z"/></svg></i><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-5.100A8 8 0 1 1 21 12z"/></svg></i><span><b>It texts them a time</b>"Does Tuesday at 10 work?"</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></i><span><b>The visit is booked</b>The reminder and invoice go out too.</span></li></ol><p class="also">Emails get a quick reply customized for your business.</p></div></div>
 </div></section>
 
 <section class="one light" id="hosting"><div class="wrap row">
 <div class="say"><h2>We Keep Your Site Running</h2>
-<p class="lead">We host your site and look after it. Need a change? Just text us.</p>
+<p class="lead">We host your site and look after it. Just contact us when something needs to be updated.</p>
 <ul class="ticks"><li>Hosting, which keeps your site online</li><li>Security</li><li>Backups, so nothing gets lost</li><li>2 updates a month, like new hours or photos</li></ul>
 <p class="fit"><b>Good for:</b> owners who don't want to deal with the tech.</p>
 <div class="cost"><strong>$149<small>/mo</small></strong><span>This is our Care plan. It's optional.</span></div>
@@ -633,5 +643,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </footer>
 <div class="stickBar"><a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>
+<script>document.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false})</script>
 </body>
 </html>

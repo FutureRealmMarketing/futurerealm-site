@@ -24,3 +24,4 @@
 }
 .pic .also{display:none}
 @media(max-width:760px){.one .say{gap:14px}.one .ticks{gap:8px}#website .pic{height:232px}.jump a{font-size:16px}section.one{padding:36px 0}}
+@media(max-width:860px){.pic .svWeb,.pic .svHost{max-width:400px;margin-inline:auto}}

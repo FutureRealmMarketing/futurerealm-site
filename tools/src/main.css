@@ -303,3 +303,8 @@
 .svHost.on.go .msg{animation:hostIn .28s .28s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .33s .83s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .us{animation-delay:1.26s}.svHost.on.go .ty{animation-delay:2s}.svHost.on.go .chips span{animation:svIn .22s 1.59s both}
 @media(max-width:860px){.svHost .site{top:6%;border-radius:13px;width:80%}.svHost .ban{padding:5px 0 5px 4%;font-size:11.5px;line-height:15px}.svHost .tx{height:100%;padding:3.500px}.svHost .chips{font-size:12.5px;gap:9px;bottom:4%}.svHost .chips span::before{margin-right:3px}}
 @media(max-width:760px){.svHost .ty,.svStage .chips{display:none}.svStage .svHost .site{top:8%}}
+/* Pictures never grow past their space, so they can't cover the sentence below on wider phones */
+@media(max-width:760px){.svStage{height:228px}.svStage .sv{max-width:400px;margin-inline:auto}.svStage .svHost{max-width:350px}.svStage .svHost .site{top:5%}.svStage .svHost .tx{height:97%;bottom:auto;top:0}}
+@media(min-width:761px){.svHost .tx{height:auto;width:36%}}
+@media(min-width:761px) and (max-width:1080px){.svHost .ty,.svHost .chips{display:none}}
+@media(max-width:760px){.svStage{height:222px}.svList{gap:6px;padding-top:calc(var(--line,64px) + 8px)}.svList p{font-size:14.5px;line-height:1.32;text-wrap:pretty}.svList button{min-height:48px;padding:5px 8px}}
