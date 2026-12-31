@@ -34,36 +34,29 @@
       if (!t.trim()) return ' ';
       const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s;
     })));
-    const lit = all('.w', title);
+    all('.w', title).forEach((w, i) => w.style.transitionDelay = i * 55 + 'ms');
+    // What happens after a click: a light runs along the line and switches on each step, while it's on screen
+    const aft = document.querySelector('.aft'), line = aft.querySelector('.aftLine'), steps = all('li', line);
+    let tick = 0, at = -1, onScreen = false;
+    const step = () => {
+      clearTimeout(tick);
+      if (!onScreen) return;
+      at = at === steps.length ? -1 : at + 1;
+      line.classList.toggle('back', at < 0);
+      line.style.setProperty('--p', Math.max(0, Math.min(at, steps.length - 1)) / (steps.length - 1));
+      steps.forEach((s, i) => { s.classList.toggle('on', i <= at); s.classList.toggle('now', i === at); });
+      tick = setTimeout(step, at < 0 ? 500 : at < steps.length - 1 ? 850 : 1500);
+    };
+    new IntersectionObserver(l => {
+      const now = l[l.length - 1].isIntersecting;
+      if (now) all('.w', title).forEach(w => w.classList.add('on'));
+      if (now !== onScreen) { onScreen = now; now ? tick = setTimeout(step, 400) : clearTimeout(tick); }
+    }, { threshold: .45 }).observe(aft);
     const rows = all('#process .frStepRow'), box = rows[0].parentElement;
     box.classList.add('live');
-    const puz = document.querySelector('.puz'), stage = puz.firstElementChild, tags = all('.tag', puz), logo = puz.querySelector('.puzLogo');
-    let wide = [], pad = 14;
-    const size = () => {
-      tags.forEach(t => { t.style.width = t.style.paddingLeft = t.style.paddingRight = ''; t.style.overflow = 'hidden'; });
-      wide = tags.map(t => t.offsetWidth); pad = parseFloat(getComputedStyle(tags[0]).paddingLeft);
-    };
-    size(); document.fonts.ready.then(() => { size(); draw(); });
     const clamp = n => Math.max(0, Math.min(1, n));
     const draw = () => {
       const h = innerHeight;
-      // The stage holds still while the words light up, the icons appear, and then they group into the logo
-      const w = puz.getBoundingClientRect(), hold = parseFloat(getComputedStyle(stage).top), extra = w.height - stage.offsetHeight;
-      const from = h * .62, go = (from - w.top) / (from - hold + extra);
-      lit.forEach((s, i) => s.classList.toggle('on', i < go / .58 * lit.length));
-      const g = clamp((go - .66) / .28), W = stage.offsetWidth, H = stage.offsetHeight;
-      tags.forEach((tag, i) => {
-        const show = clamp((go - .08 - i * .055) / .06);
-        const t = clamp((g - i * .025) / .62), e = t * t * (3 - 2 * t), shut = clamp(t / .45);
-        tag.style.transform = `translate(-50%,-50%) translate(${(W * .5 - tag.offsetLeft) * e}px,${(H * .86 - tag.offsetTop) * e}px) scale(${(.6 + .4 * show) * (1 - .25 * e)})`;
-        tag.style.opacity = show * (1 - clamp((g - .68) / .14));
-        tag.style.width = `${wide[i] - (wide[i] - tag.offsetHeight) * shut}px`;
-        tag.style.paddingLeft = `${pad + ((tag.offsetHeight - 22) / 2 - pad) * shut}px`;
-        tag.style.paddingRight = `${pad * (1 - shut)}px`;
-        tag.lastElementChild.style.opacity = 1 - clamp(shut * 2);
-      });
-      const l = clamp((g - .64) / .3);
-      logo.style.opacity = l; logo.style.transform = `scale(${.5 + .5 * l * (2 - l)})`;
       const b = box.getBoundingClientRect(), phone = innerWidth <= 760;
       const p = (h * .8 - b.top) / (h * .4) * rows.length;
       rows.forEach((r, i) => {
@@ -73,11 +66,11 @@
       });
     };
     addEventListener('scroll', draw, { passive: true });
-    addEventListener('resize', () => { size(); draw(); });
+    addEventListener('resize', draw);
     draw();
   }
 
-  else document.querySelector('.puz').classList.add('still');
+  else { document.querySelector('.aftLine').style.setProperty('--p', 1); all('.aftLine li').forEach(s => s.classList.add('on')); }
 
   // 6. Services: take turns until someone picks one
   {

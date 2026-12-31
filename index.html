@@ -268,20 +268,8 @@ dc-if{display:contents}
 }
 /* 7. The sentence, with icons that appear and then group into the logo */
 #difference{padding-top:0;border-top:0!important}
-.puz{background:#1E2322;color:#F4EEE3}
-.puz::after{content:"";display:block;height:45vh}
-.puzIn{position:sticky;top:max(70px,calc(50vh - 290px));height:600px;max-width:1180px;margin:0 auto;display:grid;place-items:center;overflow:clip}
-#difference .puz h2{max-width:880px;padding:0 24px;text-align:center;animation:none}
-.puz .serif{color:#22D3EE!important}
 .frLit .w:not(.on){color:#626C69!important}
-.puz .tag{position:absolute;box-sizing:border-box;left:var(--x);top:var(--y);display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:99px;background:#2C3432;border:1px solid #46504D;font-weight:600;font-size:16px;white-space:nowrap;transform:translate(-50%,-50%)}
-.puz .tag svg{flex:none;width:20px;height:20px;fill:none;stroke:#22D3EE;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.puzLogo{position:absolute;left:50%;top:86%;width:84px;height:84px;margin:-42px;padding:16px;box-sizing:border-box;object-fit:contain;border-radius:26px;background:#FBF8F2;opacity:0}
-.puz.still::after{display:none}
 @media(max-width:760px){
-.puz::after{height:38vh}
-.puzIn{height:540px;top:max(76px,calc(50vh - 260px))}
-.puz .tag{left:var(--mx);top:var(--my);height:42px;font-size:15px;padding:0 14px 0 11px}
 }
 @media(prefers-reduced-motion:reduce){.sv,.sv *,.svList *,.svBrand *{transition:none!important;animation:none!important}}
 /* 8. Reviews that scroll by */
@@ -436,6 +424,34 @@ dc-if{display:contents}
 @media(max-width:760px){.calls .meet{display:block;margin:8px 0 0;padding:4px 0}}
 @media(max-width:760px){.calls p{font-size:21px}}
 .svList .on .svMore span{opacity:1;transform:none}
+
+/* What happens after a click: one customer's path, lit up step by step */
+.aft{background:#1E2322;color:#F4EEE3;padding:clamp(44px,5vw,64px) 32px;display:flex;flex-direction:column;align-items:center;gap:clamp(30px,3.6vw,44px)}
+.aft h2{margin:0;max-width:940px;font-weight:700;font-size:clamp(29px,3.7vw,48px);line-height:1.08;letter-spacing:-.035em;text-align:center;text-wrap:balance}
+.aft .serif{color:#22D3EE!important}
+.aftLine{--p:0;--n:66px;position:relative;width:100%;max-width:980px}
+.aftLine::before,.aftGo{content:"";position:absolute;top:calc(var(--n)/2 - 1.5px);left:10%;width:80%;height:3px;border-radius:9px;background:#3A4442}
+.aftGo{background:linear-gradient(90deg,#0A7B8C,#22D3EE);transform:scaleX(var(--p));transform-origin:left;transition:transform .7s cubic-bezier(.5,0,.2,1);box-shadow:0 0 18px #22d3ee88}
+.aftLine.back .aftGo{transition-duration:.35s}
+.aftLine ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.aftLine li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-weight:600;font-size:18px;line-height:1.2;color:#9AA39F;transition:color .3s .45s}
+.aftLine li b{position:relative;display:grid;place-items:center;width:var(--n);height:var(--n);box-sizing:border-box;border-radius:99px;background:#2C3432;border:1.5px solid #46504D;transition:background-color .3s .45s,border-color .3s .45s,transform .5s .45s cubic-bezier(.3,1.7,.5,1),box-shadow .4s .45s}
+.aftLine li svg{width:44%;fill:none;stroke:#9AA39F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s .45s}
+.aftLine li.on{color:#F4EEE3}.aftLine li.on b{background:#22D3EE;border-color:#22D3EE}.aftLine li.on svg{stroke:#1E2322}
+.aftLine li.now b{transform:scale(1.14);box-shadow:0 0 34px #22d3ee77}
+.aftLine li b::after{content:"";position:absolute;inset:-1.5px;border-radius:99px;border:2px solid #22D3EE;opacity:0}
+.aftLine li.now b::after{animation:aftRing .8s .5s ease-out}
+@keyframes aftRing{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.75)}}
+.aftLine li:first-child,.aftLine li:first-child *,.aftLine.back li,.aftLine.back li *{transition-delay:0s}
+@media(max-width:760px){.aft{padding:38px 14px 34px;gap:26px}.aft h2{padding:0 6px}.aftLine{--n:50px}.aftLine li{font-size:13.5px;gap:9px}.aftLine li span{max-width:66px}}
+@media(prefers-reduced-motion:reduce){.aft *,.aft *::after{transition:none!important;animation:none!important}}
+@media(max-width:350px){.aftLine li{font-size:11.5px}.aft{padding-left:8px;padding-right:8px}}
+
+/* Designs row: each homepage sits in a browser window, so light ones stand out from the page */
+.dsk{flex:none;box-sizing:border-box;width:440px;border:2px solid #1E2322;border-radius:14px;overflow:hidden;background:#1E2322}
+.dsk::before{content:"";display:block;height:24px;background:radial-gradient(circle,#FF5F57 4px,#0000 4.6px) 10px 50%/14px 14px no-repeat,radial-gradient(circle,#FEBC2E 4px,#0000 4.6px) 25px 50%/14px 14px no-repeat,radial-gradient(circle,#28C840 4px,#0000 4.6px) 40px 50%/14px 14px no-repeat}
+.frLane .dsk img{width:100%;border-radius:0}
+@media(max-width:760px){.dsk{width:300px;border-radius:12px}.dsk::before{height:20px}}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -511,7 +527,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </div>
 <figure class="frHeroImg" style="flex: 1 1 520px; min-width: 0; margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px">
-<div class="frLane" id="designs"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/tree.webp" alt="Tree service homepage"></div>
+<div class="frLane" id="designs"><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"></div><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"></div><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"></div><div class="dsk"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"></div><div class="dsk"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"></div><div class="dsk"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"></div><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/tree.webp" alt="Tree service homepage"></div></div>
 </figure>
 </div>
 </section>
@@ -603,14 +619,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section id="difference" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
-<div class="puz"><div class="puzIn"><h2 class="frLit" style="margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.2px">Most agencies understand websites. We understand what happens <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">after</span> someone clicks.</h2><div class="tag" style="--x:24%;--y:16%;--mx:27%;--my:8%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path></svg><span>Website</span></div><div class="tag" style="--x:52%;--y:10%;--mx:73%;--my:8%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Google</span></div><div class="tag" style="--x:79%;--y:18%;--mx:25%;--my:20%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"></path><path d="M8 10h.01M12 7.500h.01M16 10h.01"></path></svg><span>Branding</span></div><div class="tag" style="--x:7%;--y:44%;--mx:75%;--my:20%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span>ChatGPT</span></div><div class="tag" style="--x:94%;--y:52%;--mx:27%;--my:78%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg><span>Calls</span></div><div class="tag" style="--x:22%;--y:80%;--mx:73%;--my:78%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Bookings</span></div><div class="tag" style="--x:50%;--y:88%;--mx:28%;--my:90%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path></svg><span>Auto replies</span></div><div class="tag" style="--x:77%;--y:82%;--mx:73%;--my:90%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z"></path></svg><span>Reviews</span></div><img class="puzLogo" src="assets/logo.png" alt=""></div></div>
+<div class="aft"><h2 class="frLit">Most agencies understand websites. We understand what happens <span class="serif">after</span> someone clicks.</h2>
+<div class="aftLine"><i class="aftGo" aria-hidden="true"></i><ol><li><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.500L10 19z"></path></svg></b><span>They click</span></li><li><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg></b><span>Call answered</span></li><li><b aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M9 15.500l2 2 4-4"></path></svg></b><span>Visit booked</span></li><li><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-5.100A8 8 0 1 1 21 12z"></path><path d="M9 12h.01M13 12h.01M17 12h.01"></path></svg></b><span>Reminder sent</span></li><li><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800z"></path></svg></b><span>Review requested</span></li></ol></div></div>
 </section>
 
 <section id="grader" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) 32px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;color: {{accent}}&quot;}">scores.</span></h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">We'll check your speed, how it works on phones, and if Google can find you. You get a free report by email within 1 business day.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">We'll check how fast your current site loads, how it works on phones, and if Google can find you. You get a free report by email within 1 business day.</p>
 </div>
 <form name="website-grader" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 1px solid #E2D7C3; border-radius: 22px; padding: 28px; box-sizing: border-box" data-dc-on="submit:sendGrader"><input type="hidden" name="form-name" value="website-grader"><p hidden=""><label>Leave this empty: <input name="bot-field"></label></p>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Your website<input type="text" name="site" required="" placeholder="yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
@@ -1225,36 +1242,29 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
       if (!t.trim()) return ' ';
       const s = document.createElement('span'); s.className = 'w'; s.textContent = t; return s;
     })));
-    const lit = all('.w', title);
+    all('.w', title).forEach((w, i) => w.style.transitionDelay = i * 55 + 'ms');
+    // What happens after a click: a light runs along the line and switches on each step, while it's on screen
+    const aft = document.querySelector('.aft'), line = aft.querySelector('.aftLine'), steps = all('li', line);
+    let tick = 0, at = -1, onScreen = false;
+    const step = () => {
+      clearTimeout(tick);
+      if (!onScreen) return;
+      at = at === steps.length ? -1 : at + 1;
+      line.classList.toggle('back', at < 0);
+      line.style.setProperty('--p', Math.max(0, Math.min(at, steps.length - 1)) / (steps.length - 1));
+      steps.forEach((s, i) => { s.classList.toggle('on', i <= at); s.classList.toggle('now', i === at); });
+      tick = setTimeout(step, at < 0 ? 500 : at < steps.length - 1 ? 850 : 1500);
+    };
+    new IntersectionObserver(l => {
+      const now = l[l.length - 1].isIntersecting;
+      if (now) all('.w', title).forEach(w => w.classList.add('on'));
+      if (now !== onScreen) { onScreen = now; now ? tick = setTimeout(step, 400) : clearTimeout(tick); }
+    }, { threshold: .45 }).observe(aft);
     const rows = all('#process .frStepRow'), box = rows[0].parentElement;
     box.classList.add('live');
-    const puz = document.querySelector('.puz'), stage = puz.firstElementChild, tags = all('.tag', puz), logo = puz.querySelector('.puzLogo');
-    let wide = [], pad = 14;
-    const size = () => {
-      tags.forEach(t => { t.style.width = t.style.paddingLeft = t.style.paddingRight = ''; t.style.overflow = 'hidden'; });
-      wide = tags.map(t => t.offsetWidth); pad = parseFloat(getComputedStyle(tags[0]).paddingLeft);
-    };
-    size(); document.fonts.ready.then(() => { size(); draw(); });
     const clamp = n => Math.max(0, Math.min(1, n));
     const draw = () => {
       const h = innerHeight;
-      // The stage holds still while the words light up, the icons appear, and then they group into the logo
-      const w = puz.getBoundingClientRect(), hold = parseFloat(getComputedStyle(stage).top), extra = w.height - stage.offsetHeight;
-      const from = h * .62, go = (from - w.top) / (from - hold + extra);
-      lit.forEach((s, i) => s.classList.toggle('on', i < go / .58 * lit.length));
-      const g = clamp((go - .66) / .28), W = stage.offsetWidth, H = stage.offsetHeight;
-      tags.forEach((tag, i) => {
-        const show = clamp((go - .08 - i * .055) / .06);
-        const t = clamp((g - i * .025) / .62), e = t * t * (3 - 2 * t), shut = clamp(t / .45);
-        tag.style.transform = `translate(-50%,-50%) translate(${(W * .5 - tag.offsetLeft) * e}px,${(H * .86 - tag.offsetTop) * e}px) scale(${(.6 + .4 * show) * (1 - .25 * e)})`;
-        tag.style.opacity = show * (1 - clamp((g - .68) / .14));
-        tag.style.width = `${wide[i] - (wide[i] - tag.offsetHeight) * shut}px`;
-        tag.style.paddingLeft = `${pad + ((tag.offsetHeight - 22) / 2 - pad) * shut}px`;
-        tag.style.paddingRight = `${pad * (1 - shut)}px`;
-        tag.lastElementChild.style.opacity = 1 - clamp(shut * 2);
-      });
-      const l = clamp((g - .64) / .3);
-      logo.style.opacity = l; logo.style.transform = `scale(${.5 + .5 * l * (2 - l)})`;
       const b = box.getBoundingClientRect(), phone = innerWidth <= 760;
       const p = (h * .8 - b.top) / (h * .4) * rows.length;
       rows.forEach((r, i) => {
@@ -1264,11 +1274,11 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
       });
     };
     addEventListener('scroll', draw, { passive: true });
-    addEventListener('resize', () => { size(); draw(); });
+    addEventListener('resize', draw);
     draw();
   }
 
-  else document.querySelector('.puz').classList.add('still');
+  else { document.querySelector('.aftLine').style.setProperty('--p', 1); all('.aftLine li').forEach(s => s.classList.add('on')); }
 
   // 6. Services: take turns until someone picks one
   {
