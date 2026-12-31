@@ -69,13 +69,11 @@ h1 span{color:#0A7B8C}
 
 .show{grid-area:show;min-width:0}
 .mock{position:relative;padding-right:7%}
-.browser{border-radius:14px;overflow:hidden;background:#2A302F;box-shadow:0 28px 60px -22px rgba(14,14,17,.6)}
-.chrome{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 14px;color:#F4EEE3;font-size:14px;font-weight:500}
-.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:9px;background:#6B7472}
-.browser img{width:100%;height:auto;aspect-ratio:1200/733;object-fit:cover}
-.phone{position:absolute;right:0;bottom:-14px;width:23%;border:2px solid #0F1211;border-radius:22px;overflow:hidden;background:#0F1211;box-shadow:0 0 0 1.5px #59615F,0 24px 44px -12px rgba(0,0,0,.6)}
-.phone img{width:100%;height:auto;aspect-ratio:400/866;object-fit:cover;border-radius:20px}
-.pick{margin-top:34px;color:#fff}
+/* Same look as the homepage: no frame, rounded corners, soft shadow, real iPhone. */
+.mock #desk{width:100%;height:auto;aspect-ratio:1440/900;border-radius:16px;box-shadow:0 28px 60px -22px rgba(14,14,17,.6)}
+.mock #mob{position:absolute;right:0;bottom:-14px;width:20%;height:auto;aspect-ratio:480/982;border-radius:14%/7%;box-shadow:0 24px 40px -14px rgba(14,14,17,.65)}
+.mockTag{margin-top:14px;color:#fff;font-size:15px;font-weight:600}
+.pick{margin-top:20px;color:#fff}
 .pick p{font-size:16px;font-weight:600;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid rgba(255,255,255,.65);background:transparent;color:#fff;font:600 15px/1.2 'Inter Tight',system-ui,sans-serif;cursor:pointer}
@@ -143,8 +141,7 @@ body{font-size:16px}
 h1{font-size:clamp(40px,12.2vw,56px)}
 .offer{font-size:18px;margin-top:14px}
 .go{width:100%}
-.chrome{height:26px;font-size:13px;padding:0 10px}.dots i{width:7px;height:7px}.dots{gap:5px}
-.phone{border-width:2px;border-radius:15px;width:25%}.phone img{border-radius:13px}
+.mock #desk{border-radius:12px}.mock #mob{width:21%}
 .pick{margin-top:28px}
 .chip{padding:0 14px}
 .card{padding:22px 18px;border-radius:20px}
@@ -193,12 +190,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="show">
 <div class="mock">
-<div class="browser">
-<div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Sample design</span></div>
-<img id="desk" src="assets/samples/landscaping.webp" width="1200" height="733" alt="Sample landscaping homepage on a computer" fetchpriority="high">
+<img id="desk" src="assets/ideas/landscaping.webp" width="1440" height="900" alt="Sample landscaping homepage on a computer" fetchpriority="high">
+<img id="mob" src="assets/ideas/landscaping-iphone.webp" width="480" height="982" alt="The same sample homepage on a phone">
 </div>
-<div class="phone"><img id="mob" src="assets/samples/landscaping-phone.webp" width="400" height="866" alt="The same sample homepage on a phone"></div>
-</div>
+<p class="mockTag">Sample design</p>
 <div class="pick">
 <p id="pickLabel">Pick your industry to see a sample</p>
 <div class="chips" role="group" aria-labelledby="pickLabel">
@@ -317,13 +312,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     form.elements[k].value = (q.get(k) || '').slice(0, 200);
   });
 
+  // Pictures for each industry: computer, then phone. The names on the left are what the ads link to.
+  var PICS = {landscaping: ['landscaping', 'landscaping'], hvac: ['hvac', 'hvac'], roofing: ['roofing', 'roofing'], 'med-spa': ['spa', 'spa'], professional: ['professional-ad', 'professional']};
+
   // Show one industry's sample and pick it in the form. Ads can link straight to one with ?for=roofing.
   function show(name) {
     var chip = chips.filter(function (c) { return c.dataset.s === name; })[0];
     if (!chip) return;
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-    desk.src = 'assets/samples/' + name + '.webp';
-    mob.src = 'assets/samples/' + name + '-phone.webp';
+    var pic = PICS[name];
+    desk.src = 'assets/ideas/' + pic[0] + '.webp';
+    mob.src = 'assets/ideas/' + pic[1] + '-iphone.webp';
     desk.alt = 'Sample ' + chip.textContent + ' homepage on a computer';
     industry.querySelector('[data-s="' + name + '"]').selected = true;
   }
