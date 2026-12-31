@@ -83,7 +83,7 @@
   {
     const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
     const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
-    let now = 0, timer = 0, picked = still, over = false, live = false;
+    let now = 0, chosen = -1, timer = 0, picked = still, over = false, live = false;
     // Just long enough to read each line: 2.6 to 3.9 seconds
     const times = rows.map(r => Math.min(3900, 2300 + r.querySelector('p').textContent.split(' ').length * 75));
     const wait = () => {
@@ -101,27 +101,28 @@
       more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
       wait();
     };
-    // On phones only the open row shows its line. Hold the list at its tallest so the page below never moves.
+    // On phones the open row's line sits between the picture and the buttons. Leave room for the longest one so nothing moves.
     const list = rows[0].parentNode;
     let wide = 0;
     const hold = () => {
       if (innerWidth === wide) return;
-      wide = innerWidth; list.style.minHeight = '';
-      const was = rows.map(r => r.className);
-      rows.forEach(r => r.classList.remove('on'));
-      const tall = Math.max(...rows.map(r => { r.classList.add('on'); const h = list.offsetHeight; r.classList.remove('on'); return h; }));
-      rows.forEach((r, i) => { r.className = was[i]; });
-      list.style.minHeight = tall + 'px';
+      wide = innerWidth;
+      list.style.setProperty('--line', Math.max(...rows.map(r => r.querySelector('p').offsetHeight)) + 'px');
     };
     addEventListener('resize', hold);
     document.fonts.ready.then(() => { wide = 0; hold(); });
-    rows.forEach((r, i) => r.addEventListener('click', () => { picked = true; show(i); }));
+    // First tap picks a service, a second tap on the same one opens its page
+    rows.forEach((r, i) => r.addEventListener('click', e => {
+      if (e.target.closest('.svMore')) return;
+      if (chosen === i) return r.querySelector('.svMore').click();
+      picked = true; chosen = i; show(i);
+    }));
     side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
     side.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; wait(); } });
     // The menu's service links open the matching one
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#svc-"]'), i = a ? rows.findIndex(r => '#' + r.id === a.getAttribute('href')) : -1;
-      if (i >= 0) { picked = true; show(i); }
+      if (i >= 0) { picked = true; chosen = i; show(i); }
     }, true);
     new IntersectionObserver(l => { live = l[l.length - 1].isIntersecting; wait(); }, { threshold: .2 }).observe(side);
     show(0);

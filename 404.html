@@ -53,6 +53,12 @@ h1{font-size:clamp(38px,6vw,58px);line-height:1.02;letter-spacing:-1.8px;margin:
 @media(max-width:380px){.stickBar a{font-size:13.5px}}
 @media(max-width:350px){.stickBar a{font-size:12px;gap:5px}}
 @media(max-width:760px){body{padding-bottom:84px}}
+.crumbs{font-size:14.5px;line-height:1.4}
+.crumbs ol{list-style:none;margin-top:0;margin-bottom:0;padding-top:12px;padding-bottom:0;display:flex;flex-wrap:wrap;color:#55524b}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 9px;color:#a3977f}
+.crumbs a{color:#086270;font-weight:600;text-decoration:none;padding:6px 0}.crumbs a:hover{text-decoration:underline}
+main{padding-top:36px}
 </style>
 <style>#nl-badge-frame{display:none!important}</style></head>
 <body>
@@ -64,6 +70,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1505960495058481&amp;ev=PageView&amp;noscript=1"></noscript>
 <header><div class="wrap bar"><a class="logo" href="/"><img src="/assets/logo.png" alt="">FutureRealm</a></div></header>
+<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">Page Not Found</li></ol></nav>
 <main class="wrap">
 <h1>We can't find that page.</h1>
 <p class="lead">The link may be old or mistyped. Here's how to get where you were going.</p>

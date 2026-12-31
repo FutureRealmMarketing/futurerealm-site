@@ -103,6 +103,12 @@ section>.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
 .end .wrap>div:first-child{flex:1 1 480px;display:flex;flex-direction:column;gap:16px}
 .end .btn.line{color:#F4EEE3}
 
+.crumbs{font-size:14.5px;line-height:1.4}
+.crumbs ol{list-style:none;margin-top:0;margin-bottom:0;padding-top:12px;padding-bottom:0;display:flex;flex-wrap:wrap;color:#55524b}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 9px;color:#a3977f}
+.crumbs a{color:#086270;font-weight:600;text-decoration:none;padding:6px 0}.crumbs a:hover{text-decoration:underline}
+.crumbs+main .hero{padding-top:clamp(22px,3vw,40px)}
 @media (max-width:960px){
 .nav{display:none}.menu{display:block}.top span:first-child{display:none}
 .hero>.wrap{flex-direction:column;align-items:stretch}

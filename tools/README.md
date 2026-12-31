@@ -28,6 +28,7 @@ Every page carries two Google Tag Manager containers, the Meta Pixel (`150596049
    ```
 
 4. Check `git diff`, then commit and push to `main`. Netlify publishes it in about a minute.
+   Each page needs a breadcrumb: `CRUMBS` in `build_pages.py`, typed by hand on the other pages.
    Every push to `main` is a production deploy and uses Netlify credits, so group changes into one push.
    If credits run out, Netlify skips the deploy and doesn't retry it: push again once there are credits.
 

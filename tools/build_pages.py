@@ -47,9 +47,26 @@ PAGES = {
     },
 }
 
+# Where each page sits, for the breadcrumb under the menu
+CRUMBS = {
+    'work': [('Our Work', '/work')],
+    'services': [('Services', '/services')],
+    'website-design': [('Services', '/services'), ('Website Design', '/website-design')],
+    'local-seo': [('Services', '/services'), ('Get Found on Google', '/local-seo')],
+    'web-design-springfield-mo': [('Services', '/services'), ('Springfield, MO', '/web-design-springfield-mo')],
+}
+
 NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
+
+
+def crumbs(slug):
+    trail = [('Home', '/')] + CRUMBS[slug]
+    items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in trail[:-1]) + f'<li aria-current="page">{trail[-1][0]}</li>'
+    data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': SITE + h} for i, (t, h) in enumerate(trail)]}
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap">{items}</ol></nav>', json.dumps(data)
 
 
 def footer():
@@ -91,6 +108,7 @@ def page(slug, p):
     extra = ROOT / f'src/pages/{slug}.css'
     css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + ((ROOT / 'src/main.css').read_text() if scenes else '') + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
     end = ''
+    trail, trail_data = crumbs(slug)
     if 'cta' in p:
         head, lead, button = p['cta']
         end = f'''
@@ -126,6 +144,7 @@ def page(slug, p):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(schema)}</script>
+<script type="application/ld+json">{trail_data}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -142,6 +161,7 @@ def page(slug, p):
 <nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
 <details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
+{trail}
 <main>
 {body}{end}
 </main>

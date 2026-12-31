@@ -237,3 +237,25 @@
 @media(hover:hover){.svList li:not(.on):hover span{color:#0A7B8C}.svList li:not(.on):hover::before{background-color:#D9F0F2;transform:translateX(3px)}}
 @media(max-width:760px){.svList li{padding-right:46px!important;padding-left:46px!important}.svList li::before{width:34px;height:34px;margin-top:-17px;right:0;background-size:17px}}
 @media(prefers-reduced-motion:reduce){.svList li::before{transition:none}}
+
+/* Services: picture, description and all six choices stay on screen together */
+.svMore{color:#086270;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;visibility:hidden}
+.svList .on .svMore{visibility:visible}
+@media(min-width:761px){.svStage{position:sticky;top:100px;align-self:start}}
+@media(max-width:760px){
+.svWrap{gap:8px}.svStage{height:222px}
+.svLap{width:78%}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
+.svList{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:calc(var(--line,64px) + 10px);margin-bottom:16px}
+.svList li,#svc-website{position:static;padding:0!important;border:0;display:flex}
+.svList li::before,.svList li::after{display:none}
+.svList p{display:block;position:absolute;top:0;left:0;right:0;margin:0;font-size:15px;line-height:1.35;visibility:hidden}
+.svList .on p{visibility:visible}
+.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:14px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
+.svList button em{display:none}
+.svList .on span{opacity:1;transform:none}
+.svList .on button{background:#0A7B8C;color:#fff}
+.svList .on .svMore span{color:inherit}
+.svList button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#22D3EE;transform:scaleX(0);transform-origin:left}
+.svList li.timed button::after{transform:none;transition:transform var(--t,3s) linear}
+}
+@media(max-width:350px){.svList button{font-size:13.5px}.svList p{font-size:14px}}

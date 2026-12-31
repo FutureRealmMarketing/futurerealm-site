@@ -404,6 +404,28 @@ dc-if{display:contents}
 @media(hover:hover){.svList li:not(.on):hover span{color:#0A7B8C}.svList li:not(.on):hover::before{background-color:#D9F0F2;transform:translateX(3px)}}
 @media(max-width:760px){.svList li{padding-right:46px!important;padding-left:46px!important}.svList li::before{width:34px;height:34px;margin-top:-17px;right:0;background-size:17px}}
 @media(prefers-reduced-motion:reduce){.svList li::before{transition:none}}
+
+/* Services: picture, description and all six choices stay on screen together */
+.svMore{color:#086270;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;visibility:hidden}
+.svList .on .svMore{visibility:visible}
+@media(min-width:761px){.svStage{position:sticky;top:100px;align-self:start}}
+@media(max-width:760px){
+.svWrap{gap:8px}.svStage{height:222px}
+.svLap{width:78%}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
+.svList{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:calc(var(--line,64px) + 10px);margin-bottom:16px}
+.svList li,#svc-website{position:static;padding:0!important;border:0;display:flex}
+.svList li::before,.svList li::after{display:none}
+.svList p{display:block;position:absolute;top:0;left:0;right:0;margin:0;font-size:15px;line-height:1.35;visibility:hidden}
+.svList .on p{visibility:visible}
+.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:14px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
+.svList button em{display:none}
+.svList .on span{opacity:1;transform:none}
+.svList .on button{background:#0A7B8C;color:#fff}
+.svList .on .svMore span{color:inherit}
+.svList button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#22D3EE;transform:scaleX(0);transform-origin:left}
+.svList li.timed button::after{transform:none;transition:transform var(--t,3s) linear}
+}
+@media(max-width:350px){.svList button{font-size:13.5px}.svList p{font-size:14px}}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -479,7 +501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </div>
 <figure class="frHeroImg" style="flex: 1 1 520px; min-width: 0; margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px">
-<div class="frLane" id="designs"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/tree.webp" alt="Tree service homepage"></div>
+<div class="frLane" id="designs"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/tree.webp" alt="Tree service homepage"></div>
 </figure>
 </div>
 </section>
@@ -520,12 +542,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="sv svPlan"><b>Your growth plan</b><ul><li>Reviews</li><li>Social media</li><li>Email</li></ul></div>
 </div>
 <div class="svSide"><ul class="svList">
-<li id="svc-website"><button type="button"><span>Website Design</span><em aria-hidden="true">Website Design</em></button><p>Sites that turn visitors into customers.</p></li>
-<li id="svc-seo"><button type="button"><span>Get Found on Google &amp; ChatGPT</span><em aria-hidden="true">Get Found on Google &amp; ChatGPT</em></button><p>So nearby customers can find you.</p></li>
-<li id="svc-branding"><button type="button"><span>Logo &amp; Branding</span><em aria-hidden="true">Logo &amp; Branding</em></button><p>We design your logo, business cards, truck wraps, flyers, and more. You get two logo options to pick from.</p></li>
-<li id="svc-automation"><button type="button"><span>Calls, Texts &amp; Emails Answered for You</span><em aria-hidden="true">Calls, Texts &amp; Emails Answered for You</em></button><p>Our system answers calls and texts for you and books the visit. Emails get a quick reply, written by AI. All automatically.</p></li>
-<li id="svc-hosting"><button type="button"><span>We Keep Your Site Running</span><em aria-hidden="true">We Keep Your Site Running</em></button><p>We host it. Text us when you need a change.</p></li>
-<li id="svc-strategy"><button type="button"><span>Reviews, Social Media &amp; Email Growth Plan</span><em aria-hidden="true">Reviews, Social Media &amp; Email Growth Plan</em></button><p>More good reviews, and customers who come back.</p></li>
+<li id="svc-website"><button type="button"><span>Website Design</span><em aria-hidden="true">Website Design</em></button><p>Sites that turn visitors into customers. <a class="svMore" href="/website-design" aria-label="See more: Website Design">See more <span aria-hidden="true">→</span></a></p></li>
+<li id="svc-seo"><button type="button"><span>Get Found on Google &amp; ChatGPT</span><em aria-hidden="true">Get Found on Google &amp; ChatGPT</em></button><p>So nearby customers can find you. <a class="svMore" href="/local-seo" aria-label="See more: Get Found on Google and ChatGPT">See more <span aria-hidden="true">→</span></a></p></li>
+<li id="svc-branding"><button type="button"><span>Logo &amp; Branding</span><em aria-hidden="true">Logo &amp; Branding</em></button><p>We design your logo, business cards, truck wraps, flyers, and more. You get two logo options to pick from. <a class="svMore" href="/services#branding" aria-label="See more: Logo and Branding">See more <span aria-hidden="true">→</span></a></p></li>
+<li id="svc-automation"><button type="button"><span>Calls, Texts &amp; Emails Answered for You</span><em aria-hidden="true">Calls, Texts &amp; Emails Answered for You</em></button><p>Our system answers calls and texts for you and books the visit. Emails get a quick reply, written by AI. All automatically. <a class="svMore" href="/services#calls" aria-label="See more: Calls, Texts and Emails Answered for You">See more <span aria-hidden="true">→</span></a></p></li>
+<li id="svc-hosting"><button type="button"><span>We Keep Your Site Running</span><em aria-hidden="true">We Keep Your Site Running</em></button><p>We host it. Text us when you need a change. <a class="svMore" href="/services#hosting" aria-label="See more: We Keep Your Site Running">See more <span aria-hidden="true">→</span></a></p></li>
+<li id="svc-strategy"><button type="button"><span>Reviews, Social Media &amp; Email Growth Plan</span><em aria-hidden="true">Reviews, Social Media &amp; Email Growth Plan</em></button><p>More good reviews, and customers who come back. <a class="svMore" href="/services#growth" aria-label="See more: Reviews, Social Media and Email Growth Plan">See more <span aria-hidden="true">→</span></a></p></li>
 </ul><a class="tl svGo" href="#contact"><span>See Your New Homepage for Free</span> <span aria-hidden="true">→</span></a> <a class="tl" href="/services" style="display: inline-block; margin: 12px 11px 0">What's Included and Prices <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
@@ -1257,7 +1279,7 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
   {
     const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
     const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
-    let now = 0, timer = 0, picked = still, over = false, live = false;
+    let now = 0, chosen = -1, timer = 0, picked = still, over = false, live = false;
     // Just long enough to read each line: 2.6 to 3.9 seconds
     const times = rows.map(r => Math.min(3900, 2300 + r.querySelector('p').textContent.split(' ').length * 75));
     const wait = () => {
@@ -1275,27 +1297,28 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
       more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
       wait();
     };
-    // On phones only the open row shows its line. Hold the list at its tallest so the page below never moves.
+    // On phones the open row's line sits between the picture and the buttons. Leave room for the longest one so nothing moves.
     const list = rows[0].parentNode;
     let wide = 0;
     const hold = () => {
       if (innerWidth === wide) return;
-      wide = innerWidth; list.style.minHeight = '';
-      const was = rows.map(r => r.className);
-      rows.forEach(r => r.classList.remove('on'));
-      const tall = Math.max(...rows.map(r => { r.classList.add('on'); const h = list.offsetHeight; r.classList.remove('on'); return h; }));
-      rows.forEach((r, i) => { r.className = was[i]; });
-      list.style.minHeight = tall + 'px';
+      wide = innerWidth;
+      list.style.setProperty('--line', Math.max(...rows.map(r => r.querySelector('p').offsetHeight)) + 'px');
     };
     addEventListener('resize', hold);
     document.fonts.ready.then(() => { wide = 0; hold(); });
-    rows.forEach((r, i) => r.addEventListener('click', () => { picked = true; show(i); }));
+    // First tap picks a service, a second tap on the same one opens its page
+    rows.forEach((r, i) => r.addEventListener('click', e => {
+      if (e.target.closest('.svMore')) return;
+      if (chosen === i) return r.querySelector('.svMore').click();
+      picked = true; chosen = i; show(i);
+    }));
     side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
     side.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; wait(); } });
     // The menu's service links open the matching one
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#svc-"]'), i = a ? rows.findIndex(r => '#' + r.id === a.getAttribute('href')) : -1;
-      if (i >= 0) { picked = true; show(i); }
+      if (i >= 0) { picked = true; chosen = i; show(i); }
     }, true);
     new IntersectionObserver(l => { live = l[l.length - 1].isIntersecting; wait(); }, { threshold: .2 }).observe(side);
     show(0);

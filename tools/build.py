@@ -167,7 +167,8 @@ TREE_HEAD = """<title>Tree Service Website Concept | FutureRealm</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/logo.png">"""
 
-TREE_BANNER = """<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">See your new homepage for free</a></div>
+TREE_BANNER = """<nav aria-label="Breadcrumb" style="background: #FBF8F2; color: #55524b; font: 400 14.5px/1.4 system-ui, sans-serif; padding: 6px 20px"><a href="/" style="color: #086270; font-weight: 600; text-decoration: none; display: inline-block; padding: 6px 0">Home</a> <span aria-hidden="true">/</span> <a href="/work" style="color: #086270; font-weight: 600; text-decoration: none; display: inline-block; padding: 6px 0">Our Work</a> <span aria-hidden="true">/</span> <span aria-current="page">Tree Service Sample</span></nav>
+<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">See your new homepage for free</a></div>
 """
 
 
