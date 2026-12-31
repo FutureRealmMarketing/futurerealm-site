@@ -435,6 +435,7 @@ dc-if{display:contents}
 @media(hover:hover){.calls>a:hover .meet{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:760px){.calls .meet{display:block;margin:8px 0 0;padding:4px 0}}
 @media(max-width:760px){.calls p{font-size:21px}}
+.svList .on .svMore span{opacity:1;transform:none}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -557,7 +558,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li id="svc-automation"><button type="button"><span>Calls, Texts &amp; Emails Answered for You</span><em aria-hidden="true">Calls, Texts &amp; Emails Answered for You</em></button><p>Our system answers calls and texts for you and books the visit. Emails get a quick reply, written by AI. All automatically. <a class="svMore" href="/services#calls" aria-label="See more: Calls, Texts and Emails Answered for You">See more <span aria-hidden="true">→</span></a></p></li>
 <li id="svc-hosting"><button type="button"><span>We Keep Your Site Running</span><em aria-hidden="true">We Keep Your Site Running</em></button><p>We host it. Text us when you need a change. <a class="svMore" href="/services#hosting" aria-label="See more: We Keep Your Site Running">See more <span aria-hidden="true">→</span></a></p></li>
 <li id="svc-strategy"><button type="button"><span>Reviews, Social Media &amp; Email Growth Plan</span><em aria-hidden="true">Reviews, Social Media &amp; Email Growth Plan</em></button><p>More good reviews, and customers who come back. <a class="svMore" href="/services#growth" aria-label="See more: Reviews, Social Media and Email Growth Plan">See more <span aria-hidden="true">→</span></a></p></li>
-</ul><a class="tl svGo" href="#contact"><span>See Your New Homepage for Free</span> <span aria-hidden="true">→</span></a> <a class="tl" href="/services" style="display: inline-block; margin: 12px 11px 0">What's Included and Prices <span aria-hidden="true">→</span></a></div>
+</ul><a class="tl" href="/services" style="display: inline-block; margin: 12px 0 0">What's Included and Prices <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
 </section>
@@ -1271,8 +1272,7 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
 
   // 6. Services: take turns until someone picks one
   {
-    const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
-    const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
+    const rows = all('.svList li'), scenes = all('.sv'), side = document.querySelector('.svWrap');
     let now = 0, chosen = -1, timer = 0, picked = still, over = false, live = false;
     // Just long enough to read each line: 2.6 to 3.9 seconds
     const times = rows.map(r => Math.min(3900, 2300 + r.querySelector('p').textContent.split(' ').length * 75));
@@ -1288,7 +1288,6 @@ DCLite.mount(Component, {"accent": "#0A7B8C", "highlight": "#22D3EE"}, document.
         r.classList.toggle('on', i === to); r.querySelector('button').setAttribute('aria-pressed', i === to);
         scenes[i].classList.toggle('on', i === to); scenes[i].classList.toggle('go', i === to && !still);
       });
-      more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
       wait();
     };
     // On phones the open row's line sits between the picture and the buttons. Leave room for the longest one so nothing moves.

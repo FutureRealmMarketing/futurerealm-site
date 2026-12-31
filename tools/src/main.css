@@ -268,3 +268,4 @@
 @media(hover:hover){.calls>a:hover .meet{text-decoration:underline;text-underline-offset:4px}}
 @media(max-width:760px){.calls .meet{display:block;margin:8px 0 0;padding:4px 0}}
 @media(max-width:760px){.calls p{font-size:21px}}
+.svList .on .svMore span{opacity:1;transform:none}

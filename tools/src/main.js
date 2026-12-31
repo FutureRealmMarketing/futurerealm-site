@@ -81,8 +81,7 @@
 
   // 6. Services: take turns until someone picks one
   {
-    const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
-    const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
+    const rows = all('.svList li'), scenes = all('.sv'), side = document.querySelector('.svWrap');
     let now = 0, chosen = -1, timer = 0, picked = still, over = false, live = false;
     // Just long enough to read each line: 2.6 to 3.9 seconds
     const times = rows.map(r => Math.min(3900, 2300 + r.querySelector('p').textContent.split(' ').length * 75));
@@ -98,7 +97,6 @@
         r.classList.toggle('on', i === to); r.querySelector('button').setAttribute('aria-pressed', i === to);
         scenes[i].classList.toggle('on', i === to); scenes[i].classList.toggle('go', i === to && !still);
       });
-      more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
       wait();
     };
     // On phones the open row's line sits between the picture and the buttons. Leave room for the longest one so nothing moves.
