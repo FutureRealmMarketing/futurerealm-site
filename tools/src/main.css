@@ -84,9 +84,9 @@
 .svCare.on.go .dots{animation:svDots 1.1s .8s}.svCare.on.go .tx{animation:svIn .2s 1.9s both}
 @keyframes svIn{from{opacity:0;transform:translateY(16px)}}
 @keyframes svDots{0%,90%{opacity:1}100%{opacity:0}}
-.svBrand svg{width:100%;height:100%;overflow:visible;font-family:inherit}
-.svBrand.on.go .bVan{animation:bVan .9s cubic-bezier(.16,1,.3,1) both}.svBrand.on.go .bSign{animation:svIn .5s .6s both}.svBrand.on.go .bCard{animation:svIn .5s .9s both}
-@keyframes bVan{from{transform:translateX(-160px);opacity:0}}
+.svBrand img{display:block;width:auto;max-width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 30px 50px -30px #1e2322aa}
+.svBrand.on.go img{animation:brandIn 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes brandIn{from{opacity:0;transform:scale(1.05)}}
 .svPlan{align-items:stretch!important;background:#1E2322;color:#F4EEE3;border-radius:22px;padding:26px 28px;max-width:400px;height:fit-content;margin:auto}
 .svPlan>b{font-size:22px}.svPlan ul{list-style:none;margin:0;padding:0}
 .svPlan li{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:600}
@@ -225,3 +225,6 @@
 @media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
 @media(max-width:380px){.frMBar a{font-size:13.5px!important}.frMBar{gap:8px!important}}
 @media(max-width:350px){.frMBar a{font-size:12px!important}}
+
+/* Small tablets: keep the full menu on one line */
+@media(max-width:1020px){.frNav{gap:16px!important}}

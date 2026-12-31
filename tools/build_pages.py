@@ -19,6 +19,11 @@ PAGES = {
         'title': 'Our Work: Client Websites and Results | FutureRealm',
         'description': 'See websites FutureRealm has built, what they do, and the results: 55+ first-season bookings and 80,000+ more visitors from search.',
     },
+    'services': {
+        'title': 'Services: Websites, Google, Branding, Calls | FutureRealm',
+        'description': 'Website design, getting found on Google and ChatGPT, logos, calls and texts answered for you, hosting, and reviews. See what you get and what it costs.',
+        'cta': ('Not sure what you <span class="hl">need?</span>', "Tell us about your business. We'll help you pick.", 'Talk to Us'),
+    },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
         'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 to 3 weeks.',
@@ -42,7 +47,7 @@ PAGES = {
     },
 }
 
-NAV = [('Work', '/work'), ('Services', '/#services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
+NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
 
@@ -57,8 +62,21 @@ def footer():
     return f
 
 
+def scene(name):
+    """One of the homepage's service pictures, so both pages always show the same one."""
+    src = (ROOT / 'src/main.dc.html').read_text()
+    start = src.index(f'<div class="sv {name}">')
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', src[start:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            return src[start:start + m.end()].replace(' loading="lazy"', '').replace('<img ', '<img loading="lazy" ')
+
+
 def page(slug, p):
     body = (ROOT / f'src/pages/{slug}.html').read_text().strip().replace('{{sms}}', SMS)
+    scenes = '{{scene:' in body
+    body = re.sub(r'\{\{scene:(\w+)\}\}', lambda m: scene(m.group(1)), body)
     assert '{{' not in body, f'{slug}: unfilled placeholder'
     url = f'{SITE}/{slug}'
     title, desc = html.escape(p['title']), html.escape(p['description'])
@@ -71,7 +89,7 @@ def page(slug, p):
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     extra = ROOT / f'src/pages/{slug}.css'
-    css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
+    css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + ((ROOT / 'src/main.css').read_text() if scenes else '') + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
     end = ''
     if 'cta' in p:
         head, lead, button = p['cta']
