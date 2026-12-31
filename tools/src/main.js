@@ -84,11 +84,13 @@
     const rows = all('.svList li'), scenes = all('.sv'), more = document.querySelector('.svGo'), side = document.querySelector('.svWrap');
     const links = scenes.map(() => ['See Your New Homepage for Free', '#contact']);
     let now = 0, timer = 0, picked = still, over = false, live = false;
+    // Just long enough to read each line: 2.6 to 3.9 seconds
+    const times = rows.map(r => Math.min(3900, 2300 + r.querySelector('p').textContent.split(' ').length * 75));
     const wait = () => {
       clearTimeout(timer); rows.forEach(r => r.classList.remove('timed'));
       if (picked || over || !live) return;
-      rows[now].offsetWidth; rows[now].classList.add('timed');
-      timer = setTimeout(() => show((now + 1) % rows.length), 5000);
+      rows[now].style.setProperty('--t', times[now] + 'ms'); rows[now].offsetWidth; rows[now].classList.add('timed');
+      timer = setTimeout(() => show((now + 1) % rows.length), times[now]);
     };
     const show = to => {
       now = to;
@@ -99,6 +101,20 @@
       more.firstElementChild.textContent = links[to][0]; more.setAttribute('href', links[to][1]);
       wait();
     };
+    // On phones only the open row shows its line. Hold the list at its tallest so the page below never moves.
+    const list = rows[0].parentNode;
+    let wide = 0;
+    const hold = () => {
+      if (innerWidth === wide) return;
+      wide = innerWidth; list.style.minHeight = '';
+      const was = rows.map(r => r.className);
+      rows.forEach(r => r.classList.remove('on'));
+      const tall = Math.max(...rows.map(r => { r.classList.add('on'); const h = list.offsetHeight; r.classList.remove('on'); return h; }));
+      rows.forEach((r, i) => { r.className = was[i]; });
+      list.style.minHeight = tall + 'px';
+    };
+    addEventListener('resize', hold);
+    document.fonts.ready.then(() => { wide = 0; hold(); });
     rows.forEach((r, i) => r.addEventListener('click', () => { picked = true; show(i); }));
     side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; wait(); } });
     side.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; wait(); } });

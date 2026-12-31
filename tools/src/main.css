@@ -59,16 +59,16 @@
 .svList{list-style:none;margin:0 0 26px;padding:0}
 .svList li{position:relative;padding:14px 0 16px;border-bottom:1px solid #D9CDB8}
 .svList li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#0A7B8C;transform:scaleX(0);transform-origin:left}
-.svList li.timed::after{transform:none;transition:transform 5s linear}
+.svList li.timed::after{transform:none;transition:transform var(--t,3s) linear}
 .svList button{display:grid;width:100%;padding:0;border:0;background:none;color:inherit;text-align:inherit;cursor:pointer;font-weight:700;font-size:clamp(36px,4vw,54px);line-height:1.12;letter-spacing:-.035em}
-.svList button>*{grid-area:1/1;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s}
+.svList button>*{grid-area:1/1;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .18s}
 .svList em{font:italic 400 1.1em/1 "Instrument Serif",serif;letter-spacing:-.01em;color:#0A7B8C;opacity:0;transform:translateY(45%)}
 .svList .on span{opacity:0;transform:translateY(-45%)}
 .svList .on em{opacity:1;transform:none}
 .svList button:focus-visible{outline:3px solid #0A7B8C;outline-offset:4px;border-radius:8px}
 .svList p{margin:2px 0 0;font-size:17px;color:#55524B}
 .svStage{position:relative;height:440px}
-.sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .35s,transform .6s cubic-bezier(.16,1,.3,1);font-size:17px;line-height:1.35}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .2s,transform .32s cubic-bezier(.16,1,.3,1);font-size:17px;line-height:1.35}
 .sv.on{opacity:1;transform:none}
 .sv *{box-sizing:border-box}.sv p{margin:0}.sv small{font-size:14px;color:#55524B}
 .svLap{width:88%;border:9px solid #1E2322;border-radius:16px;overflow:hidden;box-shadow:0 14px 0 -5px #C9BCA5,0 34px 50px -20px #1e232266}
@@ -79,19 +79,19 @@
 .svCare .out{align-self:flex-end;background:#0A7B8C;color:#fff;border-radius:20px 20px 5px 20px;font-weight:600;display:grid}
 .svCare .out>*{grid-area:1/1}.svCare small{text-align:center}
 .dots{opacity:0;display:flex;gap:5px;align-items:center}.dots i{width:8px;height:8px;border-radius:9px;background:#fff}
-.svCare.on.go>*{animation:svIn .45s both cubic-bezier(.16,1,.3,1)}
-.svCare.on.go>:nth-child(2){animation-delay:.8s}.svCare.on.go>:nth-child(3){animation-delay:2.7s}.svCare.on.go>:nth-child(4){animation-delay:3.4s}
-.svCare.on.go .dots{animation:svDots 1.1s .8s}.svCare.on.go .tx{animation:svIn .2s 1.9s both}
+.svCare.on.go>*{animation:svIn .25s both cubic-bezier(.16,1,.3,1)}
+.svCare.on.go>:nth-child(2){animation-delay:.44s}.svCare.on.go>:nth-child(3){animation-delay:1.49s}.svCare.on.go>:nth-child(4){animation-delay:1.87s}
+.svCare.on.go .dots{animation:svDots .61s .44s}.svCare.on.go .tx{animation:svIn .11s 1.04s both}
 @keyframes svIn{from{opacity:0;transform:translateY(16px)}}
 @keyframes svDots{0%,90%{opacity:1}100%{opacity:0}}
 .svBrand img{display:block;width:auto;max-width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 30px 50px -30px #1e2322aa}
-.svBrand.on.go img{animation:brandIn 1.1s cubic-bezier(.16,1,.3,1) both}
+.svBrand.on.go img{animation:brandIn .61s cubic-bezier(.16,1,.3,1) both}
 @keyframes brandIn{from{opacity:0;transform:scale(1.05)}}
 .svPlan{align-items:stretch!important;background:#1E2322;color:#F4EEE3;border-radius:22px;padding:26px 28px;max-width:400px;height:fit-content;margin:auto}
 .svPlan>b{font-size:22px}.svPlan ul{list-style:none;margin:0;padding:0}
 .svPlan li{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:600}
 .svPlan li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:99px;display:grid;place-items:center;background:#22D3EE;color:#1E2322;font-weight:800}
-.svPlan.on.go li{animation:svIn .45s both}.svPlan.on.go li:nth-child(2){animation-delay:.5s}.svPlan.on.go li:nth-child(3){animation-delay:1s}.svPlan.on.go li:nth-child(4){animation-delay:1.5s}
+.svPlan.on.go li{animation:svIn .25s both}.svPlan.on.go li:nth-child(2){animation-delay:.28s}.svPlan.on.go li:nth-child(3){animation-delay:.55s}.svPlan.on.go li:nth-child(4){animation-delay:.83s}
 @media(max-width:760px){
 .svWrap{grid-template-columns:minmax(0,1fr);gap:18px;text-align:center}
 .svSide{grid-row:auto}
@@ -157,7 +157,7 @@
 .gpt{padding:15px 18px 17px;font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI",sans-serif;color:#0D0D0D!important;display:flex;flex-direction:column;gap:10px}
 .cTop{display:flex;align-items:center;gap:8px;font-size:17px}.cTop b{font-weight:600}.cLogo{width:22px;height:22px}
 .ask{align-self:flex-end;background:#F4F4F4;border-radius:20px;padding:8px 15px}.svSeo .gpt p{font-size:15.5px;line-height:1.4}
-.svSeo.on.go .goo{animation:svIn .5s both}.svSeo.on.go .gHit{animation:svIn .5s .45s both}.svSeo.on.go .gpt{animation:svIn .5s .9s both}.svSeo.on.go .ans{animation:svIn .5s 1.7s both}
+.svSeo.on.go .goo{animation:svIn .28s both}.svSeo.on.go .gHit{animation:svIn .28s .25s both}.svSeo.on.go .gpt{animation:svIn .28s .50s both}.svSeo.on.go .ans{animation:svIn .28s .94s both}
 @media(max-width:760px){
 .svSeo{gap:9px}.svSeo>div{border-radius:15px}
 .goo{padding:10px 12px}.gTop{gap:10px}.gLogo{width:70px}.gBar{height:32px;font-size:14px;padding:0 10px;gap:7px}
@@ -175,7 +175,7 @@
 .svHost .msg.me{bottom:10.5%;background:#0A7B8C;color:#fff;font-weight:600;border-radius:20px 20px 5px 20px;transform:none}
 .svHost .chips{position:absolute;left:0;bottom:0;display:flex;gap:16px;font-size:15px;font-weight:600;color:#3a3832}
 .svHost .chips span::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:6px}
-.svHost.on.go .msg{animation:hostIn .5s .5s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .6s 1.5s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .me{animation-delay:2.3s}.svHost.on.go .chips span{animation:svIn .4s 2.9s both}
+.svHost.on.go .msg{animation:hostIn .28s .28s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .33s .83s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .me{animation-delay:1.26s}.svHost.on.go .chips span{animation:svIn .22s 1.59s both}
 @keyframes hostIn{from{opacity:0;translate:0 14px}}
 @keyframes hostBan{from{height:0}}
 @media(max-width:760px){
@@ -212,8 +212,8 @@
 .flow li:first-child i{background:#E8DFCE;color:#1E2322}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:28px;top:100%;width:2px;height:20px;background:#0A7B8C}
 .flow span{font-size:17px;line-height:1.35;color:#55524B}.flow b{display:block;font-size:21px;letter-spacing:-.02em;color:#1E2322}
-.svCare.on.go .flow{animation:none}.svCare.on.go .flow li{animation:svIn .45s both cubic-bezier(.16,1,.3,1)}
-.svCare.on.go .flow li:nth-child(2){animation-delay:.8s}.svCare.on.go .flow li:nth-child(3){animation-delay:1.6s}.svCare.on.go .flow li:nth-child(4){animation-delay:2.4s}
+.svCare.on.go .flow{animation:none}.svCare.on.go .flow li{animation:svIn .25s both cubic-bezier(.16,1,.3,1)}
+.svCare.on.go .flow li:nth-child(2){animation-delay:.44s}.svCare.on.go .flow li:nth-child(3){animation-delay:.88s}.svCare.on.go .flow li:nth-child(4){animation-delay:1.32s}
 .svList button>*{text-wrap:balance}
 @media(max-width:760px){.flow{gap:12px;width:max-content;max-width:100%;margin:auto}.flow i{width:50px;height:50px}.flow li{gap:14px}.flow li:not(:last-child)::after{left:24px;height:12px}.flow b{font-size:17.5px}.flow span{font-size:14.5px;line-height:1.3}}
 @media(min-width:761px){.svList button{font-size:clamp(20px,2.6vw,37px)}}
@@ -221,10 +221,19 @@
 .bkCal{margin-top:14px;border-radius:14px;overflow:hidden}.bkCal iframe{display:block;width:100%;height:720px;border:0}
 .rvLane.rest{justify-content:center;-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box}.rvLane.rest .rv{flex:0 1 560px;width:auto}
 .svCare .also{align-self:center;background:none;box-shadow:none;padding:0;margin-top:22px;font-size:16px;font-weight:600;color:#086270;text-align:center}
-.svCare.on.go .also{animation:svIn .45s 3.2s both}
+.svCare.on.go .also{animation:svIn .25s 1.76s both}
 @media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
 @media(max-width:380px){.frMBar a{font-size:13.5px!important}.frMBar{gap:8px!important}}
 @media(max-width:350px){.frMBar a{font-size:12px!important}}
 
 /* Small tablets: keep the full menu on one line */
 @media(max-width:1020px){.frNav{gap:16px!important}}
+
+/* Services list: every row reads as a button */
+.svList li{cursor:pointer;-webkit-tap-highlight-color:transparent;padding-right:62px!important}
+.svList li::before{content:"";position:absolute;right:2px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:99px;border:1.5px solid #0A7B8C;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7B8C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") 55% 50%/20px no-repeat;transition:background-color .18s,transform .18s}
+.svList li.on::before{background-color:#0A7B8C;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+.svList li:active::before{transform:scale(.9)}
+@media(hover:hover){.svList li:not(.on):hover span{color:#0A7B8C}.svList li:not(.on):hover::before{background-color:#D9F0F2;transform:translateX(3px)}}
+@media(max-width:760px){.svList li{padding-right:46px!important;padding-left:46px!important}.svList li::before{width:34px;height:34px;margin-top:-17px;right:0;background-size:17px}}
+@media(prefers-reduced-motion:reduce){.svList li::before{transition:none}}
