@@ -24,6 +24,11 @@ PAGES = {
         'description': 'Website design, getting found on Google and ChatGPT, logos, calls and texts answered for you, hosting, and reviews. See what you get and what it costs.',
         'cta': ('Not sure what you <span class="hl">need?</span>', "Tell us about your business. We'll help you pick.", 'Talk to Us'),
     },
+    'about': {
+        'title': 'About Emily Hashagen, Founder | FutureRealm',
+        'description': 'Meet Emily Hashagen, founder of FutureRealm. Over 15 years in home services contact centers and marketing, now building websites that bring in business.',
+        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
+    },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
         'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 to 3 weeks.',
@@ -51,12 +56,13 @@ PAGES = {
 CRUMBS = {
     'work': [('Our Work', '/work')],
     'services': [('Services', '/services')],
+    'about': [('About', '/about')],
     'website-design': [('Services', '/services'), ('Website Design', '/website-design')],
     'local-seo': [('Services', '/services'), ('Get Found on Google', '/local-seo')],
     'web-design-springfield-mo': [('Services', '/services'), ('Springfield, MO', '/web-design-springfield-mo')],
 }
 
-NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
+NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
 
