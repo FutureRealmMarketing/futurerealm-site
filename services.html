@@ -100,7 +100,7 @@ summary::-webkit-details-marker{display:none}
 .checks li::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:7px}
 .shots{position:relative;padding:0 0 44px}
 .shots .desk{width:92%;aspect-ratio:16/11;object-fit:cover;object-position:left top;border-radius:18px;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
-.shots .phone{position:absolute;right:0;bottom:44px;width:27%;border:2px solid #1E2322;border-radius:18px;box-shadow:0 24px 44px -20px rgba(30,35,34,.7)}
+.shots .phone{position:absolute;right:0;bottom:44px;width:27%;filter:drop-shadow(0 16px 18px #1e232280)}
 .shots figcaption{position:absolute;left:0;bottom:0;font-size:14px;color:#55524b}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
@@ -252,7 +252,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .sv *{box-sizing:border-box}.sv p{margin:0}.sv small{font-size:14px;color:#55524B}
 .svLap{width:92%;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
 .svLap img{display:block;width:100%;height:auto}
-.svPh{position:absolute;right:1%;bottom:3%;width:23%;height:auto;border:2px solid #1E2322;border-radius:15px;box-shadow:0 20px 34px -14px #1e232299}
+.svPh{position:absolute;right:1%;bottom:3%;width:23%;height:auto;filter:drop-shadow(0 14px 16px #1e232266)}
 .svCare{align-items:stretch!important;max-width:420px;margin:auto}
 .svCare p{align-self:flex-start;background:#fff;border-radius:20px 20px 20px 5px;padding:12px 18px;box-shadow:0 14px 30px -20px #1e232280}
 .svCare .out{align-self:flex-end;background:#0A7B8C;color:#fff;border-radius:20px 20px 5px 20px;font-weight:600;display:grid}
@@ -332,24 +332,9 @@ footer>div>div:first-child{gap:28px 20px!important}
 .gpt{padding:9px 12px 11px;gap:5px}.cTop{font-size:15px}.cLogo{width:18px;height:18px}.ask{padding:5px 12px;margin-top:-22px!important}.svSeo .gpt p{font-size:14px;line-height:1.35}
 }
 /* Hosting: a text comes in, and the site changes */
-.svHost .site{position:absolute;top:6px;left:0;width:88%;height:76%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px #1e232233,0 30px 48px -26px #1e2322aa}
-.svHost .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;background:#ECE6DA}
-.svHost .bar i{width:9px;height:9px;border-radius:9px;background:#CBBDA4}
-.svHost .bar span{display:flex;align-items:center;gap:6px;margin:0 auto;padding:3px 16px 3px 12px;border-radius:99px;background:#fff;font-size:13px;color:#3a3832}
-.svHost .ban{height:36px;display:grid;place-items:center;background:#22D3EE;color:#1E2322;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden}
-.svHost img{display:block;width:100%;height:auto}
-.svHost .msg{position:absolute;right:0;bottom:23%;background:#E9E9EB;color:#111;border-radius:20px 20px 20px 5px;padding:10px 17px;font-size:16px;box-shadow:0 0 0 3px #FBF8F2,0 16px 28px -16px #1e2322aa;transform:translateX(-12%)}
-.svHost .msg.me{bottom:10.5%;background:#0A7B8C;color:#fff;font-weight:600;border-radius:20px 20px 5px 20px;transform:none}
-.svHost .chips{position:absolute;left:0;bottom:0;display:flex;gap:16px;font-size:15px;font-weight:600;color:#3a3832}
-.svHost .chips span::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:6px}
-.svHost.on.go .msg{animation:hostIn .28s .28s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .33s .83s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .me{animation-delay:1.26s}.svHost.on.go .chips span{animation:svIn .22s 1.59s both}
 @keyframes hostIn{from{opacity:0;translate:0 14px}}
-@keyframes hostBan{from{height:0}}
+@keyframes hostBan{from{max-height:0;padding-top:0;padding-bottom:0;opacity:0}to{max-height:40px}}
 @media(max-width:760px){
-.svHost .site{height:74%;border-radius:13px;width:92%}.svHost .bar{height:26px}.svHost .bar span{font-size:11.5px;padding:1px 12px 1px 9px}
-.svHost .ban{height:27px;font-size:12px}
-.svHost .msg{font-size:14px;padding:6px 13px;bottom:25.500%}.svHost .msg.me{bottom:11.500%}
-.svHost .chips{font-size:13.5px;gap:12px;left:0;right:0;justify-content:center}
 }
 
 /* Automation: phone menu, text reply, then what gets sent */
@@ -411,7 +396,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 @media(min-width:761px){.svStage{position:sticky;top:100px;align-self:start}}
 @media(max-width:760px){
 .svWrap{gap:8px}.svStage{height:222px}
-.svLap{width:86%}.svPh{width:21%;border-width:1.5px;border-radius:12px}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
+.svLap{width:86%}.svPh{width:21%}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
 .svList{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:calc(var(--line,64px) + 10px);margin-bottom:16px}
 .svList li,#svc-website{position:static;padding:0!important;border:0;display:flex}
 .svList li::before,.svList li::after{display:none}
@@ -475,6 +460,28 @@ footer>div>div:first-child{gap:28px 20px!important}
 .indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none}
 @media(max-width:860px){.ind{grid-template-columns:minmax(0,1fr);gap:22px}.indList{grid-row:auto;grid-column:auto}}
 @media(max-width:760px){.ind{padding-left:20px;padding-right:20px}.indList{flex-direction:column;gap:0}.indList li{box-sizing:border-box;width:100%;padding:9px 0;border-bottom:1px solid #D9CDB8}.indList li:not(:last-child)::after{display:none}}
+
+/* Hosting scene: a real site, and the owner texting us on an iPhone. Sizes inside the phone follow its width (cqw). */
+.svHost .site{position:absolute;top:9%;left:0;width:84%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
+.svHost .site img{display:block;width:100%;height:auto}
+.svHost .ban{padding:9px 0 9px 4.2%;background:#EDB449;color:#1F3547;font-size:14.5px;line-height:18px;font-weight:700;white-space:nowrap}
+.svHost .tx{position:absolute;right:0;bottom:0;height:97%;aspect-ratio:300/600;border-radius:14%/7%;padding:5px;background:#111416;box-shadow:inset 0 0 0 1px #6a7074,0 20px 34px -14px #1e2322b3;container-type:inline-size}
+.svHost .scrn{position:relative;height:100%;border-radius:12.5cqw;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-family:-apple-system,"Inter Tight",sans-serif}
+.svHost .stat{position:relative;display:flex;justify-content:space-between;align-items:center;height:14cqw;padding:2cqw 7cqw 0 9cqw;font-size:4.700cqw;background:#F6F6F7}
+.svHost .stat i{position:absolute;left:50%;top:3cqw;width:27cqw;height:7.500cqw;margin-left:-13.500cqw;border-radius:9cqw;background:#0a0c0d}.svHost .stat svg{width:17cqw}
+.svHost .who{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.500cqw;padding:1cqw 0 3cqw;background:#F6F6F7;border-bottom:1px solid #DDDDE0}
+.svHost .who b{font-size:max(10px,5.800cqw);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.svHost .av{width:15cqw;height:15cqw;border-radius:50%;background:#1E2322;display:grid;place-items:center}.svHost .av img{width:64%;height:auto}
+.svHost .bk,.svHost .fv{position:absolute;top:5.500cqw}.svHost .bk{left:5cqw;width:4cqw}.svHost .fv{right:5cqw;width:10cqw}
+.svHost .scrn small{font-size:max(9px,4.200cqw);color:#77777c;text-align:center;margin:3.500cqw 0 2.500cqw}
+.svHost .msg{align-self:flex-end;max-width:80%;margin:0 4cqw 3.500cqw;padding:3cqw 5cqw;border-radius:7.500cqw 7.500cqw 2cqw 7.500cqw;background:#0A7CFF;color:#fff;font-size:max(12px,7cqw);line-height:1.25;letter-spacing:-.01em;text-align:left}
+.svHost .msg.us{align-self:flex-start;background:#E9E9EB;color:#111;border-radius:7.500cqw 7.500cqw 7.500cqw 2cqw}
+.svHost .inp{display:flex;align-items:center;gap:2.500cqw;margin:auto 4cqw 5cqw;font-size:max(10px,5.500cqw);color:#9a9aa0}.svHost .inp i{font-style:normal;width:10cqw;height:10cqw;display:grid;place-items:center;border-radius:50%;background:#E9E9EB;color:#55555a}.svHost .inp span{flex:1;padding:1.300cqw 4cqw;border:1px solid #D2D2D7;border-radius:9cqw}
+.svHost .chips{position:absolute;left:0;bottom:3%;display:flex;gap:16px;font-size:15px;font-weight:600;color:#3a3832}
+.svHost .chips span::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:6px}
+.svHost.on.go .msg{animation:hostIn .28s .28s both cubic-bezier(.16,1,.3,1)}.svHost.on.go .ban{animation:hostBan .33s .83s both cubic-bezier(.3,.8,.2,1)}.svHost.on.go .us{animation-delay:1.26s}.svHost.on.go .ty{animation-delay:2s}.svHost.on.go .chips span{animation:svIn .22s 1.59s both}
+@media(max-width:860px){.svHost .site{top:6%;border-radius:13px;width:80%}.svHost .ban{padding:5px 0 5px 4%;font-size:11.5px;line-height:15px}.svHost .tx{height:100%;padding:3.500px}.svHost .chips{font-size:12.5px;gap:9px;bottom:4%}.svHost .chips span::before{margin-right:3px}}
+@media(max-width:760px){.svHost .ty,.svStage .chips{display:none}.svStage .svHost .site{top:8%}}
 .svHero h1{max-width:15ch}.svHero .txt{max-width:none}
 .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:16px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
@@ -537,7 +544,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="fit"><b>Good for:</b> no website yet, or one that looks out of date.</p>
 <div class="cost"><strong><small>Starting at</small> $2,495</strong><span>One-time cost. Hosting is separate. Most sites launch in 2 to 3 weeks. Online booking, payments, and stores cost extra.</span></div>
 <div class="act"><a class="btn" href="/#contact">See Your New Homepage for Free</a><a class="tl" href="/website-design">More about website design →</a></div></div>
-<div class="pic" aria-hidden="true"><div class="sv svWeb"><div class="svLap"><img loading="lazy" src="assets/seasonal-collective-packages.webp" alt="" width="1200" height="750"></div><img loading="lazy" class="svPh" src="assets/seasonal-phone.webp" alt="" width="480" height="897"></div></div>
+<div class="pic" aria-hidden="true"><div class="sv svWeb"><div class="svLap"><img loading="lazy" src="assets/seasonal-collective-packages.webp" alt="" width="1200" height="750"></div><img loading="lazy" class="svPh" src="assets/work/seasonal-iphone.webp" alt="" width="648" height="1326"></div></div>
 </div></section>
 
 <section class="one" id="google"><div class="wrap row">
@@ -579,8 +586,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="fit"><b>Good for:</b> owners who don't want to deal with the tech.</p>
 <div class="cost"><strong>$149<small>/mo</small></strong><span>This is our Care plan. It's optional.</span></div>
 <div class="act"><a class="btn" href="/#contact">Add Care</a></div></div>
-<div class="pic" aria-hidden="true"><div class="sv svHost"><div class="site"><div class="bar"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" width="13" height="13"><rect x="4" y="10" width="16" height="11" rx="2.500" fill="#0A7B8C"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#0A7B8C" stroke-width="2.500"/></svg>yourbusiness.com</span></div><div class="ban">Closed New Year's Day. Emergency calls: open 24/7</div><img loading="lazy" src="assets/ideas/hvac.webp" alt="" width="1440" height="900"></div>
-<p class="msg">Can you add our holiday hours?</p><p class="msg me">Done! They're live now.</p>
+<div class="pic" aria-hidden="true"><div class="sv svHost"><div class="site"><div class="ban">New Year's Day: emergency calls only</div><img loading="lazy" src="assets/ideas/hvac.webp" alt="" width="1440" height="900"></div>
+<div class="tx"><div class="scrn"><div class="stat"><b>9:41</b><i></i><svg viewBox="0 0 112 25" fill="currentColor"><rect y="15" width="6" height="8" rx="1.500"/><rect x="9" y="11" width="6" height="12" rx="1.500"/><rect x="18" y="6" width="6" height="17" rx="1.500"/><rect x="27" y="1" width="6" height="22" rx="1.500"/><path d="M41 9a18 18 0 0 1 25 0M46 14.500a11 11 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="3.400"/><circle cx="53.500" cy="20" r="3"/><rect x="74" y="3" width="32" height="18" rx="5.500" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><rect x="77" y="6" width="26" height="12" rx="3"/></svg></div>
+<div class="who"><svg class="bk" viewBox="0 0 10 17" fill="none" stroke="#0A7CFF" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1 1 8.500 8 16"/></svg><span class="av"><img loading="lazy" src="assets/logo.png" alt=""></span><b>FutureRealm Team</b><svg class="fv" viewBox="0 0 24 16" fill="none" stroke="#0A7CFF" stroke-width="1.800" stroke-linejoin="round"><rect x="1" y="1" width="15" height="14" rx="3.500"/><path d="m16 6.500 6-3.500v10l-6-3.500"/></svg></div>
+<small>Today 9:41 AM</small><p class="msg">Can you add our holiday hours?</p><p class="msg us">Done! They're live now.</p><p class="msg ty">That was fast. Thank you!</p>
+<div class="inp"><i>+</i><span>iMessage</span></div></div></div>
 <div class="chips"><span>Online</span><span>Secure</span><span>Backed up</span></div></div></div>
 </div></section>
 

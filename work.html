@@ -100,7 +100,7 @@ summary::-webkit-details-marker{display:none}
 .checks li::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:7px}
 .shots{position:relative;padding:0 0 44px}
 .shots .desk{width:92%;aspect-ratio:16/11;object-fit:cover;object-position:left top;border-radius:18px;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
-.shots .phone{position:absolute;right:0;bottom:44px;width:27%;border:2px solid #1E2322;border-radius:18px;box-shadow:0 24px 44px -20px rgba(30,35,34,.7)}
+.shots .phone{position:absolute;right:0;bottom:44px;width:27%;filter:drop-shadow(0 16px 18px #1e232280)}
 .shots figcaption{position:absolute;left:0;bottom:0;font-size:14px;color:#55524b}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
@@ -187,8 +187,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .kind{font-size:16px;font-weight:600;color:#0A7B8C}.dark .kind{color:#22D3EE}
 .scr{display:block;position:relative;padding:0 7% 40px 0}
 .scr .desk{width:100%;border-radius:20px;box-shadow:0 1px 3px #1e232233,0 40px 60px -36px #1e2322aa}
-.scr .ph{position:absolute;right:0;bottom:0;width:19%;border:2px solid #1E2322;border-radius:24px;box-shadow:0 26px 44px -18px #1e2322cc}
-.dark .scr .ph{border-color:#4B5351}
+.scr .ph{position:absolute;right:0;bottom:0;width:19%;filter:drop-shadow(0 18px 20px #1e232280)}
 .pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:center}
 .pair img,.gal img{width:100%;border-radius:16px;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
 .gal img{aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -202,7 +201,7 @@ figcaption{margin-top:12px;font-size:16px;color:#55524b}.dark figcaption{color:#
 @media(max-width:760px){
 .wHero>.wrap{align-items:stretch}.facts>div{grid-template-columns:108px 1fr;gap:14px;padding:13px 0}.facts b{font-size:40px;letter-spacing:-1.6px}.facts span{font-size:16px}
 .caseTop>div{flex-basis:100%}.caseTop .btn{width:100%}
-.scr{padding:0 0 26px}.scr .desk{border-radius:13px;aspect-ratio:4/3;object-fit:cover;object-position:left top}.scr .ph{width:29%;right:8px;border-width:1.5px;border-radius:15px}
+.scr{padding:0 0 26px}.scr .desk{border-radius:13px;aspect-ratio:4/3;object-fit:cover;object-position:left top}.scr .ph{width:29%;right:8px}
 .pair{grid-template-columns:minmax(0,1fr)}
 .case .grid{gap:18px!important}
 .gal{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 26px;scroll-padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal figure{flex:0 0 84%;scroll-snap-align:start}
@@ -246,14 +245,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="light case" id="seasonal-collective"><div class="wrap">
 <div class="caseTop"><div><p class="kind">Website, Google Ads, and social media</p><h2>The Seasonal Collective</h2><p class="lead">Customers pick a porch display, book, and pay online.</p></div><a class="btn" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener">Visit the live site</a></div>
-<a class="scr" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener"><img class="desk" src="assets/work/seasonal-packages-photos.webp" width="1400" height="875" alt="The Seasonal Collective packages page, with four porch displays side by side"><img class="ph" src="assets/work/seasonal-phone.webp" width="600" height="1298" alt="The Seasonal Collective homepage on a phone"></a>
+<a class="scr" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener"><img class="desk" src="assets/work/seasonal-packages-photos.webp" width="1400" height="875" alt="The Seasonal Collective packages page, with four porch displays side by side"><img class="ph" src="assets/work/seasonal-iphone.webp" width="648" height="1326" alt="The Seasonal Collective homepage on a phone"></a>
 <div class="pair"><figure><a href="https://www.seasonalcollectivemo.com/book" target="_blank" rel="noopener"><img loading="lazy" src="assets/work/seasonal-booking.webp" width="1400" height="875" alt="Booking page where customers choose a package and see what is due today"></a><figcaption><a href="https://www.seasonalcollectivemo.com/book" target="_blank" rel="noopener">See the booking page →</a></figcaption></figure>
 <div class="wStat"><b>55+</b><span>bookings in the first season</span><blockquote><p>"She thought about how people actually shop, not just how the site looks."</p><footer class="by">Paige King, Partner</footer></blockquote></div></div>
 </div></section>
 
 <section class="dark grain case" id="nonprofit"><div class="wrap">
 <div class="caseTop"><div><p class="kind">Website and search</p><h2>National certification nonprofit</h2><p class="lead">150+ pages that are easy to find your way through.</p></div><a class="btn" href="https://ccocert.org/en/" target="_blank" rel="noopener">Visit the live site</a></div>
-<a class="scr" href="https://ccocert.org/en/" target="_blank" rel="noopener"><img class="desk" loading="lazy" src="assets/work/nonprofit-home.webp" width="1400" height="875" alt="National certification nonprofit homepage"><img class="ph" loading="lazy" src="assets/work/nonprofit-phone.webp" width="600" height="1298" alt="National certification nonprofit homepage on a phone"></a>
+<a class="scr" href="https://ccocert.org/en/" target="_blank" rel="noopener"><img class="desk" loading="lazy" src="assets/work/nonprofit-home.webp" width="1400" height="875" alt="National certification nonprofit homepage"><img class="ph" loading="lazy" src="assets/work/nonprofit-iphone.webp" width="648" height="1326" alt="National certification nonprofit homepage on a phone"></a>
 <div class="pair"><figure><a href="https://ccocert.org/en/certifications/" target="_blank" rel="noopener"><img loading="lazy" src="assets/work/nonprofit-certifications.webp" width="1400" height="875" alt="Certifications page that asks visitors to pick their role"></a><figcaption><a href="https://ccocert.org/en/certifications/" target="_blank" rel="noopener">See the certifications page →</a></figcaption></figure>
 <div class="wStat"><b>80K+</b><span>more visitors from search in under a year</span></div></div>
 </div></section>
