@@ -26,7 +26,7 @@ PAGES = {
     },
     'about': {
         'title': 'About Emily Hashagen, Founder | FutureRealm',
-        'description': 'Meet Emily Hashagen, founder of FutureRealm. Over 15 years in home services contact centers and marketing, now building websites that bring in business.',
+        'description': 'Meet Emily Hashagen, founder of FutureRealm. A marketing and customer experience leader with over 15 years of experience helping businesses grow.',
         'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
     },
     'website-design': {
