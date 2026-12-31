@@ -1,4 +1,4 @@
-.cHero h1{max-width:12ch}
+.cHero h1{max-width:13ch;font-size:clamp(40px,4.9vw,68px)}.cHero .ac{white-space:normal}
 /* The customer's iPhone, same as the homepage's hosting picture. Sizes inside follow its width (cqw). */
 .talk{position:relative;display:flex;flex-direction:column;align-items:flex-end;padding-right:4%}
 .talk .tx{width:312px;aspect-ratio:300/590;border-radius:14%/7%;padding:6px;background:#111416;box-shadow:inset 0 0 0 1px #6a7074,0 26px 44px -18px #1e2322b3;container-type:inline-size}
