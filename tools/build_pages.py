@@ -74,7 +74,7 @@ CRUMBS = {
 }
 
 # The phone menu's list under Services: a section of /services, or the service's own page
-SERVICES = [('#website', 'Website Design'), ('#google', 'Get Found on Google &amp; ChatGPT'), ('#branding', 'Logo &amp; Branding'), ('/customer-service-automation', 'Calls, Texts &amp; Emails Answered for You'), ('#hosting', 'We Keep Your Site Running'), ('#growth', 'Reviews, Social Media &amp; Email Growth Plan')]
+SERVICES = [('#website', 'Website Design'), ('/customer-service-automation', 'Calls, Texts &amp; Emails Answered for You'), ('#google', 'Get Found on Google &amp; ChatGPT'), ('#branding', 'Logo &amp; Branding'), ('#hosting', 'We Keep Your Site Running'), ('#growth', 'Reviews, Social Media &amp; Email Growth Plan')]
 NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
