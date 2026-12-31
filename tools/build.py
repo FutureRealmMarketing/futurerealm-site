@@ -21,7 +21,7 @@ BLOBS = {
     'c02d4d265d463bf4f9519f17e17b1c4f': 'assets/grain.webp',
     'cdb5687d8c6b5e12c156150498b4bb74': 'assets/emily-headshot.webp',
     '5c50b7f6a0bf07e13e593dce660fa71a': 'assets/highview.webp',
-    '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective.webp',
+    '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective-packages.webp',
     '33a6516efdd94c149467e6be4757d61a': 'assets/cco.webp',
     '00184395f8a402d45ebce4f64bcd39b0': 'assets/ideas/tree.webp',
     '7b6079755cb7744a3aadf1d6e577a6f6': 'assets/emily-portrait.webp',
