@@ -182,16 +182,25 @@ footer>div>div:first-child{gap:28px 20px!important}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
 .cHero h1{max-width:12ch}
-.talk{position:relative;max-width:460px;margin-inline:auto;padding-bottom:78px}
-.cell{background:#fff;border:9px solid #1E2322;border-radius:46px;padding:22px 18px 74px;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.35;box-shadow:0 30px 44px -30px #1e2322a6}
-.who{display:flex;flex-direction:column;align-items:center;padding-bottom:12px;border-bottom:1px solid #E2D7C3}.who span{font-size:14px;color:#55524b}
-.call{display:flex;gap:12px;align-items:flex-start;background:#F4EEE3;border-radius:14px;padding:13px 15px;font-size:16px}.call svg{flex:none;color:#0A7B8C;margin-top:1px}.call b{display:block}
-.cell p{max-width:84%;padding:11px 16px}
-.in{align-self:flex-start;background:#ECEAE5;border-radius:19px 19px 19px 5px}
-.out{align-self:flex-end;background:#0A7B8C;color:#fff;border-radius:19px 19px 5px 19px}
-.slot{position:absolute;left:-28px;right:28px;bottom:40px;display:flex;gap:16px;align-items:center;background:#1E2322;color:#F4EEE3;border-radius:14px;padding:15px 20px;line-height:1.3;font-size:15px;box-shadow:0 22px 34px -20px #1e2322b3}
+/* The customer's iPhone, same as the homepage's hosting picture. Sizes inside follow its width (cqw). */
+.talk{position:relative;display:flex;flex-direction:column;align-items:flex-end;padding-right:4%}
+.talk .tx{width:312px;aspect-ratio:300/590;border-radius:14%/7%;padding:6px;background:#111416;box-shadow:inset 0 0 0 1px #6a7074,0 26px 44px -18px #1e2322b3;container-type:inline-size}
+.talk .scrn{position:relative;height:100%;border-radius:12.5cqw;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-family:-apple-system,"Inter Tight",sans-serif}
+.talk .stat{position:relative;display:flex;justify-content:space-between;align-items:center;height:14cqw;padding:2cqw 7cqw 0 9cqw;font-size:4.700cqw;background:#F6F6F7}
+.talk .stat i{position:absolute;left:50%;top:3cqw;width:27cqw;height:7.500cqw;margin-left:-13.500cqw;border-radius:9cqw;background:#0a0c0d}.talk .stat svg{width:17cqw}
+.talk .who{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.500cqw;padding:1cqw 0 3cqw;background:#F6F6F7;border-bottom:1px solid #DDDDE0}
+.talk .who b{font-size:max(10px,5.800cqw);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.talk .av{width:15cqw;height:15cqw;border-radius:50%;background:#1E2322;display:grid;place-items:center}.talk .av img{width:64%;height:auto}
+.talk .bk,.talk .fv{position:absolute;top:5.500cqw}.talk .bk{left:5cqw;width:4cqw}.talk .fv{right:5cqw;width:10cqw}
+.talk .scrn small{font-size:max(9px,4.200cqw);color:#77777c;text-align:center;margin:3.500cqw 0 2.500cqw}
+.talk .msg{align-self:flex-end;max-width:80%;margin:0 4cqw 3.500cqw;padding:3cqw 5cqw;border-radius:7.500cqw 7.500cqw 2cqw 7.500cqw;background:#0A7CFF;color:#fff;font-size:max(12px,7cqw);line-height:1.25;letter-spacing:-.01em;text-align:left}
+.talk .msg.us{align-self:flex-start;background:#E9E9EB;color:#111;border-radius:7.500cqw 7.500cqw 7.500cqw 2cqw}
+.talk .inp{display:flex;align-items:center;gap:2.500cqw;margin:auto 4cqw 5cqw;font-size:max(10px,5.500cqw);color:#9a9aa0}.talk .inp i{font-style:normal;width:10cqw;height:10cqw;display:grid;place-items:center;border-radius:50%;background:#E9E9EB;color:#55555a}.talk .inp span{flex:1;padding:1.300cqw 4cqw;border:1px solid #D2D2D7;border-radius:9cqw}
+.talk .av{background:#2F5D46;color:#F6E9CC;font-size:8cqw;font-weight:800}.talk .msg{font-size:max(14px,5.6cqw)}
+.call,.slot{position:absolute;z-index:1;left:0;width:min(290px,calc(96% - 296px));display:flex;gap:13px;align-items:center;border-radius:12px;padding:15px 17px;line-height:1.3;font-size:15px;box-shadow:0 22px 34px -20px #1e2322b3}
+.call{top:14%;background:#fff}.call svg{flex:none;color:#0A7B8C}.call b{display:block;font-size:16px}
+.slot{bottom:14%;background:#1E2322;color:#F4EEE3}
 .slot b{display:block;font-size:18px}.slot span:first-child{padding-right:16px;border-right:1px solid #4B5351;color:#22D3EE}
-.talk figcaption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:14px;color:#55524b}
 .ledger{border-top:2px solid #1E2322}
 .led{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr);gap:12px 40px;align-items:center;padding:20px 0;border-bottom:1px solid #D3C5AD}
 .led p{color:#55524b}
@@ -202,8 +211,11 @@ section>.lead1{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);
 .lead1 dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid #4B5351;padding-top:22px}
 .lead1 dt{font-size:clamp(38px,4vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1}.lead1 dd{margin:8px 0 0;color:#b9b4a7;font-size:16px;line-height:1.35}
 @media(max-width:960px){section>.lead1{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px 36px}.lead1 dl{gap:16px}}
+@media(max-width:1180px){
+.talk{align-items:center;padding:0;gap:0}.talk .tx{width:min(300px,84%)}
+.call,.slot{position:relative;inset:auto;width:min(330px,100%)}.call{margin-bottom:-8px}.slot{margin-top:-62px}
+}
 @media(max-width:760px){
-.talk{width:100%;padding-bottom:72px}.cell{font-size:16px;border-width:7px;border-radius:38px;padding:18px 14px 66px}.slot{left:12px;right:12px}
 .led{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}.led q{margin-top:6px}
 section>.lead1{grid-template-columns:minmax(0,1fr);gap:22px}.lead1 img{aspect-ratio:1}.lead1 .say{gap:18px}
 .lead1 dl{gap:12px}.lead1 dd{font-size:14.5px}
@@ -241,16 +253,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="btns"><a class="btn" href="/#book">Book a Free 20-Minute Call</a><a class="btn line" href="/?help=calls#contact">Ask for a Price</a></div>
 <ul class="checks"><li>Works with or without a new website</li><li>Pick only the features you need</li></ul>
 </div>
-<figure class="talk">
-<div class="cell" role="img" aria-label="Sample: a customer calls Smith's HVAC, presses 1 to book, gets a text offering Tuesday at 10, says yes, and is booked.">
-<div class="who"><b>Smith's HVAC</b><span>Today 2:14 PM</span></div>
-<div class="call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></div>
-<p class="in">Thanks for calling Smith's HVAC! Does Tuesday at 10 work for your visit?</p>
-<p class="out">Yes, that's great</p>
-<p class="in">You're booked for Tuesday at 10. We'll text you a reminder on Monday.</p>
-</div>
-<div class="slot" aria-hidden="true"><span>Tue<b>10:00</b></span><span><b>AC repair</b>Booked while you were on a job</span></div>
-<figcaption>Sample conversation</figcaption>
+<figure class="talk" role="img" aria-label="Sample: a customer calls Smith's HVAC and our system answers. The customer gets a text offering Tuesday at 10, says yes, and is booked.">
+<div class="call" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></div>
+<div class="tx" aria-hidden="true"><div class="scrn"><div class="stat"><b>2:15</b><i></i><svg viewBox="0 0 112 25" fill="currentColor"><rect y="15" width="6" height="8" rx="1.500"/><rect x="9" y="11" width="6" height="12" rx="1.500"/><rect x="18" y="6" width="6" height="17" rx="1.500"/><rect x="27" y="1" width="6" height="22" rx="1.500"/><path d="M41 9a18 18 0 0 1 25 0M46 14.500a11 11 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="3.400"/><circle cx="53.500" cy="20" r="3"/><rect x="74" y="3" width="32" height="18" rx="5.500" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><rect x="77" y="6" width="26" height="12" rx="3"/></svg></div>
+<div class="who"><svg class="bk" viewBox="0 0 10 17" fill="none" stroke="#0A7CFF" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1 1 8.500 8 16"/></svg><span class="av">S</span><b>Smith's HVAC</b><svg class="fv" viewBox="0 0 24 16" fill="none" stroke="#0A7CFF" stroke-width="1.800" stroke-linejoin="round"><rect x="1" y="1" width="15" height="14" rx="3.500"/><path d="m16 6.500 6-3.500v10l-6-3.500"/></svg></div>
+<small>Today 2:14 PM</small><p class="msg us">Thanks for calling Smith's HVAC! Does Tuesday at 10 work for your AC repair?</p><p class="msg">Yes, that's great!</p><p class="msg us">You're booked. We'll text you a reminder on Monday.</p><p class="msg">Perfect, thank you!</p>
+<div class="inp"><i>+</i><span>iMessage</span></div></div></div>
+<div class="slot" aria-hidden="true"><span>Tue<b>10:00</b></span><span><b>AC repair</b>Booked for you</span></div>
 </figure>
 </div></section>
 
