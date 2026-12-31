@@ -32,7 +32,7 @@ PAGES = {
     },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
-        'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 to 3 weeks.',
+        'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 weeks or less.',
         'service': 'Website design',
         'area': AREA_US,
         'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
