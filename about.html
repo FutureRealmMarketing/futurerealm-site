@@ -80,7 +80,7 @@ section>.wrap{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 .nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);font-size:15px;font-weight:500}
 .nav a{text-decoration:none;white-space:nowrap}
 .menu{display:none}
-.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid #D3C5AD;background:#FBF8F2}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:4px;border:1px solid #D3C5AD;background:#FBF8F2}
 summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;top:100%;left:0;right:0;background:#F4EEE3;border-bottom:1px solid #E2D7C3;box-shadow:0 28px 40px -28px rgba(30,35,34,.45);padding:8px 20px 24px;display:flex;flex-direction:column}
 .menu div a{text-decoration:none;font-size:20px;font-weight:600;padding:13px 0;border-bottom:1px solid #E2D7C3}
@@ -90,7 +90,7 @@ summary::-webkit-details-marker{display:none}
 .menu>div{padding-bottom:150px!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 .menu div .btn{margin-top:20px;border:0;font-size:17px;padding:16px;justify-content:center}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:4px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
 .nav .btn{font-size:15px;padding:11px 20px}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -117,7 +117,7 @@ summary::-webkit-details-marker{display:none}
 
 .work{display:flex;flex-direction:column;gap:12px}
 .work img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;border-radius:16px;box-shadow:0 1px 3px #0005,0 24px 40px -24px #000}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:#1E2322;background:#22D3EE;padding:3px 10px;border-radius:999px;vertical-align:3px;letter-spacing:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#1E2322;background:#22D3EE;padding:3px 10px;border-radius:4px;vertical-align:3px;letter-spacing:0}
 
 .quote{display:flex;flex-direction:column;gap:16px;max-width:980px}
 .quote blockquote{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.38;letter-spacing:-.4px}
@@ -183,15 +183,17 @@ footer>div>div:first-child{gap:28px 20px!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary::after{transition:none}}
 .aHero .wrap{align-items:center}.aHero .me{flex:0 1 440px;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:24px}
 .aHero h1{font-size:clamp(38px,4.6vw,62px)}.aHero .aw{color:#0A7B8C}.aHero .meetK{color:#086270;font-weight:600;font-size:18px}
-.creds{display:flex;flex-wrap:wrap;gap:10px}.creds span{border:1px solid #1E2322;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600}
+.creds{display:flex;flex-wrap:wrap;gap:10px}.creds span{border:1px solid #1E2322;padding:8px 16px;border-radius:4px;font-size:14px;font-weight:600}
 .facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}.facts3 div{display:flex;flex-direction:column;gap:8px;border-top:2px solid #1E2322;padding-top:18px}
 .facts3 b{font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:-.04em}.facts3 i{font-style:normal;color:#0A7B8C}.facts3 span{color:#55524b}
 @media(max-width:960px){.aHero .me{width:100%;max-width:440px}}
 @media(max-width:760px){.aHero .me{aspect-ratio:1;max-width:none}.facts3{grid-template-columns:1fr}.facts3 div{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:14px;padding-top:14px}}
+.proud .wrap{display:flex;flex-direction:column;gap:clamp(30px,4vw,48px)}.built{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 56px;align-items:end}.built h2{margin:0;text-wrap:balance}.built p{margin:0}
+@media(max-width:860px){.built{grid-template-columns:minmax(0,1fr)}}
 /* Bottom bar on phones, same as the homepage. Also copied into privacy, thank-you and 404. */
 .stickBar{display:none}
 @media(max-width:760px){.stickBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);border-top:1px solid #ffffff1f}
-.stickBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:99px;border:1px solid #4B5351;color:#F4EEE3;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
+.stickBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:4px;border:1px solid #4B5351;color:#F4EEE3;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
 .stickBar a:last-child{flex:2.2;background:#0A7B8C;border:0;color:#fff}footer{padding-bottom:84px}}
 @media(max-width:380px){.stickBar a{font-size:13.5px}}
 @media(max-width:350px){.stickBar a{font-size:12px;gap:5px}}
@@ -226,7 +228,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="creds"><span>MBA, University of South Florida</span><span>Marketing &amp; Brand Strategy</span><span>Digital &amp; AI Solutions</span><span>Customer Experience &amp; Operations</span></div>
 </div></div></section>
 
-<section class="light"><div class="wrap"><div class="facts3">
+<section class="light proud"><div class="wrap"><div class="built"><h2>Emily built customer service operations from the ground up.</h2><p class="lead">For home services companies, that meant starting contact centers from nothing and running them day to day. It's why FutureRealm thinks past the website, to what happens when a customer calls, texts or emails.</p></div><div class="facts3">
 <div><b>15<i>+</i></b><span>Years in marketing and customer experience</span></div>
 <div><b>100<i>+</i></b><span>People led throughout Emily's career</span></div>
 <div><b>95<i>%</i></b><span>Customer satisfaction on a team Emily led</span></div>

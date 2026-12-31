@@ -26,9 +26,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 .lift:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(14,14,17,.45)}
 .tl{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px;transition:gap .25s}
 .tl:hover{gap:14px;opacity:1}
-@keyframes frUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-@supports (animation-timeline: view()){.reveal{animation:frUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
-@media (prefers-reduced-motion: reduce){.frMarq{animation:none}.reveal{animation:none!important}.lift,.tl{transition:none}}
+@media (prefers-reduced-motion: reduce){.frMarq{animation:none}.lift,.tl{transition:none}}
 .frMBar{display:none}
 .frForm{scroll-margin-top:100px}
 @media (max-width: 760px){
@@ -110,9 +108,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 #process .frStepRow{display:grid!important;grid-template-columns:40px 1fr;gap:2px 14px!important;padding-top:16px!important}
 #process .frStepRow>div{width:40px!important;height:40px!important;font-size:15px!important;grid-row:1 / 3}
 #process .frStepRow h3,#difference h3{font-size:21px!important}
-#process .frStepRow p,#difference .reveal p{font-size:16px!important}
+#process .frStepRow p{font-size:16px!important}
 #process>div>div:last-child{gap:16px!important}
-#difference .reveal{gap:6px!important;padding-top:16px!important}
 .frPortrait{flex:none!important;max-width:none!important;aspect-ratio:1 / 1!important;max-height:300px}
 .frStats{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 .frStats>div{padding:12px!important}
@@ -145,9 +142,9 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <a href="#packages" style="text-decoration: none">Pricing</a>
 <a href="/about" style="text-decoration: none">About</a>
 <a href="#grader" style="text-decoration: none">Grade Your Website</a>
-<a href="#contact" style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px">See Your New Homepage for Free<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a href="#contact" style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 4px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px">See Your New Homepage for Free</a>
 </nav>
-<button type="button" class="frBurger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<button type="button" class="frBurger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </div>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div class="frMenu" style="border-top: 1px solid #E2D7C3; background: #F4EEE3; padding: 8px 32px 28px; display: flex; flex-direction: column">
@@ -155,7 +152,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="flex: none; border-bottom: 1px solid #E2D7C3">
 <div style="display: flex; align-items: center; gap: 12px">
 <a href="/services" onClick="{{closeMenu}}" style="flex: 1; text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0">Services</a>
-<button type="button" onClick="{{toggleSvc}}" aria-label="{{svcLabel}}" aria-expanded="{{svcExpanded}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{svcTurn}}; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" onClick="{{toggleSvc}}" aria-label="{{svcLabel}}" aria-expanded="{{svcExpanded}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; border: 1px solid #D3C5AD; background: #FBF8F2; color: #1E2322; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{svcTurn}}; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
 <sc-if value="{{svcOpen}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; padding: 0 0 12px 16px">
@@ -169,7 +166,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </sc-if>
 </div>
 <a href="#packages" onClick="{{closeMenu}}" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3">Pricing</a><a href="/about" onClick="{{closeMenu}}" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3">About</a><a href="#grader" onClick="{{closeMenu}}" style="text-decoration: none; font-size: 22px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid #E2D7C3">Grade Your Website</a>
-<a href="#contact" onClick="{{closeMenu}}" style="margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px">See Your New Homepage for Free</a>
+<a href="#contact" onClick="{{closeMenu}}" style="margin-top: 20px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 4px">See Your New Homepage for Free</a>
 </div>
 </sc-if>
 </header>
@@ -182,11 +179,11 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </div>
 <p style="margin: 0; font-size: 21px; line-height: 1.45; color: #3a3832; max-width: 560px">See your new website before you pay for it. Most sites launch in 2 to 3 weeks.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="frMain" href="#contact" style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">See Your New Homepage for Free<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a class="frMain" href="#contact" style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 4px; display: inline-flex; align-items: center; gap: 10px">See Your New Homepage for Free</a>
 <div class="frPair" style="display: flex; gap: 12px">
-<a href="/work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 999px; white-space: nowrap; text-align: center">View Our Work</a>
+<a href="/work" style="text-decoration: none; border: 1px solid #1E2322; font-weight: 600; font-size: 17px; padding: 17px 24px; border-radius: 4px; white-space: nowrap; text-align: center">View Our Work</a>
 
-</div><a class="tl frBookLink" href="#book">Or book a free 30-minute call <span aria-hidden="true">→</span></a>
+</div><a class="tl frBookLink" href="#book">Or book a free 20-minute call <span aria-hidden="true">→</span></a>
 </div>
 
 </div>
@@ -214,7 +211,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Your Website, and <span class="frMark">Everything It Needs</span></h2>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Your Website, and <span class="frMark">Everything It Needs</span></h2>
 </div>
 </div>
 <div class="svWrap">
@@ -246,8 +243,8 @@ details[open] .faqPlus{transform:rotate(45deg)}
 </section>
 
 <section id="industries">
-<div class="ind"><h2 class="reveal">Who we build for.</h2>
-<ul class="indList reveal"><li>Home services</li><li>Restaurants and cafes</li><li>Spas, salons, and wellness</li><li>Shops and seasonal</li><li>Professional services</li><li>Nonprofits and associations</li></ul>
+<div class="ind"><h2>Who we build for.</h2>
+<ul class="indList"><li>Home services</li><li>Restaurants and cafes</li><li>Spas, salons, and wellness</li><li>Shops and seasonal</li><li>Professional services</li><li>Nonprofits and associations</li></ul>
 <div class="indEnd"><a href="/work">See Our Work <span aria-hidden="true">→</span></a><p>Don't see yours? We can still help.</p></div></div>
 </section>
 
@@ -259,13 +256,13 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <section id="grader" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(44px, 5vw, 64px) 32px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: {{accent}}">scores.</span></h2>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -2px">Not ready to talk? See how your site <span class="serif" style="color: {{accent}}">scores.</span></h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #55524B; max-width: 560px">We'll check how fast your current site loads, how it works on phones, and if Google can find you. You get a free report by email within 1 business day.</p>
 </div>
 <form onSubmit="{{sendGrader}}" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #ffffff; border: 1px solid #E2D7C3; border-radius: 22px; padding: 28px; box-sizing: border-box">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Your website<input type="text" name="site" required placeholder="yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #55524B">Email<input type="email" name="email" required placeholder="you@yourbusiness.com" style="padding: 13px 14px; border: 1px solid #D3C5AD; border-radius: 12px; background: #FBF8F2; color: #1E2322; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
-<button type="submit" style="align-self: flex-start; background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 15px 26px; font-weight: 700; font-size: 16px; min-height: 48px; cursor: pointer">Grade My Website</button>
+<button type="submit" style="align-self: flex-start; background: {{accent}}; color: #ffffff; border: 0; border-radius: 4px; padding: 15px 26px; font-weight: 700; font-size: 16px; min-height: 48px; cursor: pointer">Grade My Website</button>
 </form>
 </div>
 </section>
@@ -274,27 +271,27 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">A better website, <span class="frMark">without the headache.</span></h2>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">A better website, <span class="frMark">without the headache.</span></h2>
 </div>
 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px 24px">
-<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 17px">01</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Let's talk</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">Fill out a quick form or call/text us.</p>
 </div>
-<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">02</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">See your new homepage</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">For free, before you commit.</p>
 </div>
-<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">03</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Build &amp; launch</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">We provide a clear quote &amp; timeline.</p>
 </div>
-<div class="reveal frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
+<div class="frStepRow" style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 2px solid #1E2322">
 <div style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; background: #1E2322; color: #ffffff; font-weight: 700; font-size: 17px">04</div>
 <h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Maintain &amp; grow</h3>
 <p style="margin: 0; color: #55524b; font-size: 17px">We can host it, update it, and help you move up on Google.</p>
@@ -305,7 +302,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 
 <section id="reviews" style="background: #FBF8F2; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
-<div style="display: flex; flex-direction: column; gap: 14px"><h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px; max-width: 820px">What clients <span class="serif" style="color: {{accent}}">say.</span></h2>
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px; max-width: 820px">What clients <span class="serif" style="color: {{accent}}">say.</span></h2>
 </div>
 <div class="rvBox"><div class="frLane rvLane"><figure class="rv dark"><div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div><blockquote>"Emily got what HighView needed right away. She understood that our site has to build trust with city leaders and nonprofits before they'll reach out, and she built it around that. She was fast, organized, and easy to work with, and the new site finally looks like the firm we are."</blockquote><figcaption><b>James Kaatz</b>President, HighView Civic Strategies</figcaption></figure><figure class="rv teal"><div style="display: flex; gap: 3px" role="img" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></div><blockquote>"Emily built our website quickly and knew exactly what a seasonal business needs: customers can see the packages, book, and pay without a phone call. She thought about how people actually shop, not just how the site looks. We received over 55 bookings our first season for a brand new business thanks to Emily's expertise in Google Ads, social media marketing, and creating a site that is user-friendly."</blockquote><figcaption><b>Paige King</b>Partner, The Seasonal Collective</figcaption></figure></div></div>
 </div>
@@ -315,12 +312,12 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Start Here. <span class="frMark">Make It Yours.</span></h2>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Start Here. <span class="frMark">Make It Yours.</span></h2>
 </div>
 <div style="max-width: 420px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 18px; color: #3a3832">Pay once for your website. Add a monthly plan only if you want one.</p>
 <p style="margin: 0; font-size: 18px; color: #3a3832">Not sure which plan fits? <a href="#contact" style="color: #086270; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; display: inline-block; padding: 6px 0">Let's talk <span aria-hidden="true">→</span></a></p></div>
 </div>
-<div class="reveal" style="background: #FBF8F2; border: 2px solid {{accent}}; border-radius: 24px; padding: clamp(28px, 3vw, 36px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px">
+<div style="background: #FBF8F2; border: 2px solid {{accent}}; border-radius: 24px; padding: clamp(28px, 3vw, 36px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px">
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Your Website</h3><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Starting at</span><span style="font-size: 56px; font-weight: 700; letter-spacing: -2px; line-height: 1">$2,495</span><span style="font-size: 17px; font-weight: 600">One-time cost</span></div>
 <ul style="flex: 1.3 1 300px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>Custom mobile-friendly website</li>
@@ -328,23 +325,23 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>See your new homepage before you pay</li><li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>Hosting is separate: use your own, or add our Care or Get Found plan</li>
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>You own everything</li>
 </ul>
-<a href="#contact" onClick="{{planLaunch}}" style="flex: 1 1 220px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 999px">See Your New Homepage for Free</a>
+<a href="#contact" onClick="{{planLaunch}}" style="flex: 1 1 220px; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px 24px; border-radius: 4px">See Your New Homepage for Free</a>
 </div>
-<h3 class="reveal" style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Optional monthly plans and extras</h3>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.7px">Optional monthly plans and extras</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: stretch">
 
-<div class="reveal lift" style="background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div class="lift" style="background: #FBF8F2; border: 1px solid #E2D7C3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Care</h3><p style="margin: 0; color: #55524b">We host your site, keep it running, and make your updates.</p></div>
 <div style="border-top: 1px solid #E2D7C3; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Optional add-on</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">$149<span style="font-size: 20px; letter-spacing: 0; font-weight: 600">/mo</span></span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>Hosting, security, and backups</li>
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">→</span>2 content updates a month</li>
 </ul>
-<a href="#contact" onClick="{{planCare}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Add Care</a>
+<a href="#contact" onClick="{{planCare}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 4px">Add Care</a>
 </div>
 
-<div class="reveal lift" style="background: #1E2322; color: #F4EEE3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; flex-wrap: wrap-reverse; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -1px">Get Found on Google &amp; AI</h3><span style="background: {{highlight}}; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; white-space: nowrap">Best for growth</span></div><p style="margin: 0; color: #b9b4a7">Including AI platforms like ChatGPT and Claude.</p></div>
+<div class="lift" style="background: #1E2322; color: #F4EEE3; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; flex-wrap: wrap-reverse; justify-content: space-between; gap: 10px"><h3 style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -1px">Get Found on Google &amp; AI</h3><span style="background: {{highlight}}; color: #1E2322; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; white-space: nowrap">Best for growth</span></div><p style="margin: 0; color: #b9b4a7">Including AI platforms like ChatGPT and Claude.</p></div>
 <div style="border-top: 1px solid #353C3A; padding-top: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #b9b4a7">Optional add-on</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">$695<span style="font-size: 20px; letter-spacing: 0; font-weight: 600">/mo</span></span><span style="color: #b9b4a7; font-size: 14px">4-month minimum</span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
 <li style="display: flex; gap: 10px"><span style="color: {{highlight}}; font-weight: 700">→</span>Everything in Care</li>
@@ -353,10 +350,10 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{highlight}}; font-weight: 700">→</span>Google profile posts and review requests</li>
 <li style="display: flex; gap: 10px"><span style="color: {{highlight}}; font-weight: 700">→</span>Detailed monthly marketing report that's easy to understand</li>
 </ul>
-<a href="#contact" onClick="{{planGrow}}" style="margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 999px">Add Get Found</a>
+<a href="#contact" onClick="{{planGrow}}" style="margin-top: auto; text-decoration: none; text-align: center; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 17px; border-radius: 4px">Add Get Found</a>
 </div>
 
-<div class="reveal lift" style="border: 1.5px dashed #1E2322; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<div class="lift" style="border: 1.5px dashed #1E2322; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -1px">Custom</h3><p style="margin: 0; color: #55524b">Build your own plan around what you need.</p></div>
 <div style="border-top: 1px solid #D3C5AD; padding-top: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #55524b">Price depends on what you need</span><span style="font-size: 48px; font-weight: 700; letter-spacing: -2px; line-height: 1">Custom quote</span><span style="color: #55524b; font-size: 15px">Bigger websites, logos, online stores, and automatic replies</span></div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px">
@@ -365,7 +362,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">+</span>Online booking and payments</li><li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">+</span>Reviews, Social Media &amp; Email Growth Plan</li>
 <li style="display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">+</span>Anything else your business needs</li>
 </ul>
-<a href="#contact" onClick="{{planCustom}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 999px">Ask for a Price</a>
+<a href="#contact" onClick="{{planCustom}}" style="margin-top: auto; text-decoration: none; text-align: center; border: 1px solid #1E2322; font-weight: 600; padding: 16px; border-radius: 4px">Ask for a Price</a>
 </div>
 
 </div>
@@ -376,9 +373,9 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <section id="faq" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-wrap: wrap; gap: clamp(28px, 3.5vw, 40px)">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Questions, answered.</h2>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1; letter-spacing: -2.5px">Questions, answered.</h2>
 <p style="margin: 0; font-size: 18px; color: #3a3832">Ask us anything.</p>
-<a href="sms:+14173223743" style="align-self: flex-start; text-decoration: none; background: #1E2322; color: #F4EEE3; font-weight: 600; padding: 15px 24px; border-radius: 999px">Text Us</a>
+<a href="sms:+14173223743" style="align-self: flex-start; text-decoration: none; background: #1E2322; color: #F4EEE3; font-weight: 600; padding: 15px 24px; border-radius: 4px">Text Us</a>
 </div>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #1E2322">
 <details style="border-bottom: 1px solid #1E2322; padding: 24px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -0.4px">Is the new homepage design really free?<span class="faqPlus" style="font-size: 28px; line-height: 1; color: {{accent}}; transition: transform .2s">+</span></summary><p style="margin: 14px 0 0; font-size: 17px; color: #3a3832; max-width: 680px">Yes. If we're a good fit, we design a homepage with your name, services, and reviews. Not for you? You owe nothing.</p></details>
@@ -393,7 +390,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <section id="contact" class="grain" style="background: #1E2322; color: #F4EEE3">
 <div class="frCWrap" style="max-width: 1320px; margin: 0 auto; padding: clamp(48px, 5.5vw, 72px) 32px; display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 40px)">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="reveal frCHead" style="margin: 0; font-weight: 700; font-size: clamp(52px, 8vw, 112px); line-height: 0.95; letter-spacing: -4px">Let's build <span class="serif" style="color: {{highlight}}">what's next.</span></h2>
+<h2 class="frCHead" style="margin: 0; font-weight: 700; font-size: clamp(52px, 8vw, 112px); line-height: 0.95; letter-spacing: -4px">Let's build <span class="serif" style="color: {{highlight}}">what's next.</span></h2>
 <p class="frCLead" style="margin: 0; max-width: 640px; font-size: 21px; line-height: 1.45; color: #d9d5ca">Tell us about your business and we'll design your new homepage, free.<span class="frCMore"> Prefer to talk first? Book a call or text us.</span></p>
 </div>
 <div class="frCRow" style="display: flex; flex-wrap: wrap; gap: 56px; border-top: 1px solid #353C3A; padding-top: 48px">
@@ -409,7 +406,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="display: flex; flex-direction: column; gap: 4px"><div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">What can we help with?</div><div style="font-size: 15px; color: #b9b4a7">Pick all that apply.</div></div>
 <div class="frOpts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><button type="button" class="frOpt" onClick="{{pick0}}" style="background: {{optBg0}}; border: 1.5px solid {{optBd0}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">A new website</span><span style="font-size: 14px; color: #b9b4a7">For a business with no site yet</span></button><button type="button" class="frOpt" onClick="{{pick1}}" style="background: {{optBg1}}; border: 1.5px solid {{optBd1}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Redo my current website</span><span style="font-size: 14px; color: #b9b4a7">Modernize what you have</span></button><button type="button" class="frOpt" onClick="{{pick2}}" style="background: {{optBg2}}; border: 1.5px solid {{optBd2}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Get found on Google &amp; AI</span><span style="font-size: 14px; color: #b9b4a7">Show up when people search</span></button><button type="button" class="frOpt" onClick="{{pick3}}" style="background: {{optBg3}}; border: 1.5px solid {{optBd3}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Hosting &amp; ongoing care</span><span style="font-size: 14px; color: #b9b4a7">Keep it fast, safe, and updated</span></button><button type="button" class="frOpt" onClick="{{pick4}}" style="background: {{optBg4}}; border: 1.5px solid {{optBd4}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Logo and branding</span><span style="font-size: 14px; color: #b9b4a7">Logo, colors, or business name</span></button><button type="button" class="frOpt" onClick="{{pick6}}" style="background: {{optBg6}}; border: 1.5px solid {{optBd6}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Answer my calls, texts, and emails</span><span style="font-size: 14px; color: #b9b4a7">Automatic replies and booking</span></button><button type="button" class="frOpt" onClick="{{pick5}}" style="background: {{optBg5}}; border: 1.5px solid {{optBd5}}; text-align: left; border-radius: 16px; padding: 16px 18px; min-height: 76px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; color: #F4EEE3"><span style="font-weight: 700; font-size: 17px">Not sure yet</span><span style="font-size: 14px; color: #b9b4a7">Let's figure it out together</span></button></div>
 <sc-if value="{{showErr1}}" hint-placeholder-val="{{ false }}"><div style="color: {{highlight}}; font-size: 15px; font-weight: 600">Pick at least one to continue.</div></sc-if>
-<div class="frBtns frStick" style="display: flex; gap: 12px"><button type="button" onClick="{{next1}}" style="background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer">Next</button></div>
+<div class="frBtns frStick" style="display: flex; gap: 12px"><button type="button" onClick="{{next1}}" style="background: {{accent}}; color: #ffffff; border: 0; border-radius: 4px; padding: 17px 28px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer">Next</button></div>
 </div>
 <div class="frStep" style="display: {{s2Display}}; flex-direction: column; gap: 18px">
 <div class="frStepT" style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Where should we reach you?</div>
@@ -428,7 +425,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #b9b4a7">Anything else?<textarea name="notes" rows="2" style="padding: 14px 0; border: 0; border-bottom: 1px solid #4B5351; background: transparent; color: #F4EEE3; font-size: 18px; min-height: 48px; box-sizing: border-box; resize: vertical"></textarea></label>
 </div>
 </details>
-<div class="frBtns" style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{back2}}" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer">Back</button><button type="submit" style="background: {{accent}}; color: #ffffff; border: 0; border-radius: 999px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">Send My Request<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></button></div>
+<div class="frBtns" style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{back2}}" style="background: transparent; color: #d9d5ca; border: 1px solid #4B5351; border-radius: 4px; padding: 16px 24px; font-weight: 600; font-size: 16px; min-height: 52px; cursor: pointer">Back</button><button type="submit" style="background: {{accent}}; color: #ffffff; border: 0; border-radius: 4px; padding: 18px 30px; font-weight: 600; font-size: 17px; min-height: 52px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">Send My Request</button></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; font-weight: 500; color: #b9b4a7"><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{highlight}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"></path></svg>No obligation</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{highlight}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"></path></svg>You own everything</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{highlight}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"></path></svg>Reply within 1 business day</span></div>
 <p style="margin: 0; font-size: 13px; color: #8a8577; max-width: 520px">By submitting, you agree to be contacted about your project by text or email. Your information is never sold or shared.</p>
 </div>
@@ -436,7 +433,7 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px">Prefer to talk first?</div>
 <div id="book">
-<h3>Book a free 30-minute call</h3><p>Pick a day, then a time.</p>
+<h3>Book a free 20-minute call</h3><p>Pick a day, then a time.</p>
 <div class="bkCal" data-url="https://calendly.com/emily-futurerealmdigital/30min"></div>
 <p class="bkNote"><a href="https://calendly.com/emily-futurerealmdigital/30min" target="_blank" rel="noopener">Open the calendar in a new tab</a></p>
 </div>
@@ -491,15 +488,15 @@ details[open] .faqPlus{transform:rotate(45deg)}
 <div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px">1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We review your business</span><span style="color: #55524b; font-size: 15px">We look at your site, your Google profile, and your competitors, within 1 business day.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">We reach out</span><span style="color: #55524b; font-size: 15px">Expect a text or email from us with a few quick questions.</span></span></div><div style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 15px">3</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">You see your new homepage</span><span style="color: #55524b; font-size: 15px">If it's a good fit, we design your new homepage free so you can see the direction before you commit.</span></span></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
-<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 15px 22px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Can't wait? Text us</a>
-<button type="button" onClick="{{closeThanks}}" style="background: transparent; border: 1px solid #1E2322; color: #1E2322; font-weight: 600; padding: 14px 22px; border-radius: 999px; min-height: 48px; cursor: pointer">Back to the site</button>
+<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="text-decoration: none; background: {{accent}}; color: #ffffff; font-weight: 600; padding: 15px 22px; border-radius: 4px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Can't wait? Text us</a>
+<button type="button" onClick="{{closeThanks}}" style="background: transparent; border: 1px solid #1E2322; color: #1E2322; font-weight: 600; padding: 14px 22px; border-radius: 4px; min-height: 48px; cursor: pointer">Back to the site</button>
 </div>
 </div>
 </div>
 </sc-if>
 <div class="frMBar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(18,18,20,0.94); border-top: 1px solid rgba(255,255,255,0.12)">
-<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="flex: 1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; border: 1px solid #4B5351; color: #F4EEE3; font-weight: 700; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"></path></svg>Text Us</a>
-<a href="#contact" style="flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 16px">See Your New Homepage for Free</a>
+<a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website." style="flex: 1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 4px; border: 1px solid #4B5351; color: #F4EEE3; font-weight: 700; font-size: 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"></path></svg>Text Us</a>
+<a href="#contact" style="flex: 1.3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 4px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 16px">See Your New Homepage for Free</a>
 </div>
 </div>
 </x-dc>
