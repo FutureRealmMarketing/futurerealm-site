@@ -15,7 +15,7 @@ RUNTIME = (ROOT / 'dc-lite.js').read_text()
 CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
 
 BLOBS = {
-    'b62096c2b39e163c68c31d61acfad1d0': 'assets/tree-phone.webp',
+    'b62096c2b39e163c68c31d61acfad1d0': 'assets/ideas/tree-phone.webp',
     '92c68c79a46d8f1ee381022bd2636129': 'assets/seasonal-phone.webp',
     'cf3c44d302fc8560ad12e5a54b7209c4': 'assets/logo.png',
     'c02d4d265d463bf4f9519f17e17b1c4f': 'assets/grain.webp',
@@ -23,7 +23,7 @@ BLOBS = {
     '5c50b7f6a0bf07e13e593dce660fa71a': 'assets/highview.webp',
     '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective.webp',
     '33a6516efdd94c149467e6be4757d61a': 'assets/cco.webp',
-    '00184395f8a402d45ebce4f64bcd39b0': 'assets/tree-service-concept.webp',
+    '00184395f8a402d45ebce4f64bcd39b0': 'assets/ideas/tree.webp',
     '7b6079755cb7744a3aadf1d6e577a6f6': 'assets/emily-portrait.webp',
 }
 
