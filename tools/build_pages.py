@@ -49,7 +49,7 @@ PAGES = {
         'description': "Missed-call automation, appointment scheduling, follow-ups, and AI-powered customer service for small businesses. No new website needed.",
         'service': 'Customer service automation',
         'area': AREA_US,
-        'cta': ('Catch the calls <span class="hl">you miss.</span>', "Tell us how customers reach you now. We'll show you what we can take off your plate.", 'Book a Free 20-Minute Call', '/#book'),
+        'cta': ('Catch the contacts <span class="hl">you miss.</span>', "Tell us how customers reach you now. We'll show you what we can take off your plate.", 'Book a Free 20-Minute Call', '/#book'),
         'sms': "Hi FutureRealm, I'd like help answering my calls, texts, and emails.",
         'bar': ('Book a Free Call', '/#book'),
     },
