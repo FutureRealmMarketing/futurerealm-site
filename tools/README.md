@@ -13,6 +13,8 @@
 
 Every page carries two Google Tag Manager containers, the Meta Pixel (`1505960495058481`) and the Google Ads tag. Copy all of it from `privacy.html` into any new page. `GTM-MJ2597LV` is what loads Google Analytics (`G-JKT9PVZQ51`), so don't also add Analytics to the pages, or Analytics or Google Ads to `GTM-PTNDJ9VJ`: visits would count twice.
 
+`assets/track.js`, loaded right after the Google Ads tag, counts text taps and booked calls as Google Ads conversions. Link to `/#book`, not straight to Calendly, or the booking isn't counted.
+
 ## Service pages
 
 `work.html`, `services.html`, `about.html`, `website-design.html`, `local-seo.html`, `customer-service-automation.html` and `web-design-springfield-mo.html` are generated too. Edit the page text in `src/pages/`, the shared look in `src/pages/page.css`, and titles and search descriptions in `build_pages.py`, then run `python3 tools/build_pages.py` (plain Python, nothing to install). Their footer comes from `src/main.dc.html`, so run it after a homepage footer change as well. List new pages in `sitemap.xml`. `{{scene:svWeb}}` in a page puts in that picture from the homepage services section.

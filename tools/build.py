@@ -36,7 +36,8 @@ dc-if{display:contents}
 
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18649285291"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('config','AW-18649285291');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('config','AW-18649285291');</script>
+<script defer src="assets/track.js"></script>"""
 
 # Google Tag Manager and the Meta Pixel. Added after the page is saved: run during the build, they would each leave a second copy behind.
 GTM_HEAD = """<!-- Google tag: Tag Manager, Analytics (inside GTM-MJ2597LV) and Ads -->
