@@ -72,8 +72,8 @@ h1 span{color:#0A7B8C}
 .chrome{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 14px;color:#F4EEE3;font-size:14px;font-weight:500}
 .dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:9px;background:#6B7472}
 .browser img{width:100%;height:auto;aspect-ratio:1200/733;object-fit:cover}
-.phone{position:absolute;right:0;bottom:-14px;width:23%;border:6px solid #0F1211;border-radius:26px;overflow:hidden;background:#0F1211;box-shadow:0 0 0 1.5px #59615F,0 24px 44px -12px rgba(0,0,0,.6)}
-.phone img{width:100%;height:auto;aspect-ratio:400/866;object-fit:cover;border-radius:19px}
+.phone{position:absolute;right:0;bottom:-14px;width:23%;border:2px solid #0F1211;border-radius:22px;overflow:hidden;background:#0F1211;box-shadow:0 0 0 1.5px #59615F,0 24px 44px -12px rgba(0,0,0,.6)}
+.phone img{width:100%;height:auto;aspect-ratio:400/866;object-fit:cover;border-radius:20px}
 .pick{margin-top:34px;color:#fff}
 .pick p{font-size:16px;font-weight:600;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -143,7 +143,7 @@ h1{font-size:clamp(40px,12.2vw,56px)}
 .offer{font-size:18px;margin-top:14px}
 .go{width:100%}
 .chrome{height:26px;font-size:13px;padding:0 10px}.dots i{width:7px;height:7px}.dots{gap:5px}
-.phone{border-width:4px;border-radius:17px;width:25%}.phone img{border-radius:12px}
+.phone{border-width:2px;border-radius:15px;width:25%}.phone img{border-radius:13px}
 .pick{margin-top:28px}
 .chip{padding:0 14px}
 .card{padding:22px 18px;border-radius:20px}
@@ -161,6 +161,11 @@ footer .wrap{padding-bottom:92px}
 @media(max-width:380px){.stick .btn{font-size:13px;padding:0 6px}}
 @media(max-width:350px){.stick{padding-left:10px;padding-right:10px}.stick .btn{font-size:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+.crumbs{font-size:14.5px;line-height:1.4}
+.crumbs ol{list-style:none;margin-top:0;margin-bottom:0;padding-top:12px;padding-bottom:0;display:flex;flex-wrap:wrap;color:#55524b}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 9px;color:#a3977f}
+.crumbs a{color:#086270;font-weight:600;text-decoration:none;padding:6px 0}.crumbs a:hover{text-decoration:underline}
 </style>
 <style>#nl-badge-frame{display:none!important}</style>
 </head>
@@ -177,6 +182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="logo" href="/"><img src="assets/logo.png" alt="" width="39" height="36">FutureRealm</a>
 <a class="textus" href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27d%20like%20a%20free%20homepage%20design.">Text us</a>
 </header>
+<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">Free Homepage Design</li></ol></nav>
 <main class="wrap heroGrid">
 <div class="head">
 <h1>See your new homepage <span>before you pay.</span></h1>

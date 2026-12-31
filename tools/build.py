@@ -15,15 +15,15 @@ RUNTIME = (ROOT / 'dc-lite.js').read_text()
 CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
 
 BLOBS = {
-    'b62096c2b39e163c68c31d61acfad1d0': 'assets/tree-phone.webp',
+    'b62096c2b39e163c68c31d61acfad1d0': 'assets/ideas/tree-phone.webp',
     '92c68c79a46d8f1ee381022bd2636129': 'assets/seasonal-phone.webp',
     'cf3c44d302fc8560ad12e5a54b7209c4': 'assets/logo.png',
     'c02d4d265d463bf4f9519f17e17b1c4f': 'assets/grain.webp',
     'cdb5687d8c6b5e12c156150498b4bb74': 'assets/emily-headshot.webp',
     '5c50b7f6a0bf07e13e593dce660fa71a': 'assets/highview.webp',
-    '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective.webp',
+    '5711c0f856cec73a8f0e3500c6d878e6': 'assets/seasonal-collective-packages.webp',
     '33a6516efdd94c149467e6be4757d61a': 'assets/cco.webp',
-    '00184395f8a402d45ebce4f64bcd39b0': 'assets/tree-service-concept.webp',
+    '00184395f8a402d45ebce4f64bcd39b0': 'assets/ideas/tree.webp',
     '7b6079755cb7744a3aadf1d6e577a6f6': 'assets/emily-portrait.webp',
 }
 
@@ -167,7 +167,8 @@ TREE_HEAD = """<title>Tree Service Website Concept | FutureRealm</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/logo.png">"""
 
-TREE_BANNER = """<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">See your new homepage for free</a></div>
+TREE_BANNER = """<nav aria-label="Breadcrumb" style="background: #FBF8F2; color: #55524b; font: 400 14.5px/1.4 system-ui, sans-serif; padding: 6px 20px"><a href="/" style="color: #086270; font-weight: 600; text-decoration: none; display: inline-block; padding: 6px 0">Home</a> <span aria-hidden="true">/</span> <a href="/work" style="color: #086270; font-weight: 600; text-decoration: none; display: inline-block; padding: 6px 0">Our Work</a> <span aria-hidden="true">/</span> <span aria-current="page">Tree Service Sample</span></nav>
+<div style="position: sticky; top: 0; z-index: 100; background: #1E2322; color: #F4EEE3; font: 600 14px/1.4 system-ui, sans-serif; padding: 10px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; text-align: center"><span>Sample concept by FutureRealm. This is not a real business.</span><a href="index.html#contact" style="color: #22D3EE; text-decoration: none">See your new homepage for free</a></div>
 """
 
 

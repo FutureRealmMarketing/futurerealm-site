@@ -39,6 +39,7 @@ fbq('init','1505960495058481');fbq('track','PageView');</script>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Our Work: Client Websites and Results | FutureRealm", "description": "See websites FutureRealm has built, what they do, and the results: 55+ first-season bookings and 80,000+ more visitors from search.", "url": "https://futurerealmdigital.com/work"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://futurerealmdigital.com/"}, {"@type": "ListItem", "position": 2, "name": "Our Work", "item": "https://futurerealmdigital.com/work"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -83,6 +84,10 @@ section>.wrap{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;top:100%;left:0;right:0;background:#F4EEE3;border-bottom:1px solid #E2D7C3;box-shadow:0 28px 40px -28px rgba(30,35,34,.45);padding:8px 20px 24px;display:flex;flex-direction:column}
 .menu div a{text-decoration:none;font-size:20px;font-weight:600;padding:13px 0;border-bottom:1px solid #E2D7C3}
+.ms{position:relative;display:block;border-bottom:1px solid #E2D7C3}.menu .ms>a{display:block;border:0;margin-right:60px}
+.ms summary{position:absolute;right:0;top:2px}.ms [open] svg{transform:rotate(180deg)}
+.menu .ms details a{display:block;padding:10px 0 10px 16px;border:0;font-size:17px;font-weight:500;color:#3a3832}.ms details a:last-child{margin-bottom:10px}
+.menu>div{padding-bottom:150px!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 .menu div .btn{margin-top:20px;border:0;font-size:17px;padding:16px;justify-content:center}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
@@ -98,8 +103,8 @@ summary::-webkit-details-marker{display:none}
 .checks{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none;font-size:15px;font-weight:600;color:#3a3832}
 .checks li::before{content:"✓";color:#0A7B8C;font-weight:800;margin-right:7px}
 .shots{position:relative;padding:0 0 44px}
-.shots .desk{width:92%;aspect-ratio:16/11;object-fit:cover;object-position:left top;border-radius:18px;border:1px solid #D3C5AD;box-shadow:0 24px 44px -28px rgba(30,35,34,.55)}
-.shots .phone{position:absolute;right:0;bottom:44px;width:27%;border:5px solid #1E2322;border-radius:22px;box-shadow:0 24px 44px -20px rgba(30,35,34,.7)}
+.shots .desk{width:92%;aspect-ratio:16/11;object-fit:cover;object-position:left top;border-radius:18px;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
+.shots .phone{position:absolute;right:0;bottom:44px;width:27%;filter:drop-shadow(0 16px 18px #1e232280)}
 .shots figcaption{position:absolute;left:0;bottom:0;font-size:14px;color:#55524b}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
@@ -111,7 +116,7 @@ summary::-webkit-details-marker{display:none}
 .num{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;background:#0A7B8C;color:#fff;font-weight:700;font-size:16px}
 
 .work{display:flex;flex-direction:column;gap:12px}
-.work img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;border-radius:14px;border:1px solid rgba(255,255,255,.14)}
+.work img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;border-radius:16px;box-shadow:0 1px 3px #0005,0 24px 40px -24px #000}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:#1E2322;background:#22D3EE;padding:3px 10px;border-radius:999px;vertical-align:3px;letter-spacing:0}
 
 .quote{display:flex;flex-direction:column;gap:16px;max-width:980px}
@@ -148,6 +153,12 @@ section>.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
 .end .wrap>div:first-child{flex:1 1 480px;display:flex;flex-direction:column;gap:16px}
 .end .btn.line{color:#F4EEE3}
 
+.crumbs{font-size:14.5px;line-height:1.4}
+.crumbs ol{list-style:none;margin-top:0;margin-bottom:0;padding-top:12px;padding-bottom:0;display:flex;flex-wrap:wrap;color:#55524b}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 9px;color:#a3977f}
+.crumbs a{color:#086270;font-weight:600;text-decoration:none;padding:6px 0}.crumbs a:hover{text-decoration:underline}
+.crumbs+main .hero{padding-top:clamp(22px,3vw,40px)}
 @media (max-width:960px){
 .nav{display:none}.menu{display:block}.top span:first-child{display:none}
 .hero>.wrap{flex-direction:column;align-items:stretch}
@@ -180,8 +191,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .kind{font-size:16px;font-weight:600;color:#0A7B8C}.dark .kind{color:#22D3EE}
 .scr{display:block;position:relative;padding:0 7% 40px 0}
 .scr .desk{width:100%;border-radius:20px;box-shadow:0 1px 3px #1e232233,0 40px 60px -36px #1e2322aa}
-.scr .ph{position:absolute;right:0;bottom:0;width:19%;border:7px solid #1E2322;border-radius:30px;box-shadow:0 26px 44px -18px #1e2322cc}
-.dark .scr .ph{border-color:#4B5351}
+.scr .ph{position:absolute;right:0;bottom:0;width:19%;filter:drop-shadow(0 18px 20px #1e232280)}
 .pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:center}
 .pair img,.gal img{width:100%;border-radius:16px;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
 .gal img{aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -195,7 +205,7 @@ figcaption{margin-top:12px;font-size:16px;color:#55524b}.dark figcaption{color:#
 @media(max-width:760px){
 .wHero>.wrap{align-items:stretch}.facts>div{grid-template-columns:108px 1fr;gap:14px;padding:13px 0}.facts b{font-size:40px;letter-spacing:-1.6px}.facts span{font-size:16px}
 .caseTop>div{flex-basis:100%}.caseTop .btn{width:100%}
-.scr{padding:0 0 26px}.scr .desk{border-radius:13px;aspect-ratio:4/3;object-fit:cover;object-position:left top}.scr .ph{width:29%;right:8px;border-width:5px;border-radius:20px}
+.scr{padding:0 0 26px}.scr .desk{border-radius:13px;aspect-ratio:4/3;object-fit:cover;object-position:left top}.scr .ph{width:29%;right:8px}
 .pair{grid-template-columns:minmax(0,1fr)}
 .case .grid{gap:18px!important}
 .gal{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:0 20px 26px;scroll-padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal figure{flex:0 0 84%;scroll-snap-align:start}
@@ -229,23 +239,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="top"><div class="wrap"><span>Websites · Logos · Google · Calls and texts · Hosting</span><span><a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website.">Text us: (417) 322-3743</a> · <a href="mailto:emily@futurerealmdigital.com">emily@futurerealmdigital.com</a></span></div></div>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
-<nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/#services">Services</a><a href="/#packages">Pricing</a><a href="/#about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Work</a><a href="/#services">Services</a><a href="/#packages">Pricing</a><a href="/#about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
+<nav class="nav" aria-label="Main"><a href="/work">Our Work</a><a href="/services">Services</a><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Our Work</a><span class="ms"><a href="/services">Services</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary><a href="/services#website">Website Design</a><a href="/services#google">Get Found on Google &amp; ChatGPT</a><a href="/services#branding">Logo &amp; Branding</a><a href="/services#calls">Calls, Texts &amp; Emails Answered for You</a><a href="/services#hosting">We Keep Your Site Running</a><a href="/services#growth">Reviews, Social Media &amp; Email Growth Plan</a></details></span><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
+<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">Our Work</li></ol></nav>
 <main>
 <section class="hero wHero"><div class="wrap"><div class="txt"><h1>Our clients. <span class="ac">Real results.</span></h1><p class="lead">Websites, branding, and marketing that bring in customers.</p>
 <nav class="who" aria-label="Clients"><a href="#seasonal-collective">The Seasonal Collective</a><a href="#nonprofit">National certification nonprofit</a><a href="#highview">HighView Civic Strategies</a></nav></div></div></section>
 
 <section class="light case" id="seasonal-collective"><div class="wrap">
 <div class="caseTop"><div><p class="kind">Website, Google Ads, and social media</p><h2>The Seasonal Collective</h2><p class="lead">Customers pick a porch display, book, and pay online.</p></div><a class="btn" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener">Visit the live site</a></div>
-<a class="scr" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener"><img class="desk" src="assets/work/seasonal-packages.webp" width="1400" height="875" alt="The Seasonal Collective packages page, with four porch displays side by side"><img class="ph" src="assets/work/seasonal-phone.webp" width="600" height="1298" alt="The Seasonal Collective homepage on a phone"></a>
+<a class="scr" href="https://www.seasonalcollectivemo.com/" target="_blank" rel="noopener"><img class="desk" src="assets/work/seasonal-packages-photos.webp" width="1400" height="875" alt="The Seasonal Collective packages page, with four porch displays side by side"><img class="ph" src="assets/work/seasonal-iphone.webp" width="648" height="1326" alt="The Seasonal Collective homepage on a phone"></a>
 <div class="pair"><figure><a href="https://www.seasonalcollectivemo.com/book" target="_blank" rel="noopener"><img loading="lazy" src="assets/work/seasonal-booking.webp" width="1400" height="875" alt="Booking page where customers choose a package and see what is due today"></a><figcaption><a href="https://www.seasonalcollectivemo.com/book" target="_blank" rel="noopener">See the booking page →</a></figcaption></figure>
 <div class="wStat"><b>55+</b><span>bookings in the first season</span><blockquote><p>"She thought about how people actually shop, not just how the site looks."</p><footer class="by">Paige King, Partner</footer></blockquote></div></div>
 </div></section>
 
 <section class="dark grain case" id="nonprofit"><div class="wrap">
 <div class="caseTop"><div><p class="kind">Website and search</p><h2>National certification nonprofit</h2><p class="lead">150+ pages that are easy to find your way through.</p></div><a class="btn" href="https://ccocert.org/en/" target="_blank" rel="noopener">Visit the live site</a></div>
-<a class="scr" href="https://ccocert.org/en/" target="_blank" rel="noopener"><img class="desk" loading="lazy" src="assets/work/nonprofit-home.webp" width="1400" height="875" alt="National certification nonprofit homepage"><img class="ph" loading="lazy" src="assets/work/nonprofit-phone.webp" width="600" height="1298" alt="National certification nonprofit homepage on a phone"></a>
+<a class="scr" href="https://ccocert.org/en/" target="_blank" rel="noopener"><img class="desk" loading="lazy" src="assets/work/nonprofit-home.webp" width="1400" height="875" alt="National certification nonprofit homepage"><img class="ph" loading="lazy" src="assets/work/nonprofit-iphone.webp" width="648" height="1326" alt="National certification nonprofit homepage on a phone"></a>
 <div class="pair"><figure><a href="https://ccocert.org/en/certifications/" target="_blank" rel="noopener"><img loading="lazy" src="assets/work/nonprofit-certifications.webp" width="1400" height="875" alt="Certifications page that asks visitors to pick their role"></a><figcaption><a href="https://ccocert.org/en/certifications/" target="_blank" rel="noopener">See the certifications page →</a></figcaption></figure>
 <div class="wStat"><b>80K+</b><span>more visitors from search in under a year</span></div></div>
 </div></section>
@@ -260,12 +271,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="light" id="designs"><div class="wrap">
 <div class="caseTop"><div><h2>Design ideas for your industry</h2></div></div>
 <div class="gal">
-<figure><a href="/tree-service-concept"><img loading="lazy" src="assets/tree-service-concept.webp" width="1200" height="750" alt="Tree service homepage design"></a><figcaption><b>Tree service</b> <a href="/tree-service-concept">Click through it →</a></figcaption></figure>
-<figure><img loading="lazy" src="assets/samples/hvac.webp" width="1200" height="733" alt="Heating and cooling homepage design"><figcaption><b>Heating, cooling, and plumbing</b></figcaption></figure>
-<figure><img loading="lazy" src="assets/samples/roofing.webp" width="1200" height="733" alt="Roofing homepage design"><figcaption><b>Roofing</b></figcaption></figure>
-<figure><img loading="lazy" src="assets/samples/landscaping.webp" width="1200" height="733" alt="Landscaping homepage design"><figcaption><b>Landscaping</b></figcaption></figure>
-<figure><img loading="lazy" src="assets/samples/med-spa.webp" width="1200" height="733" alt="Med spa homepage design"><figcaption><b>Med spa and salon</b></figcaption></figure>
-<figure><img loading="lazy" src="assets/samples/professional.webp" width="1200" height="733" alt="Professional services homepage design"><figcaption><b>Professional services</b></figcaption></figure>
+<figure><img loading="lazy" src="assets/ideas/roofing.webp" width="1440" height="900" alt="Roofing homepage design"><figcaption><b>Roofing</b></figcaption></figure>
+<figure><img loading="lazy" src="assets/ideas/landscaping.webp" width="1440" height="900" alt="Landscaping homepage design"><figcaption><b>Landscaping</b></figcaption></figure>
+<figure><img loading="lazy" src="assets/ideas/spa.webp" width="1440" height="900" alt="Spa and salon homepage design"><figcaption><b>Spa and salon</b></figcaption></figure>
+<figure><a href="/tree-service-concept"><img loading="lazy" src="assets/ideas/tree.webp" width="1440" height="900" alt="Tree service homepage design"></a><figcaption><b>Tree service</b> <a href="/tree-service-concept">Click through it →</a></figcaption></figure>
+<figure><img loading="lazy" src="assets/ideas/professional.webp" width="1440" height="900" alt="Professional services homepage design"><figcaption><b>Professional services</b></figcaption></figure>
+<figure><img loading="lazy" src="assets/ideas/hvac.webp" width="1440" height="900" alt="Heating, cooling, and plumbing homepage design"><figcaption><b>Heating, cooling, and plumbing</b></figcaption></figure>
 </div></div></section>
 
 <section class="dark grain end"><div class="wrap"><div><h2>Your business could be <span class="hl">next.</span></h2></div><div class="btns"><a class="btn" href="/#contact">See Your New Homepage for Free</a><a class="btn line" href="/#book">Book a Free Call</a></div></div></section>
@@ -280,7 +291,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="frFoot" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Explore</div>
-<a href="/work" style="text-decoration: none">Work</a><a href="/#services" style="text-decoration: none">Services</a><a href="/#packages" style="text-decoration: none">Pricing</a><a href="/#about" style="text-decoration: none">About</a><a href="/#faq" style="text-decoration: none">FAQs</a><a href="/#grader" style="text-decoration: none">Grade Your Website</a>
+<a href="/work" style="text-decoration: none">Our Work</a><a href="/services" style="text-decoration: none">Services</a><a href="/#packages" style="text-decoration: none">Pricing</a><a href="/about" style="text-decoration: none">About</a><a href="/#faq" style="text-decoration: none">FAQs</a><a href="/#grader" style="text-decoration: none">Grade Your Website</a>
 </div>
 <div class="frFoot" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8a8577">Get in Touch</div>
@@ -295,5 +306,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </footer>
 <div class="stickBar"><a href="sms:+14173223743?&amp;body=Hi%20FutureRealm%2C%20I%27m%20interested%20in%20a%20website."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>
+<script>document.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false})</script>
 </body>
 </html>

@@ -19,6 +19,16 @@ PAGES = {
         'title': 'Our Work: Client Websites and Results | FutureRealm',
         'description': 'See websites FutureRealm has built, what they do, and the results: 55+ first-season bookings and 80,000+ more visitors from search.',
     },
+    'services': {
+        'title': 'Services: Websites, Google, Branding, Calls | FutureRealm',
+        'description': 'Website design, getting found on Google and ChatGPT, logos, calls and texts answered for you, hosting, and reviews. See what you get and what it costs.',
+        'cta': ('Not sure what you <span class="hl">need?</span>', "Tell us about your business. We'll help you pick.", 'Talk to Us'),
+    },
+    'about': {
+        'title': 'About Emily Hashagen, Founder | FutureRealm',
+        'description': 'Meet Emily Hashagen, founder of FutureRealm. A marketing and customer experience leader with over 15 years of experience helping businesses grow across the country.',
+        'cta': ("Let's build <span class=\"hl\">what's next.</span>", "Tell us about your business and we'll design your new homepage, free.", 'See Your New Homepage for Free'),
+    },
     'website-design': {
         'title': 'Small Business Website Design | FutureRealm',
         'description': 'Custom website design for local businesses, starting at $2,495. See your new homepage for free, before you pay. Most sites launch in 2 to 3 weeks.',
@@ -42,9 +52,29 @@ PAGES = {
     },
 }
 
-NAV = [('Work', '/work'), ('Services', '/#services'), ('Pricing', '/#packages'), ('About', '/#about'), ('Grade Your Website', '/#grader')]
+# Where each page sits, for the breadcrumb under the menu
+CRUMBS = {
+    'work': [('Our Work', '/work')],
+    'services': [('Services', '/services')],
+    'about': [('About', '/about')],
+    'website-design': [('Services', '/services'), ('Website Design', '/website-design')],
+    'local-seo': [('Services', '/services'), ('Get Found on Google', '/local-seo')],
+    'web-design-springfield-mo': [('Services', '/services'), ('Springfield, MO', '/web-design-springfield-mo')],
+}
+
+# The phone menu's list under Services, one per section of /services
+SERVICES = [('#website', 'Website Design'), ('#google', 'Get Found on Google &amp; ChatGPT'), ('#branding', 'Logo &amp; Branding'), ('#calls', 'Calls, Texts &amp; Emails Answered for You'), ('#hosting', 'We Keep Your Site Running'), ('#growth', 'Reviews, Social Media &amp; Email Growth Plan')]
+NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
+
+
+def crumbs(slug):
+    trail = [('Home', '/')] + CRUMBS[slug]
+    items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in trail[:-1]) + f'<li aria-current="page">{trail[-1][0]}</li>'
+    data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': SITE + h} for i, (t, h) in enumerate(trail)]}
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap">{items}</ol></nav>', json.dumps(data)
 
 
 def footer():
@@ -57,8 +87,21 @@ def footer():
     return f
 
 
+def scene(name):
+    """One of the homepage's service pictures, so both pages always show the same one."""
+    src = (ROOT / 'src/main.dc.html').read_text()
+    start = src.index(f'<div class="sv {name}">')
+    depth = 0
+    for m in re.finditer(r'<div\b|</div>', src[start:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            return src[start:start + m.end()].replace(' loading="lazy"', '').replace('<img ', '<img loading="lazy" ')
+
+
 def page(slug, p):
     body = (ROOT / f'src/pages/{slug}.html').read_text().strip().replace('{{sms}}', SMS)
+    scenes = '{{scene:' in body
+    body = re.sub(r'\{\{scene:(\w+)\}\}', lambda m: scene(m.group(1)), body)
     assert '{{' not in body, f'{slug}: unfilled placeholder'
     url = f'{SITE}/{slug}'
     title, desc = html.escape(p['title']), html.escape(p['description'])
@@ -70,9 +113,12 @@ def page(slug, p):
                      'address': {'@type': 'PostalAddress', 'addressLocality': 'Springfield', 'addressRegion': 'MO', 'addressCountry': 'US'}},
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
+    subs = ''.join(f'<a href="/services{h}">{t}</a>' for h, t in SERVICES)
+    menu = ''.join(f'<a href="{h}">{t}</a>' if t != 'Services' else f'<span class="ms"><a href="{h}">{t}</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary>{subs}</details></span>' for t, h in NAV)
     extra = ROOT / f'src/pages/{slug}.css'
-    css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
+    css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + ((ROOT / 'src/main.css').read_text() if scenes else '') + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
     end = ''
+    trail, trail_data = crumbs(slug)
     if 'cta' in p:
         head, lead, button = p['cta']
         end = f'''
@@ -108,6 +154,7 @@ def page(slug, p):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(schema)}</script>
+<script type="application/ld+json">{trail_data}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -122,13 +169,15 @@ def page(slug, p):
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
 <nav class="nav" aria-label="Main">{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{links}<a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div>{menu}<a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
+{trail}
 <main>
 {body}{end}
 </main>
 {footer()}
 {BAR}
+<script>document.querySelector('.menu').addEventListener('click',e=>{{if(e.target.closest('a'))e.currentTarget.open=false}})</script>
 </body>
 </html>
 """
