@@ -1,6 +1,6 @@
 .svHero h1{max-width:15ch}.svHero .txt{max-width:none}
 .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:16px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
+.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:4px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
 .jump a::after{content:"↓";color:#0A7B8C;font-weight:700}
 .one .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 72px;align-items:center}
 .one:nth-of-type(odd) .pic{order:-1}
@@ -17,7 +17,7 @@
 .pic .sv{opacity:1;transform:none;transition:none}
 @media(max-width:960px){.one .row{gap:28px 32px}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-.jump{grid-template-columns:minmax(0,1fr);gap:8px}.jump a{min-height:50px;padding:10px 16px;border-radius:13px}
+.jump{grid-template-columns:minmax(0,1fr);gap:8px}.jump a{min-height:50px;padding:10px 16px}
 .one .row{grid-template-columns:minmax(0,1fr);gap:22px}.one .pic{order:-1;height:266px}
 .one .pic.auto{height:auto}.pic.auto .sv{position:static}
 .one .ticks{font-size:17px}.act,.act .btn{width:100%}

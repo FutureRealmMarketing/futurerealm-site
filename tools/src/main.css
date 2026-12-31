@@ -192,7 +192,6 @@
 @media(min-width:761px){.svList button{font-size:clamp(20px,2.6vw,37px)}}
 /* Calendar and reviews on the live site */
 .bkCal{margin-top:14px;border-radius:14px;overflow:hidden}.bkCal iframe{display:block;width:100%;height:720px;border:0}
-.rvLane.rest{justify-content:center;-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box}.rvLane.rest .rv{flex:0 1 560px;width:auto}
 .svCare .also{align-self:center;background:none;box-shadow:none;padding:0;margin-top:22px;font-size:16px;font-weight:600;color:#086270;text-align:center}
 .svCare.on.go .also{animation:svIn .25s 1.76s both}
 @media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
@@ -223,7 +222,7 @@
 .svList li::before,.svList li::after{display:none}
 .svList p{display:block;position:absolute;top:0;left:0;right:0;margin:0;font-size:15px;line-height:1.35;visibility:hidden}
 .svList .on p{visibility:visible}
-.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:14px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
+.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:4px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
 .svList button em{display:none}
 .svList .on span{opacity:1;transform:none}
 .svList .on button{background:#0A7B8C;color:#fff}
@@ -278,7 +277,7 @@
 .indList li:nth-child(even){font:italic 400 1.12em/1.04 "Instrument Serif",serif;letter-spacing:-.01em;color:#0A7B8C}
 .indList li:not(:last-child)::after{content:"/";margin:0 .32em;font:400 .9em "Inter Tight",sans-serif;color:#C9BCA5}
 .indEnd{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.indEnd p{margin:0;font-size:17px;color:#55524B}
-.indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none}
+.indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:4px;font-weight:600;font-size:17px;text-decoration:none}
 @media(max-width:860px){.ind{grid-template-columns:minmax(0,1fr);gap:22px}.indList{grid-row:auto;grid-column:auto}}
 @media(max-width:760px){.ind{padding-left:20px;padding-right:20px}.indList{flex-direction:column;gap:0}.indList li{box-sizing:border-box;width:100%;padding:9px 0;border-bottom:1px solid #D9CDB8}.indList li:not(:last-child)::after{display:none}}
 
@@ -308,3 +307,7 @@
 @media(min-width:761px){.svHost .tx{height:auto;width:36%}}
 @media(min-width:761px) and (max-width:1080px){.svHost .ty,.svHost .chips{display:none}}
 @media(max-width:760px){.svStage{height:222px}.svList{gap:6px;padding-top:calc(var(--line,64px) + 8px)}.svList p{font-size:14.5px;line-height:1.32;text-wrap:pretty}.svList button{min-height:48px;padding:5px 8px}}
+/* Reviews hold still so people can read them. On phones, swipe to the next one. */
+.rvLane{-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box;scroll-snap-type:x mandatory;scroll-padding:0 32px}.rvLane .rv{scroll-snap-align:start}
+@media(min-width:761px){.rvLane{justify-content:safe center}.rvLane .rv{flex:0 1 560px;min-width:400px;width:auto}}
+@media(max-width:760px){#top .frMain{width:100%;box-sizing:border-box;justify-content:center}.rvLane{padding:0 20px;scroll-padding:0 20px}.rvLane .rv{width:84%}}

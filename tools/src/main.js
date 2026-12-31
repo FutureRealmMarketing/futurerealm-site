@@ -120,9 +120,7 @@
   }
 
   // 5. Rows that drift by. The browser's own animation moves them, so they stay smooth on phones; a finger can drag them.
-  if (!still) all('.frLane').forEach(lane => {
-    // Two reviews fit side by side on a big screen; more of them, or a phone, sets the row moving
-    if (lane.classList.contains('rvLane') && lane.scrollWidth <= lane.clientWidth) return lane.classList.add('rest');
+  if (!still) all('.frLane:not(.rvLane)').forEach(lane => {
     const track = document.createElement('div'); track.className = 'frTrack';
     const items = [...lane.children];
     track.append(...items); lane.append(track); lane.classList.add('moves');
@@ -158,7 +156,7 @@
     if (!l.some(e => e.isIntersecting)) return;
     io.disconnect();
     const f = document.createElement('iframe');
-    f.title = 'Pick a time for a free 30-minute call';
+    f.title = 'Pick a time for a free 20-minute call';
     f.src = `${cal.dataset.url}?embed_domain=${location.hostname}&embed_type=Inline&hide_event_type_details=1`;
     addEventListener('message', e => {
       if (e.origin !== CAL || e.source !== f.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;

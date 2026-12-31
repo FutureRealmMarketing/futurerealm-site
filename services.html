@@ -80,7 +80,7 @@ section>.wrap{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
 .nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);font-size:15px;font-weight:500}
 .nav a{text-decoration:none;white-space:nowrap}
 .menu{display:none}
-.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid #D3C5AD;background:#FBF8F2}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:4px;border:1px solid #D3C5AD;background:#FBF8F2}
 summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;top:100%;left:0;right:0;background:#F4EEE3;border-bottom:1px solid #E2D7C3;box-shadow:0 28px 40px -28px rgba(30,35,34,.45);padding:8px 20px 24px;display:flex;flex-direction:column}
 .menu div a{text-decoration:none;font-size:20px;font-weight:600;padding:13px 0;border-bottom:1px solid #E2D7C3}
@@ -90,7 +90,7 @@ summary::-webkit-details-marker{display:none}
 .menu>div{padding-bottom:150px!important;max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
 .menu div .btn{margin-top:20px;border:0;font-size:17px;padding:16px;justify-content:center}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#0A7B8C;color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:4px;text-decoration:none;border:1px solid #0A7B8C;text-align:center}
 .nav .btn{font-size:15px;padding:11px 20px}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -117,7 +117,7 @@ summary::-webkit-details-marker{display:none}
 
 .work{display:flex;flex-direction:column;gap:12px}
 .work img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;border-radius:16px;box-shadow:0 1px 3px #0005,0 24px 40px -24px #000}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:#1E2322;background:#22D3EE;padding:3px 10px;border-radius:999px;vertical-align:3px;letter-spacing:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#1E2322;background:#22D3EE;padding:3px 10px;border-radius:4px;vertical-align:3px;letter-spacing:0}
 
 .quote{display:flex;flex-direction:column;gap:16px;max-width:980px}
 .quote blockquote{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.38;letter-spacing:-.4px}
@@ -375,7 +375,6 @@ footer>div>div:first-child{gap:28px 20px!important}
 @media(min-width:761px){.svList button{font-size:clamp(20px,2.6vw,37px)}}
 /* Calendar and reviews on the live site */
 .bkCal{margin-top:14px;border-radius:14px;overflow:hidden}.bkCal iframe{display:block;width:100%;height:720px;border:0}
-.rvLane.rest{justify-content:center;-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box}.rvLane.rest .rv{flex:0 1 560px;width:auto}
 .svCare .also{align-self:center;background:none;box-shadow:none;padding:0;margin-top:22px;font-size:16px;font-weight:600;color:#086270;text-align:center}
 .svCare.on.go .also{animation:svIn .25s 1.76s both}
 @media(max-width:760px){.flow{gap:9px}.flow i{width:44px;height:44px}.flow li:not(:last-child)::after{left:21px;height:9px}.svCare .also{padding:0;margin-top:3px;font-size:14.5px}}
@@ -406,7 +405,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .svList li::before,.svList li::after{display:none}
 .svList p{display:block;position:absolute;top:0;left:0;right:0;margin:0;font-size:15px;line-height:1.35;visibility:hidden}
 .svList .on p{visibility:visible}
-.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:14px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
+.svList button{position:relative;overflow:hidden;min-height:54px;padding:6px 10px;border:1.5px solid #0A7B8C;border-radius:4px;background:#fff;font-size:15px;line-height:1.18;letter-spacing:-.015em;text-align:center;align-items:center;transition:background-color .18s,color .18s}
 .svList button em{display:none}
 .svList .on span{opacity:1;transform:none}
 .svList .on button{background:#0A7B8C;color:#fff}
@@ -461,7 +460,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .indList li:nth-child(even){font:italic 400 1.12em/1.04 "Instrument Serif",serif;letter-spacing:-.01em;color:#0A7B8C}
 .indList li:not(:last-child)::after{content:"/";margin:0 .32em;font:400 .9em "Inter Tight",sans-serif;color:#C9BCA5}
 .indEnd{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.indEnd p{margin:0;font-size:17px;color:#55524B}
-.indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none}
+.indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:4px;font-weight:600;font-size:17px;text-decoration:none}
 @media(max-width:860px){.ind{grid-template-columns:minmax(0,1fr);gap:22px}.indList{grid-row:auto;grid-column:auto}}
 @media(max-width:760px){.ind{padding-left:20px;padding-right:20px}.indList{flex-direction:column;gap:0}.indList li{box-sizing:border-box;width:100%;padding:9px 0;border-bottom:1px solid #D9CDB8}.indList li:not(:last-child)::after{display:none}}
 
@@ -491,9 +490,13 @@ footer>div>div:first-child{gap:28px 20px!important}
 @media(min-width:761px){.svHost .tx{height:auto;width:36%}}
 @media(min-width:761px) and (max-width:1080px){.svHost .ty,.svHost .chips{display:none}}
 @media(max-width:760px){.svStage{height:222px}.svList{gap:6px;padding-top:calc(var(--line,64px) + 8px)}.svList p{font-size:14.5px;line-height:1.32;text-wrap:pretty}.svList button{min-height:48px;padding:5px 8px}}
+/* Reviews hold still so people can read them. On phones, swipe to the next one. */
+.rvLane{-webkit-mask:none;mask:none;padding:0 32px;box-sizing:border-box;scroll-snap-type:x mandatory;scroll-padding:0 32px}.rvLane .rv{scroll-snap-align:start}
+@media(min-width:761px){.rvLane{justify-content:safe center}.rvLane .rv{flex:0 1 560px;min-width:400px;width:auto}}
+@media(max-width:760px){#top .frMain{width:100%;box-sizing:border-box;justify-content:center}.rvLane{padding:0 20px;scroll-padding:0 20px}.rvLane .rv{width:84%}}
 .svHero h1{max-width:15ch}.svHero .txt{max-width:none}
 .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:16px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
+.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 20px;border-radius:4px;background:#FBF8F2;border:1px solid #D3C5AD;font-weight:600;font-size:17px;line-height:1.25;text-decoration:none}
 .jump a::after{content:"↓";color:#0A7B8C;font-weight:700}
 .one .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 72px;align-items:center}
 .one:nth-of-type(odd) .pic{order:-1}
@@ -510,7 +513,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 .pic .sv{opacity:1;transform:none;transition:none}
 @media(max-width:960px){.one .row{gap:28px 32px}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-.jump{grid-template-columns:minmax(0,1fr);gap:8px}.jump a{min-height:50px;padding:10px 16px;border-radius:13px}
+.jump{grid-template-columns:minmax(0,1fr);gap:8px}.jump a{min-height:50px;padding:10px 16px}
 .one .row{grid-template-columns:minmax(0,1fr);gap:22px}.one .pic{order:-1;height:266px}
 .one .pic.auto{height:auto}.pic.auto .sv{position:static}
 .one .ticks{font-size:17px}.act,.act .btn{width:100%}
@@ -521,7 +524,7 @@ footer>div>div:first-child{gap:28px 20px!important}
 /* Bottom bar on phones, same as the homepage. Also copied into privacy, thank-you and 404. */
 .stickBar{display:none}
 @media(max-width:760px){.stickBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);border-top:1px solid #ffffff1f}
-.stickBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:99px;border:1px solid #4B5351;color:#F4EEE3;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
+.stickBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:4px;border:1px solid #4B5351;color:#F4EEE3;font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
 .stickBar a:last-child{flex:2.2;background:#0A7B8C;border:0;color:#fff}footer{padding-bottom:84px}}
 @media(max-width:380px){.stickBar a{font-size:13.5px}}
 @media(max-width:350px){.stickBar a{font-size:12px;gap:5px}}
@@ -540,7 +543,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="head"><div class="wrap">
 <a class="logo" href="/" aria-label="FutureRealm home"><img src="assets/logo.png" alt="">FutureRealm</a>
 <nav class="nav" aria-label="Main"><a href="/work">Our Work</a><a href="/services">Services</a><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></nav>
-<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Our Work</a><span class="ms"><a href="/services">Services</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary><a href="/services#website">Website Design</a><a href="/services#google">Get Found on Google &amp; ChatGPT</a><a href="/services#branding">Logo &amp; Branding</a><a href="/services#calls">Calls, Texts &amp; Emails Answered for You</a><a href="/services#hosting">We Keep Your Site Running</a><a href="/services#growth">Reviews, Social Media &amp; Email Growth Plan</a></details></span><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
+<details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><div><a href="/work">Our Work</a><span class="ms"><a href="/services">Services</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary><a href="/services#website">Website Design</a><a href="/services#google">Get Found on Google &amp; ChatGPT</a><a href="/services#branding">Logo &amp; Branding</a><a href="/customer-service-automation">Calls, Texts &amp; Emails Answered for You</a><a href="/services#hosting">We Keep Your Site Running</a><a href="/services#growth">Reviews, Social Media &amp; Email Growth Plan</a></details></span><a href="/#packages">Pricing</a><a href="/about">About</a><a href="/#grader">Grade Your Website</a><a class="btn" href="/#contact">See Your New Homepage for Free</a></div></details>
 </div></header>
 <nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap"><li><a href="/">Home</a></li><li aria-current="page">Services</li></ol></nav>
 <main>
@@ -584,8 +587,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="lead">You're on a job. Our system replies and books the visit for you.</p>
 <ul class="ticks"><li><span><b>Calls:</b> a phone menu, like "Press 1 to book"</span></li><li><span><b>Texts:</b> an instant reply</span></li><li><span><b>Emails:</b> a quick reply customized for your business</span></li><li><span><b>Booking:</b> customers pick a time online</span></li><li><span><b>After that:</b> reminders, follow-ups, and invoices go out on their own</span></li></ul>
 <p class="fit"><b>Good for:</b> anyone who misses calls while they work.</p>
-<div class="cost"><strong>Custom quote</strong><span>Pick only the parts you need.</span></div>
-<div class="act"><a class="btn" href="/#contact">Ask for a Price</a></div></div>
+<div class="cost"><strong>Custom quote</strong><span>Pick only the features you need.</span></div>
+<div class="act"><a class="btn" href="/?help=calls#contact">Ask for a Price</a><a class="tl" href="/customer-service-automation">More about calls, texts &amp; emails →</a></div></div>
 <div class="pic auto" aria-hidden="true"><div class="sv svCare"><ol class="flow"><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><b>A customer calls</b>Even while you're on a job.</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z"/></svg></i><span><b>Our system answers the call</b>"Press 1 to book, 2 for a quote."</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-5.100A8 8 0 1 1 21 12z"/></svg></i><span><b>It texts them a time</b>"Does Tuesday at 10 work?"</span></li><li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></i><span><b>The visit is booked</b>The reminder and invoice go out too.</span></li></ol><p class="also">Emails get a quick reply customized for your business.</p></div></div>
 </div></section>
 
@@ -637,7 +640,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #353C3A; padding-top: 24px; font-size: 14px; color: #8a8577">
 <span>© 2026 FutureRealm LLC. All rights reserved. · <a href="privacy.html" style="color: #b9b4a7">Privacy Policy</a></span>
-<span><a href="/website-design" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Website Design</a> · <a href="/local-seo" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Local SEO</a> · <a href="/web-design-springfield-mo" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Web Design in Springfield, MO</a></span>
+<span><a href="/website-design" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Website Design</a> · <a href="/local-seo" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Local SEO</a> · <a href="/customer-service-automation" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Calls &amp; Texts Answered</a> · <a href="/web-design-springfield-mo" style="color: #b9b4a7; display: inline-block; padding: 4px 0">Web Design in Springfield, MO</a></span>
 </div>
 <div aria-hidden="true" style="font-weight: 800; font-size: clamp(44px, 15.8vw, 212px); line-height: 0.82; letter-spacing: -0.055em; white-space: nowrap; color: #F4EEE3; margin-bottom: -0.08em">FutureRealm<span style="color: #0A7B8C">.</span></div>
 </div>

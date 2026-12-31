@@ -6,6 +6,7 @@ Usage: python3 tools/build_pages.py            writes the pages into the repo
 Needs only Python. The footer is taken from the homepage design, so run this after changing it.
 """
 import html, json, re, sys
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -43,6 +44,15 @@ PAGES = {
         'area': AREA_US,
         'cta': ('Ready to get <span class="hl">found?</span>', "Tell us what you do and where you work. We'll reply within 1 business day.", 'Talk to Us'),
     },
+    'customer-service-automation': {
+        'title': 'Missed-Call & Appointment Automation | FutureRealm',
+        'description': "Missed-call automation, appointment scheduling, follow-ups, and AI-powered customer service for small businesses. No new website needed.",
+        'service': 'Customer service automation',
+        'area': AREA_US,
+        'cta': ('Catch the contacts <span class="hl">you miss.</span>', "Tell us how customers reach you now. We'll show you what we can take off your plate.", 'Book a Free 20-Minute Call', '/#book'),
+        'sms': "Hi FutureRealm, I'd like help answering my calls, texts, and emails.",
+        'bar': ('Book a Free Call', '/#book'),
+    },
     'web-design-springfield-mo': {
         'title': 'Web Design in Springfield, MO | FutureRealm',
         'description': 'Web design from a studio based in Springfield, MO. Custom, phone-friendly websites starting at $2,495, and you see your new homepage free before you pay.',
@@ -59,11 +69,12 @@ CRUMBS = {
     'about': [('About', '/about')],
     'website-design': [('Services', '/services'), ('Website Design', '/website-design')],
     'local-seo': [('Services', '/services'), ('Get Found on Google', '/local-seo')],
+    'customer-service-automation': [('Services', '/services'), ('Calls, Texts &amp; Emails', '/customer-service-automation')],
     'web-design-springfield-mo': [('Services', '/services'), ('Springfield, MO', '/web-design-springfield-mo')],
 }
 
-# The phone menu's list under Services, one per section of /services
-SERVICES = [('#website', 'Website Design'), ('#google', 'Get Found on Google &amp; ChatGPT'), ('#branding', 'Logo &amp; Branding'), ('#calls', 'Calls, Texts &amp; Emails Answered for You'), ('#hosting', 'We Keep Your Site Running'), ('#growth', 'Reviews, Social Media &amp; Email Growth Plan')]
+# The phone menu's list under Services: a section of /services, or the service's own page
+SERVICES = [('#website', 'Website Design'), ('#google', 'Get Found on Google &amp; ChatGPT'), ('#branding', 'Logo &amp; Branding'), ('/customer-service-automation', 'Calls, Texts &amp; Emails Answered for You'), ('#hosting', 'We Keep Your Site Running'), ('#growth', 'Reviews, Social Media &amp; Email Growth Plan')]
 NAV = [('Our Work', '/work'), ('Services', '/services'), ('Pricing', '/#packages'), ('About', '/about'), ('Grade Your Website', '/#grader')]
 
 BAR = f'<div class="stickBar"><a href="{SMS}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
@@ -73,7 +84,7 @@ def crumbs(slug):
     trail = [('Home', '/')] + CRUMBS[slug]
     items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in trail[:-1]) + f'<li aria-current="page">{trail[-1][0]}</li>'
     data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'name': t, 'item': SITE + h} for i, (t, h) in enumerate(trail)]}
+        {'@type': 'ListItem', 'position': i + 1, 'name': html.unescape(t), 'item': SITE + h} for i, (t, h) in enumerate(trail)]}
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol class="wrap">{items}</ol></nav>', json.dumps(data)
 
 
@@ -113,18 +124,18 @@ def page(slug, p):
                      'address': {'@type': 'PostalAddress', 'addressLocality': 'Springfield', 'addressRegion': 'MO', 'addressCountry': 'US'}},
     }
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
-    subs = ''.join(f'<a href="/services{h}">{t}</a>' for h, t in SERVICES)
+    subs = ''.join(f'<a href="{h if h[0] == "/" else "/services" + h}">{t}</a>' for h, t in SERVICES)
     menu = ''.join(f'<a href="{h}">{t}</a>' if t != 'Services' else f'<span class="ms"><a href="{h}">{t}</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary>{subs}</details></span>' for t, h in NAV)
     extra = ROOT / f'src/pages/{slug}.css'
     css = (ROOT / 'src/pages/page.css').read_text().strip() + '\n' + ((ROOT / 'src/main.css').read_text() if scenes else '') + (extra.read_text() if extra.exists() else '') + (ROOT / 'src/pages/bar.css').read_text().strip()
     end = ''
     trail, trail_data = crumbs(slug)
     if 'cta' in p:
-        head, lead, button = p['cta']
+        head, lead, button, *link = p['cta']
         end = f'''
 <section class="dark grain end"><div class="wrap">
 <div><h2>{head}</h2><p class="lead">{lead}</p></div>
-<div class="btns"><a class="btn" href="/#contact">{button}</a><a class="btn line" href="{SMS}">Text (417) 322-3743</a></div>
+<div class="btns"><a class="btn" href="{link[0] if link else '/#contact'}">{button}</a><a class="btn line" href="{SMS}">Text (417) 322-3743</a></div>
 </div></section>'''
     # Same Tag Manager, Google Ads tag and hidden Netlify badge as the homepage.
     build = (ROOT / 'build.py').read_text()
@@ -183,11 +194,23 @@ def page(slug, p):
 """
 
 
+def finish(text, p):
+    """A page can have its own ready-written text message and its own button in the phone bar."""
+    if 'sms' in p:
+        text = text.replace(SMS, 'sms:+14173223743?&amp;body=' + quote(p['sms'], safe="'").replace("'", '%27'))
+    if 'bar' in p:
+        label, link = p['bar']
+        old = 'Text Us</a><a href="/#contact">See Your New Homepage for Free</a></div>'
+        assert old in text, 'the phone bar changed'
+        text = text.replace(old, f'Text Us</a><a href="{link}">{label}</a></div>')
+    return text
+
+
 def main():
     check = '--check' in sys.argv[1:]
     stale = False
     for slug, p in PAGES.items():
-        out, text = OUT / f'{slug}.html', page(slug, p)
+        out, text = OUT / f'{slug}.html', finish(page(slug, p), p)
         if check:
             same = out.exists() and out.read_text() == text
             stale |= not same
