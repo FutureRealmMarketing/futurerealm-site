@@ -238,9 +238,9 @@ dc-if{display:contents}
 .sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .2s,transform .32s cubic-bezier(.16,1,.3,1);font-size:17px;line-height:1.35}
 .sv.on{opacity:1;transform:none}
 .sv *{box-sizing:border-box}.sv p{margin:0}.sv small{font-size:14px;color:#55524B}
-.svLap{width:88%;border:9px solid #1E2322;border-radius:16px;overflow:hidden;box-shadow:0 14px 0 -5px #C9BCA5,0 34px 50px -20px #1e232266}
+.svLap{width:92%;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px #1e232233,0 24px 40px -28px #1e232299}
 .svLap img{display:block;width:100%;height:auto}
-.svPh{position:absolute;right:1%;bottom:3%;width:23%;height:auto;border:5px solid #1E2322;border-radius:18px;box-shadow:0 20px 34px -14px #1e232299}
+.svPh{position:absolute;right:1%;bottom:3%;width:23%;height:auto;border:2px solid #1E2322;border-radius:15px;box-shadow:0 20px 34px -14px #1e232299}
 .svCare{align-items:stretch!important;max-width:420px;margin:auto}
 .svCare p{align-self:flex-start;background:#fff;border-radius:20px 20px 20px 5px;padding:12px 18px;box-shadow:0 14px 30px -20px #1e232280}
 .svCare .out{align-self:flex-end;background:#0A7B8C;color:#fff;border-radius:20px 20px 5px 20px;font-weight:600;display:grid}
@@ -399,7 +399,7 @@ dc-if{display:contents}
 @media(min-width:761px){.svStage{position:sticky;top:100px;align-self:start}}
 @media(max-width:760px){
 .svWrap{gap:8px}.svStage{height:222px}
-.svLap{width:78%}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
+.svLap{width:86%}.svPh{width:21%;border-width:1.5px;border-radius:12px}.svSeo{gap:7px}.svStage .also{display:none}.svPlan{padding:12px 20px}
 .svList{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:calc(var(--line,64px) + 10px);margin-bottom:16px}
 .svList li,#svc-website{position:static;padding:0!important;border:0;display:flex}
 .svList li::before,.svList li::after{display:none}
@@ -447,11 +447,22 @@ dc-if{display:contents}
 @media(prefers-reduced-motion:reduce){.aft *,.aft *::after{transition:none!important;animation:none!important}}
 @media(max-width:350px){.aftLine li{font-size:11.5px}.aft{padding-left:8px;padding-right:8px}}
 
-/* Designs row: each homepage sits in a browser window, so light ones stand out from the page */
-.dsk{flex:none;box-sizing:border-box;width:440px;border:1px solid #B9AB92;border-radius:12px;overflow:hidden;background:#E9E1D2}
-.dsk::before{content:"";display:block;height:15px;background:radial-gradient(circle,#A89A80 2.4px,#0000 3px) 8px 50%/8px 8px no-repeat,radial-gradient(circle,#A89A80 2.4px,#0000 3px) 17px 50%/8px 8px no-repeat,radial-gradient(circle,#A89A80 2.4px,#0000 3px) 26px 50%/8px 8px no-repeat}
-.frLane .dsk img{width:100%;border-radius:0}
-@media(max-width:760px){.dsk{width:300px;border-radius:10px}.dsk::before{height:12px}}
+/* Designs row: rounded corners and a soft shadow, like the pictures on the Work page. The padding leaves room for the shadow. */
+#designs{padding:10px 0 46px;margin:-10px 0 -46px}
+#designs img{border-radius:16px;box-shadow:0 1px 4px #1e232247,0 22px 34px -24px #1e2322a6}
+@media(max-width:760px){#designs img{border-radius:14px}}
+
+/* Who we build for: just the names, set large */
+#industries{background:#F4EEE3;border-top:1px solid #E2D7C3}
+.ind{max-width:1320px;margin:0 auto;padding:clamp(40px,4.5vw,60px) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:26px 56px;align-items:start}
+.ind h2{margin:0;text-wrap:balance;font-weight:700;font-size:clamp(34px,4vw,52px);line-height:1.04;letter-spacing:-1.6px}
+.indList{grid-row:1/3;grid-column:2;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:clamp(27px,3.3vw,44px);font-weight:700;line-height:1.16;letter-spacing:-.035em}
+.indList li:nth-child(even){font:italic 400 1.12em/1.04 "Instrument Serif",serif;letter-spacing:-.01em;color:#0A7B8C}
+.indList li:not(:last-child)::after{content:"/";margin:0 .32em;font:400 .9em "Inter Tight",sans-serif;color:#C9BCA5}
+.indEnd{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.indEnd p{margin:0;font-size:17px;color:#55524B}
+.indEnd a{padding:14px 26px;border:1px solid #1E2322;border-radius:99px;font-weight:600;font-size:17px;text-decoration:none}
+@media(max-width:860px){.ind{grid-template-columns:minmax(0,1fr);gap:22px}.indList{grid-row:auto;grid-column:auto}}
+@media(max-width:760px){.ind{padding-left:20px;padding-right:20px}.indList{flex-direction:column;gap:0}.indList li{box-sizing:border-box;width:100%;padding:9px 0;border-bottom:1px solid #D9CDB8}.indList li:not(:last-child)::after{display:none}}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -526,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </div>
 <figure class="frHeroImg" style="flex: 1 1 520px; min-width: 0; margin: 0; align-self: stretch; display: flex; flex-direction: column; gap: 14px">
-<div class="frLane" id="designs"><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"></div><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"></div><div class="dsk"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"></div><div class="dsk"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"></div><div class="dsk"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"></div><div class="dsk"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"></div></div>
+<div class="frLane" id="designs"><img decoding="async" width="1440" height="900" src="assets/ideas/roofing.webp" alt="Roofing homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/landscaping.webp" alt="Landscaping homepage"><img decoding="async" width="1440" height="900" src="assets/ideas/spa.webp" alt="Spa homepage"><img decoding="async" width="800" height="488" src="assets/cco.webp" alt="Nonprofit homepage"><img decoding="async" width="1400" height="875" src="assets/highview.webp" alt="Consulting firm homepage"><img decoding="async" width="1200" height="750" src="assets/seasonal-collective-packages.webp" alt="Seasonal decor homepage"></div>
 </figure>
 </div>
 </section>
@@ -578,43 +589,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </section>
 
-<section id="industries" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
-<div style="max-width: 1320px; margin: 0 auto; padding: clamp(40px, 4.5vw, 60px) 32px; display: flex; flex-direction: column; gap: 24px">
-<h2 class="reveal" style="margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 52px); line-height: 1.04; letter-spacing: -1.6px">Who we build for.</h2>
-<div class="reveal frInd" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 32px">
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Home services</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Quotes and tap-to-call.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Restaurants and cafes</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Menu, hours, and reservations.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Spas, salons, and wellness</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Services, prices, and booking.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Shops and seasonal</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Orders and payments online.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Professional services</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Trust first, then a consultation.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0; border-top: 1px solid #D3C5AD">
-<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.4px">Nonprofits and associations</h3>
-<p style="margin: 0; color: #55524b; font-size: 16px; line-height: 1.45">Big sites, easy to use.</p>
-<a href="/work" style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: #0A7B8C" data-dc-tpl="{&quot;style&quot;:&quot;margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; color: {{accent}}&quot;}">See our work <span aria-hidden="true">→</span></a>
-</div>
-</div>
-<p style="margin: 0; font-size: 18px; color: #3a3832">Don't see yours? We can still help. <a class="tl" href="#contact" style="font-size: 18px">See Your New Homepage for Free <span aria-hidden="true">→</span></a></p>
-</div>
+<section id="industries">
+<div class="ind"><h2 class="reveal">Who we build for.</h2>
+<ul class="indList reveal"><li>Home services</li><li>Restaurants and cafes</li><li>Spas, salons, and wellness</li><li>Shops and seasonal</li><li>Professional services</li><li>Nonprofits and associations</li></ul>
+<div class="indEnd"><a href="/work">See Our Work <span aria-hidden="true">→</span></a><p>Don't see yours? We can still help.</p></div></div>
 </section>
 
 <section id="difference" style="background: #F4EEE3; border-top: 1px solid #E2D7C3">
