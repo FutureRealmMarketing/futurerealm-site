@@ -36,4 +36,8 @@ Every page carries two Google Tag Manager containers, the Meta Pixel (`150596049
 
 `python3 tools/build.py --check` says whether the two pages match the design files without changing anything.
 
+## Telling Bing about a change
+
+Update `lastmod` in `sitemap.xml`, and once the change is live run `python3 tools/notify_bing.py`. It sends the sitemap's pages to IndexNow, which Bing uses. `85609ac8777853631ab3f8e888ccd257.txt` proves the site is ours; it is meant to be public, so leave it there.
+
 This repo is public, so keep passwords, API keys and client details out of it.

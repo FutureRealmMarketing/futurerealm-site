@@ -119,10 +119,17 @@ def page(slug, p):
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': p['title'], 'description': p['description'], 'url': url} if 'service' not in p else {
         '@context': 'https://schema.org', '@type': 'Service', 'name': p['service'], 'serviceType': p['service'],
         'description': p['description'], 'url': url, 'areaServed': p['area'],
-        'provider': {'@type': 'ProfessionalService', 'name': 'FutureRealm', 'url': SITE + '/', 'telephone': '+1-417-322-3743',
+        'provider': {'@type': 'ProfessionalService', '@id': SITE + '/#business', 'name': 'FutureRealm', 'url': SITE + '/', 'telephone': '+1-417-322-3743',
                      'image': SITE + '/assets/share-card.png',
                      'address': {'@type': 'PostalAddress', 'addressLocality': 'Springfield', 'addressRegion': 'MO', 'addressCountry': 'US'}},
     }
+    if slug == 'about':  # who Emily is, in the words on the page; '/#business' is described on the homepage
+        schema |= {'@type': 'AboutPage', 'mainEntity': {
+            '@type': 'Person', '@id': url + '#emily', 'name': 'Emily Hashagen', 'jobTitle': 'Founder', 'url': url,
+            'description': 'Marketing and customer experience leader with over 15 years of experience.',
+            'worksFor': {'@type': 'ProfessionalService', '@id': SITE + '/#business', 'name': 'FutureRealm', 'url': SITE + '/'},
+            'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'University of South Florida'},
+            'sameAs': ['https://www.linkedin.com/in/emilyhashagen/']}}
     links = ''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)
     subs = ''.join(f'<a href="{h if h[0] == "/" else "/services" + h}">{t}</a>' for h, t in SERVICES)
     menu = ''.join(f'<a href="{h}">{t}</a>' if t != 'Services' else f'<span class="ms"><a href="{h}">{t}</a><details><summary aria-label="Services list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></summary>{subs}</details></span>' for t, h in NAV)
